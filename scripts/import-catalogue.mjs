@@ -467,7 +467,9 @@ async function main() {
   // links each clip to its supplier in content/videos.json.
   const hasClips = suppliers.some((s) => {
     const d = path.join(root, "content/catalogues", s.id);
-    return fs.existsSync(d) && fs.readdirSync(d).some((f) => /\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(f));
+    return (
+      fs.existsSync(d) && fs.readdirSync(d).some((f) => /\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(f))
+    );
   });
   if (hasClips) {
     console.log("import: converting catalogue clips (npm run videos)");
