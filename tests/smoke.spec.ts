@@ -97,9 +97,8 @@ test("shopkeeper journey: three items with quantities → order list → message
   await page.goto("/order-list?nosplash");
   await page.locator("main summary", { hasText: "Message preview" }).click();
   const pre = page.locator("main pre");
-  await expect(pre).toContainText(
-    "1. Nursery backpack, cartoon print (Hinglaj Select, ref SCH-001) × 2",
-  );
+  // Each line names the item, its brand and its reference, then the quantity.
+  await expect(pre).toContainText(/1\. .+ \(.+, ref [A-Z]{3}-[0-9A-Z]+\) × 2/);
   await expect(pre).toContainText("× 3");
   await expect(pre).toContainText("× 4");
   await expect(pre).toContainText("Total: 9 pcs");
@@ -187,7 +186,10 @@ test("reels show real photos (or clips), each labelled and actionable", async ({
   const reels = page.locator("section[aria-labelledby='reels-title']");
   await reels.scrollIntoViewIfNeeded();
   const cards = reels.locator("article");
-  await expect(cards).toHaveCount(6);
+  await expect(cards.first()).toBeVisible();
+  const n = await cards.count();
+  expect(n).toBeGreaterThanOrEqual(6);
+  expect(n).toBeLessThanOrEqual(10);
   for (const card of await cards.all()) {
     await expect(card.locator("img, video")).toHaveCount(1);
     await expect(card.getByRole("button", { name: /Add to order list/ })).toBeVisible();
@@ -196,7 +198,33 @@ test("reels show real photos (or clips), each labelled and actionable", async ({
     .first()
     .getByRole("button", { name: /Watch full-screen/ })
     .click();
-  await expect(page.locator("dialog[open] section")).toHaveCount(6);
+  await expect(page.locator("dialog[open] section")).toHaveCount(n);
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
+test("branded items show their brand's catalogue photo, never a stock photo", async ({ page }) => {
+  await page.goto("/brands/safari?nosplash&tier=c");
+  const cards = page.locator("main article");
+  await expect(cards.first()).toBeVisible();
+  // The first cards carry real catalogue photos, without the "Representative photo" label.
+  for (const card of (await cards.all()).slice(0, 4)) {
+    await expect(card.locator("img")).toHaveCount(1);
+    await expect(card.getByText("Representative photo")).toHaveCount(0);
+  }
+});
+
+test("link previews are WhatsApp-friendly JPEGs with real photos", async ({ page, request }) => {
+  await page.goto("/bags/trolley-bags?nosplash");
+  const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(og).toMatch(/\/og\/bags-trolley-bags\.jpg$/);
+  await expect(page.locator('meta[property="og:image:type"]')).toHaveAttribute(
+    "content",
+    "image/jpeg",
+  );
+  const res = await request.get(new URL(og!).pathname);
+  expect(res.ok()).toBe(true);
+  const body = await res.body();
+  expect(body.subarray(0, 3).toString("hex")).toBe("ffd8ff");
+  expect(body.length).toBeLessThan(300 * 1024);
 });

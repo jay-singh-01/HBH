@@ -16,7 +16,7 @@ export const pagePaths = [
 ];
 export const privatePaths = ["/order-list", "/offline"];
 export const ogPaths = [
-  "/og/default.png",
-  ...categories.map((c) => `/og/bags-${c.slug}.png`),
-  ...suppliers.map((s) => `/og/brands-${s.id}.png`),
+  "/og/default.jpg",
+  ...categories.map((c) => `/og/bags-${c.slug}.jpg`),
+  ...suppliers.map((s) => `/og/brands-${s.id}.jpg`),
 ];

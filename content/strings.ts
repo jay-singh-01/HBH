@@ -97,6 +97,10 @@ export const en = {
     kicker: "Unbox it",
     title: "See it before you come",
     sub: "Short clips from the counter. Tap any to watch full-screen.",
+    kickerBrand: "In motion",
+    categoryTitle: "Watch before you order",
+    subBrand:
+      "Product videos from the brands' own catalogues. Tap any to watch full-screen, then ask for rates.",
     kickerStills: "Up close",
     subStills: "A closer look at the kinds of bags we carry. Tap any to see it full-screen.",
     close: "Close clips",

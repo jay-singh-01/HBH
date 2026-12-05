@@ -3,7 +3,7 @@ import { categoryBySlug } from "@content/categories";
 import { suppliers } from "@content/suppliers";
 import { t } from "@content/strings";
 import { categoryMessage } from "~/lib/messages";
-import { hasRealClips, reels, type Reel } from "~/lib/videos";
+import { reelMode, reels, type Reel } from "~/lib/videos";
 import { getTier } from "~/motion/tier";
 import { AskButton } from "~/components/AskButton";
 import { addToOrderList } from "~/components/AddToList";
@@ -23,7 +23,7 @@ const loadFeed = () => import("./ReelsFeed").then((m) => m.default as ComponentT
  * play only when ≥60% visible; until a clip exists, its reel is a slow pan,
  * zoom and turn across a real photo. Tier C: tap-to-play clips, static stills.
  */
-export function Reels() {
+export function Reels({ category }: { category?: string } = {}) {
   const [open, setOpen] = useState<number | null>(null);
   const [Feed, setFeed] = useState<ComponentType<FeedProps> | null>(null);
   const openAt = (i: number) => {
@@ -35,17 +35,30 @@ export function Reels() {
       })
       .catch(() => {});
   };
-  const list = reels();
+  const list = reels({ category });
   if (!list.length) return null;
-  const clips = hasRealClips();
+  const mode = reelMode(list);
+  const kicker =
+    mode === "own" ? t.reels.kicker : mode === "brand" ? t.reels.kickerBrand : t.reels.kickerStills;
+  const sub =
+    mode === "own" ? t.reels.sub : mode === "brand" ? t.reels.subBrand : t.reels.subStills;
   return (
-    <section aria-labelledby="reels-title" className="tex-ink cv-auto relative py-20 text-chalk">
+    <section
+      aria-labelledby={`reels-title${category ? `-${category}` : ""}`}
+      className={`tex-ink cv-auto relative text-chalk ${category ? "py-14" : "py-20"}`}
+    >
       <div className="wrap">
-        <p className="kicker text-brass">{clips ? t.reels.kicker : t.reels.kickerStills}</p>
-        <h2 id="reels-title" className="mt-3 text-[clamp(2.4rem,9.5vw,5rem)]">
-          {t.reels.title}
-        </h2>
-        <p className="mt-3 max-w-lg text-chalk/70">{clips ? t.reels.sub : t.reels.subStills}</p>
+        <p className="kicker text-brass">{kicker}</p>
+        {category ? (
+          <h2 id={`reels-title-${category}`} className="mt-3 text-[clamp(2rem,8vw,3.5rem)]">
+            {t.reels.categoryTitle}
+          </h2>
+        ) : (
+          <h2 id="reels-title" className="mt-3 text-[clamp(2.4rem,9.5vw,5rem)]">
+            {t.reels.title}
+          </h2>
+        )}
+        <p className="mt-3 max-w-lg text-chalk/70">{sub}</p>
       </div>
       <ul className="scroller-x mt-8 gap-3 px-5 pb-2 md:px-10" aria-label={t.reels.title}>
         {list.map((r, i) => (
@@ -129,6 +142,9 @@ export function ReelVideo({ reel, playing }: { reel: Reel; playing: boolean }) {
   const [near, setNear] = useState(false);
   const [tierC, setTierC] = useState(false);
   const clip = reel.clip!;
+  // Square or landscape clips (most brand product videos) are shown whole,
+  // over their own blurred poster, instead of being cropped to 9:16.
+  const wide = clip.width / clip.height > 0.8;
   useEffect(() => {
     setTierC(getTier() === "c");
     const v = ref.current;
@@ -148,7 +164,7 @@ export function ReelVideo({ reel, playing }: { reel: Reel; playing: boolean }) {
   return (
     <video
       ref={ref}
-      className="absolute inset-0 h-full w-full object-cover"
+      className={`absolute inset-0 h-full w-full ${wide ? "object-contain" : "object-cover"}`}
       src={near ? clip.src : undefined}
       poster={`${clip.poster}.jpg`}
       width={clip.width}
@@ -168,12 +184,15 @@ export function ReelVideo({ reel, playing }: { reel: Reel; playing: boolean }) {
 export function ReelActions({ reel, variant }: { reel: Reel; variant: "card" | "feed" }) {
   const c = categoryBySlug(reel.category ?? "");
   const s = suppliers.find((x) => x.id === reel.supplier);
-  const subject = c
-    ? `${reel.caption} (${c.name})`
-    : s
-      ? `${reel.caption} (${s.name})`
-      : reel.caption;
+  const subject = reel.item
+    ? `${reel.item.name} (ref ${reel.item.id})`
+    : c
+      ? `${reel.caption} (${c.name})`
+      : s
+        ? `${reel.caption} (${s.name})`
+        : reel.caption;
   const card = variant === "card";
+  const brandName = s?.name;
   return (
     <div className={card ? "mt-2 flex flex-col gap-1.5" : "mt-4 flex flex-wrap gap-2"}>
       {c && (
@@ -184,7 +203,14 @@ export function ReelActions({ reel, variant }: { reel: Reel; variant: "card" | "
               ? "flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-chalk text-sm font-semibold text-ink"
               : "btn btn-sm bg-chalk text-ink"
           }
-          onClick={() => addToOrderList({ id: c.slug, name: c.name, category: c.slug }, 1)}
+          onClick={() =>
+            addToOrderList(
+              reel.item
+                ? { id: reel.item.id, name: reel.item.name, brand: brandName, category: c.slug }
+                : { id: c.slug, name: c.name, category: c.slug },
+              1,
+            )
+          }
         >
           <PlusIcon size={card ? 16 : 18} /> {t.actions.addToList}
         </PressButton>

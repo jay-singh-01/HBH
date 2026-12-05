@@ -23,6 +23,8 @@ interface Props {
   tint?: string;
   /** Background behind the placeholder illustration. */
   surface?: string;
+  /** "contain" for product shots that must not be cropped. */
+  fit?: "cover" | "contain";
 }
 
 export function Picture({
@@ -36,6 +38,7 @@ export function Picture({
   slot,
   tint,
   surface = "var(--color-chalk-2)",
+  fit = "cover",
 }: Props) {
   if (!img) {
     return (
@@ -70,8 +73,12 @@ export function Picture({
         loading={eager ? "eager" : "lazy"}
         decoding={eager ? "sync" : "async"}
         fetchPriority={eager ? "high" : undefined}
-        className="h-full w-full object-cover"
-        style={{ backgroundImage: `url(${img.blur})`, backgroundSize: "cover" }}
+        className={`h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`}
+        style={
+          fit === "contain"
+            ? undefined
+            : { backgroundImage: `url(${img.blur})`, backgroundSize: "cover" }
+        }
       />
     </picture>
   );

@@ -21,6 +21,7 @@
     "images": "node scripts/images.mjs",
     "icons": "node scripts/icons.mjs",
     "import:catalogue": "node scripts/import-catalogue.mjs",
+    "catalogue:brands": "node scripts/brand-catalogue.mjs",
     "screenshots": "node scripts/shoot.mjs",
     "videos": "node scripts/videos.mjs"
   },

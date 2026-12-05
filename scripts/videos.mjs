@@ -37,6 +37,7 @@ const MAX_W = 720;
 const MAX_H = 1280;
 // ~1.2 Mbit/s keeps a 10 s clip near 1.5 MB; CRF gives simple clips fewer bytes.
 const MAXRATE = "1200k";
+const MAX_SECONDS = 15;
 
 const hashFile = (f) => crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex");
 const slugify = (s) =>
@@ -77,6 +78,9 @@ export async function processClip(src, id, out = outDir) {
       "error",
       "-i",
       src,
+      // Reels loop: the first 15 seconds tell the story and keep the file small.
+      "-t",
+      String(MAX_SECONDS),
       "-an",
       "-vf",
       `fps='min(30,source_fps)',scale=${MAX_W}:${MAX_H}:force_original_aspect_ratio=decrease:flags=lanczos,scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p`,

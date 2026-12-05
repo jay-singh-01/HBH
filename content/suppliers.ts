@@ -15,6 +15,25 @@ export interface Supplier {
   logo?: string;
   /** True for the house label (unbranded and private-label stock). */
   house?: boolean;
+  /**
+   * The brand's own online store, read by `npm run catalogue:brands` for
+   * product photos, names, colours, sizes and videos (never prices or stock).
+   */
+  feed?: BrandFeed;
+}
+
+export interface BrandFeed {
+  kind: "shopify" | "magento";
+  /** Store address without a trailing slash. */
+  url: string;
+  /** Only products whose vendor starts with one of these (shared stores). */
+  vendors?: string[];
+  /** Brand is the one the product title starts with (multi-brand stores). */
+  titlePrefix?: boolean;
+  /** Vendor name for stores whose feed has none (Magento). */
+  vendor?: string;
+  /** Items per category, where it differs from the default. */
+  per?: Record<string, number>;
 }
 
 export const suppliers: Supplier[] = [
@@ -27,6 +46,13 @@ export const suppliers: Supplier[] = [
     story:
       "VIP Industries is one of India's best-known luggage makers. Its family of brands covers VIP and Carlton luggage, Aristocrat's value range and Caprese handbags for women.",
     catalogueUrls: ["https://vipindustries.co.in/our-brands"],
+    feed: {
+      kind: "shopify",
+      url: "https://vipbags.com",
+      vendors: ["VIP", "Aristocrat", "Caprese", "Carlton", "VIP Industries Limited"],
+      titlePrefix: true,
+      per: { "ladies-handbags": 8, "trolley-bags": 6, wallets: 4 },
+    },
   },
   {
     id: "skybags",
@@ -37,6 +63,12 @@ export const suppliers: Supplier[] = [
     story:
       "Skybags is VIP Industries' youth brand, known for colourful backpacks, school bags and trolleys for students and young travellers.",
     catalogueUrls: ["https://skybags.co.in"],
+    feed: {
+      kind: "shopify",
+      url: "https://vipbags.com",
+      vendors: ["Skybags"],
+      per: { "college-backpacks": 8, "trolley-bags": 4, "ladies-handbags": 0 },
+    },
   },
   {
     id: "safari",
@@ -47,6 +79,11 @@ export const suppliers: Supplier[] = [
     story:
       "Safari Industries makes luggage and backpacks under Safari and Magnum, with Genie and Genius covering school bags and backpacks.",
     catalogueUrls: ["https://www.safaribags.com"],
+    feed: {
+      kind: "shopify",
+      url: "https://safaribags.com",
+      per: { "trolley-bags": 6, "college-backpacks": 6, "ladies-handbags": 0 },
+    },
   },
   {
     id: "american-tourister",
@@ -57,6 +94,11 @@ export const suppliers: Supplier[] = [
     story:
       "American Tourister, from Samsonite, is known for mass-premium luggage and backpacks. Kamiliant is its budget trolley range.",
     catalogueUrls: ["https://www.americantourister.in"],
+    feed: {
+      kind: "shopify",
+      url: "https://americantourister.in",
+      per: { "trolley-bags": 6, "college-backpacks": 6, "ladies-handbags": 0, "school-bags": 2 },
+    },
   },
   {
     id: "wildcraft",
@@ -67,6 +109,12 @@ export const suppliers: Supplier[] = [
     story:
       "Wildcraft is a Bengaluru brand known for backpacks, rucksacks and outdoor travel gear, from daily college packs to trekking rucksacks.",
     catalogueUrls: ["https://wildcraft.com"],
+    feed: {
+      kind: "magento",
+      url: "https://wildcraft.com",
+      vendor: "Wildcraft",
+      per: { "sports-bags": 6, "college-backpacks": 6, "ladies-handbags": 0 },
+    },
   },
   {
     id: "lavie",
@@ -77,6 +125,12 @@ export const suppliers: Supplier[] = [
     story:
       "Lavie, from Bagzone Lifestyles, makes women's handbags, sling bags, totes and wallets for everyday and occasion wear.",
     catalogueUrls: ["https://www.lavieworld.com"],
+    feed: {
+      kind: "shopify",
+      url: "https://lavieworld.com",
+      vendors: ["Lavie"],
+      per: { "ladies-handbags": 10, wallets: 4 },
+    },
   },
   {
     id: "hinglaj-select",

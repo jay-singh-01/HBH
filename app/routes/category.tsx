@@ -12,6 +12,7 @@ import { CatalogueGrid } from "~/components/CatalogueGrid";
 import { AskButton } from "~/components/AskButton";
 import { AddToList } from "~/components/AddToList";
 import { ShareButton } from "~/components/ShareButton";
+import { Reels } from "~/scenes/Reels";
 import { JsonLd } from "~/components/JsonLd";
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -27,7 +28,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
     title: `${c.name} wholesale in Hubballi | Hinglaj Bags`,
     description: `${c.story.split(". ")[0]}. Bulk and retail at Hinglaj Bags, Durgad Bail, Hubballi.`,
     path: `/bags/${c.slug}`,
-    image: `/og/bags-${c.slug}.png`,
+    image: `/og/bags-${c.slug}.jpg`,
   });
 };
 
@@ -123,6 +124,8 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
           <CatalogueGrid items={loaderData.items} />
         </div>
       </section>
+
+      <Reels category={c.slug} />
 
       <section className="pb-14">
         <div className="wrap">

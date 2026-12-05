@@ -31,6 +31,7 @@ Open the address it prints (usually http://localhost:5173). Pages reload as you 
 | `npm run screenshots`                                   | Phone screenshots of every page into `screenshots/` (with `npm run preview` running)                        |
 | `npm run images`                                        | Re-processes photos in `content/photos/`                                                                    |
 | `npm run import:catalogue`                              | Turns catalogue files into catalogue rows (see below)                                                       |
+| `npm run catalogue:brands`                              | Refreshes branded items, photos and videos from the brands' own online catalogues (see below)               |
 | `npm run icons`                                         | Regenerates app icons and splash screens                                                                    |
 
 **Test switches** (add them to any URL): `?nosplash` skips the opening zip; `?tier=a`, `?tier=b` or `?tier=c` forces the full, lighter or static motion level.
@@ -67,7 +68,7 @@ Until these are filled in, Call buttons stay hidden and every "Ask on WhatsApp" 
 
 ### Photos on the site now
 
-Product and category pictures currently come from **Unsplash** (free for commercial use), stored in `content/photos/stock/` with their sources in `content/photos/stock/sources.json` and listed on the `/credits` page. Every one is labelled "Representative photo". They are only used for general Hinglaj Select items and category covers, never for a branded item: those show a clean "Photo coming soon" tile until the brand's own catalogue images are imported.
+Branded items use their brand's own catalogue photos (see below). Category covers and general Hinglaj Select items currently use photos from **Unsplash** (free for commercial use), stored in `content/photos/stock/` with their sources in `content/photos/stock/sources.json` and listed on the `/credits` page. Every one is labelled "Representative photo". They are only used for general Hinglaj Select items and category covers, never for a branded item: those show a clean "Photo coming soon" tile until the brand's own catalogue images are imported.
 
 To use a different photo for a category, change `photo` in `content/categories.ts`; for an item, change its `image` column in `content/catalogue.csv`. Swap them for real shop photos as soon as you have them.
 
@@ -76,6 +77,16 @@ To use a different photo for a category, change `photo` in `content/categories.t
 Follow [`docs/PHOTO_SHOT_LIST.md`](docs/PHOTO_SHOT_LIST.md): drop photos with the exact names (e.g. `shopfront.jpg`) into `content/photos/` and clips (e.g. `reel-1.mp4`, any phone format) into `content/videos/`, then push. The build makes AVIF/WebP/JPEG sizes and blur placeholders for photos, and converts each clip to a small, silent, phone-friendly MP4 (about 1.5 MB) with a poster. Clip captions and links (category or brand) are in `content/videos.json`; until a clip exists, its reel shows a slow camera move across a photo.
 
 Video files you put in a brand's catalogue folder (`content/catalogues/<brand-id>/`) are converted by `npm run import:catalogue` and appear as that brand's reels.
+
+### Branded items from the brands' own catalogues
+
+`npm run catalogue:brands` reads the official online catalogues of the brands in `content/suppliers.ts` (each brand's `feed`): Safari, Lavie, American Tourister, VIP (with Skybags, Caprese and Aristocrat) and Wildcraft. For each brand it picks a varied handful per category (best-sellers and new arrivals first, one colour per model, only products on sale now) and saves:
+
+- **rows** in `content/catalogue.csv` (origin `brand-site`, marked "Available to order"), with the brand's own product name, colours and sizes, and the product page in `source_url`. Prices and stock levels are never copied.
+- **photos** in `content/catalogues/<brand>/img/`: the brand's main product photo, set on white for the site's cards.
+- **product videos** (up to 3 per brand) in `content/catalogues/<brand>/`, converted to small silent clips and added to `content/videos.json` as reels.
+
+Run it again now and then: items that sold out or were delisted are replaced; rows you edited by hand are kept. Change how many items per category with `per` in a brand's `feed`. The photos and videos belong to the brands and are credited on `/credits`.
 
 ### Add brand catalogues
 

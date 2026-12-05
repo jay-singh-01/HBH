@@ -25,6 +25,8 @@ export function supplierForBrand(brand: string): Supplier {
 
 const images = itemImages as Record<string, ImageInfo>;
 
+const rank = (i: Item) => (i.img ? (i.img.stock ? 2 : 4) : 0) + (i.featured ? 1 : 0);
+
 let cache: Item[] | null = null;
 export function allItems(): Item[] {
   if (cache) return cache;
@@ -48,7 +50,11 @@ export function allItems(): Item[] {
         alt: r.alt || `${brand} ${r.name}`,
         img: images[r.id!],
       } satisfies Item;
-    });
+    })
+    // Real photos first (the brand's own, then representative), then the rest;
+    // featured items lead within each group. The sort is stable, so the CSV
+    // order holds among equals.
+    .sort((a, b) => rank(b) - rank(a));
   return cache;
 }
 
@@ -78,4 +84,27 @@ export function itemsLite(perCategory = 12): ItemLite[] {
       });
   }
   return Object.values(byCat).flat();
+}
+
+/**
+ * A few of a brand's own catalogue photos, from different categories (featured
+ * first), for brand cards. Stock (representative) photos are never used here.
+ */
+export function brandShowcase(id: string, n = 3): { img: ImageInfo; alt: string }[] {
+  const items = itemsForSupplier(id)
+    .filter((i) => i.img && !i.img.stock)
+    .sort((a, b) => Number(b.featured) - Number(a.featured));
+  const out: Item[] = [];
+  const cats = new Set<string>();
+  for (const i of items)
+    if (!cats.has(i.category)) {
+      cats.add(i.category);
+      out.push(i);
+      if (out.length === n) break;
+    }
+  for (const i of items) {
+    if (out.length >= n) break;
+    if (!out.includes(i)) out.push(i);
+  }
+  return out.map((i) => ({ img: i.img!, alt: i.alt }));
 }

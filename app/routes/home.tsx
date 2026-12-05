@@ -2,7 +2,7 @@ import type { Route } from "./+types/home";
 import { suppliers } from "@content/suppliers";
 import { store } from "@content/store";
 import { t } from "@content/strings";
-import { allItems, categoryCounts, itemsLite } from "~/lib/catalogue.server";
+import { allItems, brandShowcase, categoryCounts, itemsLite } from "~/lib/catalogue.server";
 import { meta as seo, storeJsonLd } from "~/lib/seo";
 import { seasonFor } from "~/lib/season";
 import { JsonLd } from "~/components/JsonLd";
@@ -24,6 +24,7 @@ export function loader() {
   return {
     counts: categoryCounts(),
     supplierCounts,
+    brandPhotos: Object.fromEntries(suppliers.map((s) => [s.id, brandShowcase(s.id)])),
     items: itemsLite(),
     season: season.id,
     heroLine: season.heroLine,
@@ -40,7 +41,7 @@ export const meta: Route.MetaFunction = () =>
   });
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { counts, supplierCounts, items, season, heroLine } = loaderData;
+  const { counts, supplierCounts, brandPhotos, items, season, heroLine } = loaderData;
   return (
     <main id="main" className="home relative">
       <JsonLd data={storeJsonLd()} />
@@ -71,7 +72,11 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         >
           {suppliers.map((s) => (
             <li key={s.id} className="w-[17rem] lg:w-auto">
-              <BrandCard supplier={s} count={supplierCounts[s.id] ?? 0} />
+              <BrandCard
+                supplier={s}
+                count={supplierCounts[s.id] ?? 0}
+                photos={brandPhotos[s.id]}
+              />
             </li>
           ))}
         </ul>

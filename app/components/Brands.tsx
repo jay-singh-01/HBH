@@ -2,6 +2,8 @@ import { Link } from "react-router";
 import { suppliers, type Supplier } from "@content/suppliers";
 import { site } from "@content/site";
 import { t } from "@content/strings";
+import type { ImageInfo } from "~/lib/images";
+import { Picture } from "./Picture";
 
 /** Brand names set in type (no copied logos until real logo files are added). */
 function Wordmark({ s }: { s: Supplier }) {
@@ -47,7 +49,16 @@ export function BrandMarquee({ tone = "dark" }: { tone?: "dark" | "light" }) {
   );
 }
 
-export function BrandCard({ supplier: s, count }: { supplier: Supplier; count: number }) {
+export function BrandCard({
+  supplier: s,
+  count,
+  photos = [],
+}: {
+  supplier: Supplier;
+  count: number;
+  /** A few of the brand's own catalogue photos. */
+  photos?: { img: ImageInfo; alt: string }[];
+}) {
   const authorised = site.authorisedDealerFor.includes(s.id);
   return (
     <Link
@@ -60,6 +71,23 @@ export function BrandCard({ supplier: s, count }: { supplier: Supplier; count: n
         {s.house && <span className="chip bg-chalk/15">{t.brands.house}</span>}
       </div>
       <p className={`mt-2 text-sm ${s.house ? "text-chalk/70" : "text-muted"}`}>{s.company}</p>
+      {photos.length > 0 && (
+        <ul className="mt-4 grid grid-cols-3 gap-2" aria-label={`${s.name}: catalogue photos`}>
+          {photos.map((p) => (
+            <li key={p.img.base} className="overflow-hidden rounded-xl bg-white ring-1 ring-ink/5">
+              <Picture
+                img={p.img}
+                alt={p.alt}
+                art="backpack"
+                aspect="1 / 1"
+                fit="contain"
+                sizes="(min-width: 1024px) 7rem, 5.5rem"
+                className="p-1"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="mt-4 text-[.98rem] leading-snug">{s.knownFor}</p>
       <p className="mt-auto flex items-center justify-between pt-6 text-sm font-semibold">
         <span>{count > 0 ? t.carousel.items(count) : t.brands.catalogue}</span>

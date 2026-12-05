@@ -17,7 +17,9 @@ export function ItemCard({ item }: { item: Item }) {
         {item.img ? (
           <>
             <Picture
-              className="h-full w-full sm:h-auto"
+              className={`h-full w-full sm:h-auto ${item.img.stock ? "" : "bg-white p-1.5 sm:p-0"}`}
+              // Brand catalogue photos are product shots on white: show the whole bag.
+              fit={item.img.stock ? "cover" : "contain"}
               img={item.img}
               alt={item.alt}
               art={cat?.art ?? "backpack"}

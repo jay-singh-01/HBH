@@ -27,7 +27,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
     title: `${s.name} bags in Hubballi | Hinglaj Bags`,
     description: `${s.knownFor}. ${s.house ? "Our own range" : `${s.brands.join(", ")}`} at Hinglaj Bags, Durgad Bail, Hubballi. Rates on WhatsApp.`,
     path: `/brands/${s.id}`,
-    image: `/og/brands-${s.id}.png`,
+    image: `/og/brands-${s.id}.jpg`,
   });
 };
 

@@ -18,7 +18,7 @@ interface MetaInput {
 }
 
 /** Per-route title, description, canonical, Open Graph and Twitter tags. */
-export function meta({ title, description, path, image = "/og/default.png", noindex }: MetaInput) {
+export function meta({ title, description, path, image = "/og/default.jpg", noindex }: MetaInput) {
   const url = absolute(path);
   const img = absolute(image);
   return [
@@ -31,8 +31,11 @@ export function meta({ title, description, path, image = "/og/default.png", noin
     { property: "og:description", content: description },
     { property: "og:url", content: url },
     { property: "og:image", content: img },
+    ...(img.startsWith("https:") ? [{ property: "og:image:secure_url", content: img }] : []),
+    { property: "og:image:type", content: img.endsWith(".png") ? "image/png" : "image/jpeg" },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: title },
     { property: "og:locale", content: "en_IN" },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
@@ -68,7 +71,7 @@ export function storeJsonLd() {
     "@id": absolute("/#store"),
     name: store.name,
     url: absolute("/"),
-    image: [absolute("/og/default.png")],
+    image: [absolute("/og/default.jpg")],
     address: {
       "@type": "PostalAddress",
       streetAddress: store.address.street,
