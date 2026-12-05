@@ -97,7 +97,8 @@ export const en = {
     kicker: "Unbox it",
     title: "See it before you come",
     sub: "Short clips from the counter. Tap any to watch full-screen.",
-    clipSoon: "Clip coming soon",
+    kickerStills: "Up close",
+    subStills: "A closer look at the kinds of bags we carry. Tap any to see it full-screen.",
     close: "Close clips",
   },
   bulk: {
@@ -162,6 +163,9 @@ export const en = {
     details: "Name and town (optional, added to the message)",
     browse: "Browse categories",
     saved: "Saved on this phone",
+  },
+  category: {
+    logoPrinting: "Logo printing available",
   },
   item: {
     inShop: "In the shop now",

@@ -1,0 +1,71 @@
+{
+  "$comment": "Short vertical clips for the reels. Drop a phone video into content/videos/<id>.mp4 (any format: mp4, mov, …) and run `npm run videos` (the build runs it too): it is converted for phones and its `out` field filled in here. Until a clip exists, the reel shows its `still`: a slow pan and zoom across that photo (content/photos/stock/<photo>.jpg), captioned with what the photo actually shows. Optional: `item` (a catalogue id) or `supplier` (a brand id) instead of `category`.",
+  "clips": [
+    {
+      "id": "reel-1",
+      "caption": "Trolley set, unboxed",
+      "alt": "Unboxing a new trolley set",
+      "category": "trolley-bags",
+      "still": {
+        "photo": "trolley-1",
+        "caption": "Hard-shell trolleys",
+        "category": "trolley-bags"
+      }
+    },
+    {
+      "id": "reel-2",
+      "caption": "360° spinner wheels",
+      "alt": "A trolley spinning on its four wheels",
+      "category": "trolley-bags",
+      "still": {
+        "photo": "duffel-1",
+        "caption": "Leather travel duffels",
+        "category": "duffel-bags"
+      }
+    },
+    {
+      "id": "reel-3",
+      "caption": "School bag fit check",
+      "alt": "Checking a school bag's fit on a student's back",
+      "category": "school-bags",
+      "still": {
+        "photo": "school-1",
+        "caption": "School backpacks",
+        "category": "school-bags"
+      }
+    },
+    {
+      "id": "reel-4",
+      "caption": "Wheel test",
+      "alt": "Testing a trolley's wheels on a rough floor",
+      "category": "trolley-bags",
+      "still": {
+        "photo": "sports-1",
+        "caption": "Trekking rucksacks",
+        "category": "sports-bags"
+      }
+    },
+    {
+      "id": "reel-5",
+      "caption": "Laptop backpack, inside",
+      "alt": "Opening the compartments of a laptop backpack",
+      "category": "college-backpacks",
+      "still": {
+        "photo": "college-4",
+        "caption": "Laptop backpacks",
+        "category": "college-backpacks"
+      }
+    },
+    {
+      "id": "reel-6",
+      "caption": "Handbag, every angle",
+      "alt": "A handbag shown from every side",
+      "category": "ladies-handbags",
+      "still": {
+        "photo": "handbag-1",
+        "caption": "Everyday handbags",
+        "category": "ladies-handbags"
+      }
+    }
+  ]
+}

@@ -21,6 +21,7 @@
  * Options: --offline (skip the network), --dir=<catalogues dir>, --csv=<csv path>
  */
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import crypto from "node:crypto";
 import sharp from "sharp";
@@ -462,6 +463,16 @@ async function main() {
   console.log(
     `import: ${added} new rows, ${skippedDup} duplicates skipped, ${keptEdited} hand-edited rows kept. Now run: npm run images`,
   );
+  // Video files in the catalogue folders go through the video pipeline, which
+  // links each clip to its supplier in content/videos.json.
+  const hasClips = suppliers.some((s) => {
+    const d = path.join(root, "content/catalogues", s.id);
+    return fs.existsSync(d) && fs.readdirSync(d).some((f) => /\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(f));
+  });
+  if (hasClips) {
+    console.log("import: converting catalogue clips (npm run videos)");
+    execFileSync(process.execPath, [path.join(root, "scripts/videos.mjs")], { stdio: "inherit" });
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename))

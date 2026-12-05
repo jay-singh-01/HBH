@@ -710,42 +710,53 @@ html[data-tier="c"] .marquee-track {
   display: inline;
 }
 
-/* ───────────────────────── Reel placeholder loops ───────────────────────── */
-.reel-anim {
-  animation: reel-bob 2.4s var(--ease-snap) infinite;
+/* ─────────────── Reel stills: a slow camera move across a photo ─────────────── */
+/* Until a real clip exists, each reel pans, zooms and turns gently across its
+   photo (transform only, compositor-friendly). Three moves so neighbours differ. */
+.reel-still {
+  will-change: transform;
+  animation: 16s ease-in-out infinite alternate both;
 }
-.reel-reel-2,
-.reel-reel-4 {
-  animation: reel-spin 2.8s linear infinite;
+.reel-move-0 {
+  animation-name: reel-move-0;
 }
-.reel-reel-1 {
-  animation: reel-unbox 3s var(--ease-snap) infinite;
+.reel-move-1 {
+  animation-name: reel-move-1;
 }
-@keyframes reel-bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-2deg);
+.reel-move-2 {
+  animation-name: reel-move-2;
+}
+@keyframes reel-move-0 {
+  from {
+    transform: scale(1.02) translate3d(-3%, 2%, 0) rotateY(4deg);
   }
-  50% {
-    transform: translateY(-14px) rotate(2deg);
-  }
-}
-@keyframes reel-spin {
   to {
-    transform: rotateY(360deg);
+    transform: scale(1.14) translate3d(3%, -2%, 0) rotateY(-3deg);
   }
 }
-@keyframes reel-unbox {
-  0% {
-    transform: translateY(40%) scale(0.7);
+@keyframes reel-move-1 {
+  from {
+    transform: scale(1.14) translate3d(2%, 3%, 0) rotateY(-4deg);
   }
-  40%,
-  100% {
-    transform: none;
+  to {
+    transform: scale(1.03) translate3d(-2%, -3%, 0) rotateY(3deg);
   }
 }
-html[data-tier="c"] .reel-anim {
+@keyframes reel-move-2 {
+  from {
+    transform: scale(1.04) translate3d(0, 4%, 0) rotateZ(-0.6deg);
+  }
+  to {
+    transform: scale(1.16) translate3d(0, -3%, 0) rotateZ(0.6deg);
+  }
+}
+html[data-tier="c"] .reel-still {
   animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-still {
+    animation: none;
+  }
 }
 
 /* The continuous page stitch sews itself just ahead of the reader. */

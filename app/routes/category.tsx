@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import { data, Link } from "react-router";
 import type { Route } from "./+types/category";
 import { categories, categoryBySlug } from "@content/categories";
+import { site } from "@content/site";
 import { t } from "@content/strings";
 import { itemsInCategory } from "~/lib/catalogue.server";
 import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
@@ -10,6 +11,7 @@ import { CategoryPhoto } from "~/components/CategoryPhoto";
 import { CatalogueGrid } from "~/components/CatalogueGrid";
 import { AskButton } from "~/components/AskButton";
 import { AddToList } from "~/components/AddToList";
+import { ShareButton } from "~/components/ShareButton";
 import { JsonLd } from "~/components/JsonLd";
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -60,9 +62,16 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
             <p className="kicker mb-4 font-mono text-brass">HBX ⟶ {c.code}</p>
             <h1 className="text-[clamp(2.75rem,11vw,6rem)]">{c.name}</h1>
             <p className="mt-5 max-w-xl text-lg text-chalk/80">{c.story}</p>
+            {c.slug === "corporate-bags" && site.logoPrintingOffered && (
+              <p className="chip mt-4 bg-brass text-ink">{t.category.logoPrinting}</p>
+            )}
             <div className="mt-7 flex flex-wrap gap-3">
               <AskButton message={categoryMessage(c.name)} hint />
               <AddToList item={{ id: c.slug, name: c.name, category: c.slug }} tone="dark" />
+              <ShareButton
+                title={`${c.name} | Hinglaj Bags, Hubballi`}
+                className="btn btn-sm btn-ghost"
+              />
             </div>
           </div>
           <ViewTransition name={`tag-${c.slug}`}>

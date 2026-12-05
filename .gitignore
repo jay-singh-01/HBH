@@ -8,3 +8,5 @@ node_modules
 /screenshots
 /.cache
 *.bundle
+/public/img
+/public/media

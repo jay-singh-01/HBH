@@ -1,13 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { categoryBySlug } from "@content/categories";
 import { t } from "@content/strings";
-import type { SlotMeta } from "~/lib/images";
-import { categoryMessage } from "~/lib/messages";
-import { AskButton } from "~/components/AskButton";
-import { addToOrderList } from "~/components/AddToList";
-import { CloseIcon, PlusIcon } from "~/components/Icons";
-import { PressButton } from "~/components/Press";
-import { ReelPoster, ReelVideo } from "./Reels";
+import type { Reel } from "~/lib/videos";
+import { CloseIcon } from "~/components/Icons";
+import { ReelActions, ReelMedia } from "./Reels";
 
 /** Full-screen vertical snap feed in a native <dialog>. Always closable (Esc, ✕). */
 export default function ReelsFeed({
@@ -15,7 +10,7 @@ export default function ReelsFeed({
   start,
   onClose,
 }: {
-  reels: SlotMeta[];
+  reels: Reel[];
   start: number;
   onClose: () => void;
 }) {
@@ -50,44 +45,24 @@ export default function ReelsFeed({
         ref={scroller}
         className="h-full snap-y snap-mandatory overflow-y-auto overscroll-contain"
       >
-        {reels.map((r, i) => {
-          const c = categoryBySlug(r.ref ?? "");
-          return (
-            <section
-              key={r.id}
-              data-i={i}
-              className="relative mx-auto h-[100dvh] max-w-md snap-start snap-always overflow-hidden"
-              aria-label={r.title}
-            >
-              <ReelPoster reel={r} playing={active === i} />
-              <ReelVideo reel={r} active={active === i} />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent p-5 pt-24 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-                <p className="font-mono text-xs tracking-widest text-brass">
-                  {i + 1} / {reels.length}
-                </p>
-                <h3 className="mt-1 text-3xl">{r.title}</h3>
-                <p className="mt-1 text-chalk/70">{r.alt}</p>
-                {c && (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <PressButton
-                      type="button"
-                      className="btn btn-sm bg-chalk text-ink"
-                      onClick={() =>
-                        addToOrderList({ id: c.slug, name: c.name, category: c.slug }, 1)
-                      }
-                    >
-                      <PlusIcon size={18} /> {t.actions.addToList}
-                    </PressButton>
-                    <AskButton
-                      message={categoryMessage(`${r.title} (${c.name})`)}
-                      className="btn btn-sm btn-wa"
-                    />
-                  </div>
-                )}
-              </div>
-            </section>
-          );
-        })}
+        {reels.map((r, i) => (
+          <section
+            key={r.id}
+            data-i={i}
+            className="relative mx-auto h-[100dvh] max-w-md snap-start snap-always overflow-hidden"
+            aria-label={r.caption}
+          >
+            <ReelMedia reel={r} index={i} active={active === i} full />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent p-5 pt-24 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+              <p className="font-mono text-xs tracking-widest text-brass">
+                {i + 1} / {reels.length}
+              </p>
+              <h3 className="mt-1 text-3xl">{r.caption}</h3>
+              <p className="mt-1 text-chalk/70">{r.alt}</p>
+              <ReelActions reel={r} variant="feed" />
+            </div>
+          </section>
+        ))}
       </div>
       <button
         type="button"

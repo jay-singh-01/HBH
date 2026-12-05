@@ -170,3 +170,33 @@ test("service worker serves the offline page", async ({ page, context }) => {
   await expect(page.locator("body")).toContainText(/offline|Lavie/i);
   await context.setOffline(false);
 });
+
+test("share falls back to copying the link", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/bags/trolley-bags?nosplash");
+  await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
+  await page.getByRole("button", { name: "Share" }).click();
+  await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
+    /\/bags\/trolley-bags$/,
+  );
+});
+
+test("reels show real photos (or clips), each labelled and actionable", async ({ page }) => {
+  await page.goto("/?nosplash&tier=c");
+  const reels = page.locator("section[aria-labelledby='reels-title']");
+  await reels.scrollIntoViewIfNeeded();
+  const cards = reels.locator("article");
+  await expect(cards).toHaveCount(6);
+  for (const card of await cards.all()) {
+    await expect(card.locator("img, video")).toHaveCount(1);
+    await expect(card.getByRole("button", { name: /Add to order list/ })).toBeVisible();
+  }
+  await cards
+    .first()
+    .getByRole("button", { name: /Watch full-screen/ })
+    .click();
+  await expect(page.locator("dialog[open] section")).toHaveCount(6);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});

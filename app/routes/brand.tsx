@@ -6,6 +6,7 @@ import { site } from "@content/site";
 import { t } from "@content/strings";
 import { itemsForSupplier } from "~/lib/catalogue.server";
 import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
+import { ShareButton } from "~/components/ShareButton";
 import { PageHeader } from "~/components/PageHeader";
 import { CatalogueGrid } from "~/components/CatalogueGrid";
 import { BagArt } from "~/components/BagArt";
@@ -59,6 +60,12 @@ export default function BrandPage({ loaderData }: Route.ComponentProps) {
                 {b}
               </span>
             ))}
+        </div>
+        <div className="mt-5">
+          <ShareButton
+            title={`${s.name} at Hinglaj Bags, Hubballi`}
+            className="btn btn-sm btn-ghost"
+          />
         </div>
       </PageHeader>
       {loaderData.cats.length > 0 && (

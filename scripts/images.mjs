@@ -6,7 +6,6 @@
  *
  * Sources:
  *  - content/photos/<slot>.(jpg|jpeg|png|webp) for the slots in content/images.json
- *  - content/photos/<slot>.mp4 for clip slots (copied to public/media/)
  *  - content/photos/stock/*.jpg (representative stock photos, see sources.json)
  *  - the `image` column of content/catalogue.csv (paths relative to content/);
  *    rows pointing at photos/stock/… reuse the stock output instead of
@@ -26,7 +25,6 @@ const quiet = process.argv.includes("--quiet");
 const log = (...a) => !quiet && console.log(...a);
 
 const outImg = path.join(root, "public/img");
-const outMedia = path.join(root, "public/media");
 const genDir = path.join(root, "app/generated");
 fs.mkdirSync(genDir, { recursive: true });
 
@@ -101,24 +99,13 @@ const findSource = (dir, name, exts) => {
   return null;
 };
 
-// 1. Slots (our own photos and clips)
+// 1. Slots (our own photos)
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "content/images.json"), "utf8"));
 const photos = path.join(root, "content/photos");
 const slotOut = {};
 for (const s of manifest.slots) {
   const img = findSource(photos, s.id, ["jpg", "jpeg", "png", "webp", "JPG", "JPEG"]);
-  const video = s.video ? findSource(photos, s.id, ["mp4", "MP4"]) : null;
   if (img) slotOut[s.id] = await processImage(img, "slots", s.id);
-  if (video) {
-    fs.mkdirSync(outMedia, { recursive: true });
-    const dest = path.join(outMedia, `${s.id}.mp4`);
-    if (!fs.existsSync(dest) || fs.statSync(dest).mtimeMs < fs.statSync(video).mtimeMs)
-      fs.copyFileSync(video, dest);
-    slotOut[s.id] = {
-      ...(slotOut[s.id] ?? { base: "", width: 1080, height: 1920, widths: [], blur: "" }),
-      video: `/media/${s.id}.mp4`,
-    };
-  }
 }
 
 // 2. Stock photos (category covers + representative item photos)

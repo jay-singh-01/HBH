@@ -13,8 +13,6 @@ export interface ImageInfo {
   widths: number[];
   /** Tiny base64 blur placeholder (data URL). */
   blur: string;
-  /** Video file (public path) for clip slots. */
-  video?: string;
   /** Set when this is a representative stock photo (its name in content/photos/stock). */
   stock?: string;
 }
@@ -30,9 +28,6 @@ export interface SlotMeta {
   credit: string;
   aspect: string;
   art: BagArt;
-  video?: boolean;
-  title?: string;
-  ref?: string;
 }
 export const slotMetas = manifest.slots as SlotMeta[];
 export function slot(id: string) {
