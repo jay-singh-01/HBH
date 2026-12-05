@@ -1,0 +1,265 @@
+{
+  "$comment": "Stock photos used until the shop's own photos arrive. All from Unsplash (Unsplash License: free for commercial use, no attribution required); credited on /credits anyway. Shown with a 'Representative photo' label. Replace with real shop photos as they come in.",
+  "photos": {
+    "college-1": {
+      "alt": "Grey backpack on a rock at sunset",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1509762774605-f07235a08f1f",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "college-2": {
+      "alt": "Student walking down a narrow street with a backpack",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1527631746610-bca00a040d60",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "college-3": {
+      "alt": "Hand holding up a black backpack against a white wall",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1581605405669-fcdf81165afa",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "college-4": {
+      "alt": "Black backpack with a laptop compartment on a dark background",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1585916420730-d7f95e942d43",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "college-5": {
+      "alt": "Brown leather backpack on a plain background",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "corporate-1": {
+      "alt": "Plain jute tote bag against a pale wall",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1544816155-12df9643f363",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "corporate-2": {
+      "alt": "Black canvas tote bag hanging on a chair",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1578237493287-8d4d2b03591a",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "duffel-1": {
+      "alt": "Brown leather duffel bag on the ground",
+      "source": "Unsplash",
+      "url": "https://unsplash.com/photos/BvTUSOqEcGE",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "photographer": "Harsh Jadav"
+    },
+    "handbag-1": {
+      "alt": "Teal handbag with a gold clasp",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1594223274512-ad4803739b7c",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "handbag-2": {
+      "alt": "Pink sling bag with a chain strap on a white block",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "handbag-3": {
+      "alt": "Tan sling bag with a flap on a white background",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1600857062241-98e5dba7f214",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "handbag-4": {
+      "alt": "Beige satchel handbag with a metal clasp",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1612902456551-333ac5afa26e",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "handbag-5": {
+      "alt": "Tan woven leather tote with a chain",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "handbag-6": {
+      "alt": "Orange woven handbag with a top handle",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "handbag-7": {
+      "alt": "Woman carrying a teal tote bag on her shoulder",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1524498250077-390f9e378fc0",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "handbag-8": {
+      "alt": "Three handbags arranged among green leaves and red flowers",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1597633125184-9fd7e54f0ff7",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "handbag-9": {
+      "alt": "Snakeskin-print clutch with a metal clasp",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1563904092230-7ec217b65fe2",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "handbag-10": {
+      "alt": "Two structured handbags in grey and teal",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1564422170194-896b89110ef8",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "kids-1": {
+      "alt": "Small child in a yellow raincoat wearing a blue backpack",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1503919545889-aef636e10ad4",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "kids-2": {
+      "alt": "Maroon backpack on a pale pink background",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1622560480654-d96214fdc887",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "office-1": {
+      "alt": "Hand holding a brown leather laptop bag",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1608731267464-c0c889c2ff92",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "office-2": {
+      "alt": "Brown leather messenger bag on a stone ledge",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1473188588951-666fce8e7c68",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "office-3": {
+      "alt": "Black backpack on a dark background",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1622560481979-f5b0174242a0",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "office-4": {
+      "alt": "Grey satchel with two buckles and a top handle",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1605733513597-a8f8341084e6",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "office-5": {
+      "alt": "Black and maroon backpacks side by side",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1622560481156-01fc7e1693e6",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "school-1": {
+      "alt": "Navy blue backpack standing on a white floor",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "school-2": {
+      "alt": "Grey backpack resting on a black chair",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1546938576-6e6a64f317cc",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "school-3": {
+      "alt": "Person holding a grey backpack by its top handle",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1611010344444-5f9e4d86a6e1",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "sports-1": {
+      "alt": "Blue trekking rucksack with a rolled mat against a tree",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1575844264771-892081089af5",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "sports-2": {
+      "alt": "Hiker with a yellow backpack walking through a green valley",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1501555088652-021faa106b9b",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "sports-3": {
+      "alt": "Two trekkers with large rucksacks on a mountain trail",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1551632811-561732d1e306",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "sports-4": {
+      "alt": "Hand holding up a green backpack with tan straps over a valley",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1491637639811-60e2756cc1c7",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "sports-5": {
+      "alt": "Dark rucksack with orange straps on a rock",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1547949003-9792a18a2601",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "travel-1": {
+      "alt": "Open passport with visa stamps",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1581553673739-c4906b5d0de8",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "trolley-1": {
+      "alt": "Two hard-shell trolley suitcases, cabin and large, at a doorway",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1581553680321-4fffae59fccd",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "wallet-1": {
+      "alt": "Hand holding a brown bi-fold wallet",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1606503825008-909a67e63c3d",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    },
+    "wallet-2": {
+      "alt": "Brown leather wallet against a dark background",
+      "source": "Unsplash",
+      "url": "https://images.unsplash.com/photo-1627123424574-724758594e93",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
+  }
+}

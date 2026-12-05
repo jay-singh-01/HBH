@@ -1,0 +1,68 @@
+{
+  "$comment": "Image slots for our own photos and clips. Drop a file into content/photos/<id>.jpg and run `npm run images`. Until then, an original SVG illustration (art) fills the slot. Clips live in content/videos.json.",
+  "slots": [
+    {
+      "id": "shopfront",
+      "alt": "The Hinglaj Bags shopfront in Belgaum Galli, Durgad Bail",
+      "credit": "",
+      "aspect": "4:5",
+      "art": "trolley"
+    },
+    {
+      "id": "street",
+      "alt": "Belgaum Galli in Durgad Bail at golden hour",
+      "credit": "",
+      "aspect": "16:9",
+      "art": "duffel"
+    },
+    {
+      "id": "stock-wall",
+      "alt": "A wall of stacked bags inside the shop",
+      "credit": "",
+      "aspect": "4:5",
+      "art": "backpack"
+    },
+    {
+      "id": "trolley-lineup",
+      "alt": "A lineup of trolley bags in different sizes",
+      "credit": "",
+      "aspect": "4:3",
+      "art": "trolley"
+    },
+    {
+      "id": "school-lineup",
+      "alt": "School bags lined up by size",
+      "credit": "",
+      "aspect": "4:3",
+      "art": "school"
+    },
+    {
+      "id": "staff-demo",
+      "alt": "A staff member showing the compartments of a backpack",
+      "credit": "",
+      "aspect": "4:5",
+      "art": "backpack"
+    },
+    {
+      "id": "zip-closeup",
+      "alt": "Close-up of a zip and its pull",
+      "credit": "",
+      "aspect": "1:1",
+      "art": "duffel"
+    },
+    {
+      "id": "wheel-closeup",
+      "alt": "Close-up of a trolley's spinner wheels",
+      "credit": "",
+      "aspect": "1:1",
+      "art": "trolley"
+    },
+    {
+      "id": "stitch-closeup",
+      "alt": "Close-up of stitching on a bag seam",
+      "credit": "",
+      "aspect": "1:1",
+      "art": "handbag"
+    }
+  ]
+}
