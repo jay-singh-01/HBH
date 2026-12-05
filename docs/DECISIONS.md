@@ -70,3 +70,11 @@ Every choice made while building, newest last within each section. Defaults from
 
 - `npm run images` (also run automatically before `dev` and `build`): AVIF + WebP + JPEG at 480/768/1080/1440 (never upscaled) and a 16 px blur placeholder, into `public/img/` (gitignored; rebuilt from sources, cached by content hash).
 - Clip slots: drop `content/photos/reel-N.mp4` (+ an optional `.jpg` poster).
+
+## QA (M7)
+
+- **Phone zoom-out bug:** `<fieldset>` defaults to `min-width: min-content`, so the bulk builder's preset rail widened home and `/bulk-order` to 972 px and phones zoomed out. Reset globally; every route is now checked for horizontal overflow in Playwright.
+- **No layout shift:** metric-matched fallback faces (`size-adjust`, ascent/descent overrides measured from the real fonts against Arial) for Bricolage Grotesque and Anek Latin; the hero's big Kannada watermark is an SVG path generated from Anek Kannada at build time (`scripts/fonts.mjs` → `app/scenes/hero-script.generated.ts`), so it needs no font and is never the LCP element.
+- **Lighthouse (mobile, simulated throttling), Dec 2026:** home 97 / 100 / 100 / 100 (CLS 0, TBT ≈ 40 ms); `/bags/school-bags` and `/bulk-order` 100 / 100 / 100 / 100.
+- **Accessibility:** axe-core (WCAG 2.1 AA, serious + critical) runs on ten routes in `tests/a11y.spec.ts`; scroll rails without focusable children get `tabIndex={0}` and a label.
+- **CI:** `.github/workflows/ci.yml` runs typecheck, lint, Prettier, build, budgets, unit tests and the Playwright smoke + a11y suites on every push to `main` and every pull request.

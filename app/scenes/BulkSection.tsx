@@ -16,7 +16,7 @@ export function BulkSection({ items }: { items: ItemLite[] }) {
       <p className="text-sm font-semibold tracking-[.14em] text-muted uppercase">
         {t.bulk.presets}
       </p>
-      <ul className="scroller-x -mx-5 gap-3 px-5">
+      <ul className="scroller-x -mx-5 gap-3 px-5" tabIndex={0} aria-label={t.bulk.presets}>
         {bulkPresets.map((p) => (
           <li key={p.id} className="tag-card w-56 px-4 pt-8 pb-4">
             <span className="tag-hole" aria-hidden="true" />

@@ -1,3 +1,4 @@
+import { heroScript } from "./hero-script.generated";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { categories, categoryBySlug } from "@content/categories";
@@ -29,13 +30,13 @@ export function Hero({ heroLine }: { heroLine?: string }) {
       className="tex-ink relative isolate overflow-hidden text-chalk"
     >
       {/* supergraphic */}
-      <p
+      <svg
         aria-hidden="true"
-        lang="kn"
-        className="hero-script pointer-events-none absolute top-[14%] -right-[12%] -z-10 text-[min(68vw,34rem)] leading-none font-bold text-chalk/[.035] select-none"
+        viewBox={heroScript.viewBox}
+        className="hero-script pointer-events-none absolute top-[8svh] -right-[12%] -z-10 h-auto w-[min(142vw,71rem)] fill-chalk/[.035]"
       >
-        {t.script.bagKn}
-      </p>
+        <path d={heroScript.d} />
+      </svg>
       <div className="hero-pin wrap relative flex min-h-[100svh] flex-col pt-[max(5.5rem,calc(env(safe-area-inset-top)+4.75rem))] pb-6 lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-10 lg:pt-28">
         <div className="hero-copy relative z-10">
           <p className="kicker intro-rise text-brass">{t.hero.kicker}</p>

@@ -2,6 +2,38 @@
 @import "@fontsource-variable/bricolage-grotesque/wght.css";
 @import "@fontsource-variable/anek-latin/wght.css";
 
+/* Metric-matched fallbacks (size-adjust + ascent/descent from the real fonts,
+   measured against Arial/Liberation Sans), so the swap to the web fonts
+   barely moves anything: no layout shift in the hero. */
+@font-face {
+  font-family: "Bricolage Fallback";
+  font-weight: 400 600;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 100.92%;
+  ascent-override: 92.15%;
+  descent-override: 26.75%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bricolage Fallback";
+  font-weight: 700 800;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"),
+    local("Roboto-Bold");
+  size-adjust: 100.92%;
+  ascent-override: 92.15%;
+  descent-override: 26.75%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anek Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 92%;
+  ascent-override: 97.83%;
+  descent-override: 21.74%;
+  line-gap-override: 0%;
+}
+
 /* Script accents, subset at build time by scripts/fonts.mjs */
 @font-face {
   font-family: "Anek Kannada";
@@ -38,8 +70,9 @@
   --color-muted-dark: #a9a49a; /* AA on ink */
   --color-whatsapp: #25d366;
 
-  --font-display: "Bricolage Grotesque Variable", "Anek Latin Variable", system-ui, sans-serif;
-  --font-sans: "Anek Latin Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Fallback", system-ui, sans-serif;
+  --font-sans:
+    "Anek Latin Variable", "Anek Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-kn: "Anek Kannada", "Noto Sans Kannada", sans-serif;
   --font-hi: "Anek Devanagari", "Noto Sans Devanagari", sans-serif;
 
