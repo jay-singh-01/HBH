@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs><radialGradient id="g" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#6a4220"/><stop offset="1" stop-color="#3a2414"/></radialGradient></defs>
+  <rect width="64" height="64" rx="14.08" fill="url(#g)"/>
+  <g transform="translate(3.84 3.84)">
+    <path d="M12.390400000000001 4.5056 H43.9296 L51.814400000000006 12.390400000000001 V51.814400000000006 H4.5056 V12.390400000000001 Z" fill="#FF5B24"/>
+    <path d="M9.0112 15.7696 V47.308800000000005 H47.308800000000005 V15.7696" fill="none" stroke="#101114" stroke-opacity=".35" stroke-width="1.2390400000000001" stroke-dasharray="2.2528 1.6896"/>
+    <circle cx="28.16" cy="11.827200000000001" r="3.6608" fill="#101114" stroke="#D4A537" stroke-width="1.6896"/>
+    <text x="28.16" y="37.1712" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="18.0224" fill="#101114" letter-spacing="-0.5632">HB</text>
+    <text x="28.16" y="45.056000000000004" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="4.7872" fill="#101114" letter-spacing="1.35168">HBX</text>
+  </g></svg>

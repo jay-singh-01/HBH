@@ -31,6 +31,7 @@ const formatDate = (iso: string) => {
 
 /** Itemised order list or bulk order. */
 export function orderMessage(lines: OrderLine[], meta: OrderMeta = {}) {
+  if (!lines.length) return "Namaste! Please send rates for this order:\n\n(add items above)";
   const total = lines.reduce((s, l) => s + l.qty, 0);
   const rows = lines.map((l, i) => {
     const ref = l.category && l.id !== l.category ? `, ref ${l.id}` : "";

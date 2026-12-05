@@ -12,5 +12,8 @@ export default [
   route("order-list", "routes/order-list.tsx"),
   route("about", "routes/about.tsx"),
   route("offline", "routes/offline.tsx"),
+  route("og/:file", "routes/og.tsx"),
+  route("sitemap.xml", "routes/sitemap.tsx"),
+  route("robots.txt", "routes/robots.tsx"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

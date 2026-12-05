@@ -26,7 +26,7 @@ export function StreetArt({ className = "" }: { className?: string }) {
           <rect x={s.w / 2 + 4} y="10" width={s.w / 2 - 12} height="16" fill="#F4F1EA" opacity=".18" />
           {/* awning, scalloped */}
           <path
-            d={`M-2 ${s.h - 46} H${s.w + 2} V${s.h - 36} ${Array.from({ length: Math.ceil(s.w / 12) }, (_, i) => `q6 8 12 0`).join(" ")} V${s.h - 46}Z`}
+            d={`M-2 ${s.h - 46} H${s.w + 2} V${s.h - 36} ${Array.from({ length: Math.ceil(s.w / 12) }, () => `q6 8 12 0`).join(" ")} V${s.h - 46}Z`}
             fill={s.a}
           />
           <rect x="6" y={s.h - 30} width={s.w - 12} height="30" fill="#101114" opacity=".55" />

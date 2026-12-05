@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo, useState } from "react";
 import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { bulkPresets } from "@content/bulk";
 import { categories, categoryBySlug } from "@content/categories";
 import { t } from "@content/strings";
@@ -23,16 +23,16 @@ const schema = z.object({
   lines: z
     .array(
       z.object({
-        ref: z.string().min(1, "Choose an item"),
-        qty: z.number().int().min(1),
-        note: z.string().max(140).optional(),
+        ref: z.string().check(z.minLength(1, "Choose an item")),
+        qty: z.number().check(z.int(), z.minimum(1)),
+        note: z.optional(z.string().check(z.maxLength(140))),
       }),
     )
-    .min(1, t.bulk.empty),
-  shop: z.string().trim().min(2, "Add your shop or organisation name"),
-  town: z.string().trim().min(2, "Add your town"),
-  name: z.string().trim().max(60).optional(),
-  needBy: z.string().optional(),
+    .check(z.minLength(1, t.bulk.empty)),
+  shop: z.string().check(z.trim(), z.minLength(2, "Add your shop or organisation name")),
+  town: z.string().check(z.trim(), z.minLength(2, "Add your town")),
+  name: z.optional(z.string().check(z.trim(), z.maxLength(60))),
+  needBy: z.optional(z.string()),
   fulfilment: z.enum(["delivery", "pickup"]),
 });
 type FormValues = z.infer<typeof schema>;

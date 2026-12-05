@@ -18,20 +18,14 @@ export function Footer() {
     <footer className="tex-ink relative overflow-hidden pb-28 text-chalk lg:pb-10">
       <div className="zipper-band" aria-hidden="true" />
       {/* The tie-off: the stitch line ends in a knot. */}
+      <svg width="44" height="96" viewBox="0 0 44 96" aria-hidden="true" className="absolute top-[22px] left-[-12px] text-brass/80 md:left-[-4px]">
+        <path d="M22 0 V54" stroke="currentColor" strokeWidth="2" strokeDasharray="6 6" fill="none" />
+        <path d="M22 54 C 6 58, 6 78, 22 76 C 38 74, 36 56, 22 62 C 12 66, 16 86, 30 92" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <circle cx="30" cy="92" r="3" fill="currentColor" />
+      </svg>
       <div className="wrap pt-14">
-        <div className="flex items-start gap-4">
-          <svg width="44" height="96" viewBox="0 0 44 96" aria-hidden="true" className="shrink-0 text-brass">
-            <path d="M22 0 V54" stroke="currentColor" strokeWidth="2.5" strokeDasharray="7 6" fill="none" />
-            <path
-              d="M22 54 C 6 58, 6 78, 22 76 C 38 74, 36 56, 22 62 C 12 66, 16 86, 30 92"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              fill="none"
-              strokeLinecap="round"
-            />
-            <circle cx="30" cy="92" r="3" fill="currentColor" />
-          </svg>
-          <p className="max-w-xl pt-10 font-display text-[clamp(2rem,7vw,3.75rem)] leading-[.95] font-bold tracking-tight">
+        <div className="flex items-start gap-4 pl-4 md:pl-0">
+          <p className="max-w-xl pt-6 font-display text-[clamp(2rem,7vw,3.75rem)] leading-[.95] font-bold tracking-tight">
             {t.footer.tieOff}
           </p>
         </div>

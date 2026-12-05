@@ -1,0 +1,72 @@
+# Decisions
+
+Every choice made while building, newest last within each section. Defaults from the brief are listed first.
+
+## Defaults from the brief (already decided)
+
+- Brand "Hinglaj Bags"; house label "Hinglaj Select" (`content/site.ts`).
+- `SITE_URL` env for canonical / sitemap / OG; default `http://localhost:5173`. On Netlify, `URL` is used if `SITE_URL` isn't set.
+- Node 22 LTS + npm; Netlify via `netlify.toml` (`NODE_VERSION = "22"`).
+- Missing data hides its button or line (phone, WhatsApp, MOQs, payment modes).
+- Ask on WhatsApp → Call → Directions fallback, with the button label changing to match.
+- Quiz budget bands: under ₹500; ₹500–1,500; ₹1,500–4,000; ₹4,000+ (`content/quiz.ts`).
+- Steppers: 1s to 10, 5s to 50, 10s beyond. MOQ chips only where `content/categories.ts` sets `moq`.
+- Placeholder illustrations until real photos/catalogues arrive.
+- English UI with Kannada accents and one Hindi line; all strings in `content/strings.ts`.
+- No analytics.
+
+## Stack
+
+- **Versions (Dec 2026):** React 19.3.1, React Router 8.5.3 (framework mode, `ssr: false`, everything prerendered), Vite 8.4, Tailwind 4.3, GSAP 3.15, Lenis 1.3, Motion 15.0 (latest stable; the brief said v14, the API we use is unchanged), React Hook Form 7.92, Zod 4.6, sharp 0.35, TypeScript 6.0.
+- **Route transitions:** React 19.3 `<ViewTransition>` around `<Outlet>`; RR wraps navigations in `startTransition` by default, so this works without RR's deprecated view-transition props. Category tags use `name="tag-<slug>"` for the shared-element morph into the category header.
+- **Loaders at build time:** category/brand/home data comes from `loader`s that run during prerender (`app/lib/catalogue.server.ts`), so the CSV parser and the catalogue never ship to the browser; the client gets small `.data` files.
+- **Resource routes** generate `/sitemap.xml`, `/robots.txt` and every OG image (`/og/*.png`) at build time via prerender: one build step, works on Netlify without a browser.
+- **`@gsap/react` removed:** `useGSAP` imports `gsap` statically, which would put GSAP (+ plugins) into the initial route bundle. Instead `app/motion/useScene.ts` lazy-loads GSAP and the scene module after hydration and scopes everything to a `gsap.context()` that reverts on unmount. Same lifecycle guarantees, ~45 KB less initial JS.
+- **Plugins registered:** ScrollTrigger, SplitText, MotionPathPlugin. DrawSVG is replaced by CSS scroll-driven `stroke-dashoffset` (off the main thread); Observer, Flip and MorphSVG weren't needed, so they aren't registered.
+- **Motion:** `LazyMotion` + `domAnimation`, loaded asynchronously, `m.*` components only (strict). Used for spring press-scale and tag-swing; the quiz uses native scroll-snap instead of drag so `domMax` isn't needed.
+- **No shadcn/ui:** the native `<dialog>` gives a focus trap, Esc, inert background and top-layer for the order-list sheet, menu and reels feed with zero JS. Animated with `@starting-style` + `transition-behavior: allow-discrete`.
+- **Zod mini** (`zod/mini`) for the bulk builder: same validation, ~17 KB less JS, keeping `/bulk-order` inside the 180 KB budget.
+- **Fonts:** Bricolage Grotesque (display) + Anek Latin (UI) via Fontsource; Anek Kannada and Anek Devanagari are **subset at build time** to just the characters the site uses (`scripts/fonts.mjs`, harfbuzz via `subset-font`): 19 KB and 5 KB instead of 114 KB and 258 KB. Initial fonts: 108 KB.
+- **Dependencies added beyond the brief:** `subset-font` (font subsetting), `pdf-to-img` (PDF catalogue pages → images; MIT, wraps pdfjs), `@hookform/resolvers` (RHF ↔ Zod). All dev-only except the resolver.
+
+## Device tiers
+
+- Decided once by an inline boot script before first paint (`app/motion/tier.ts`): C if reduced motion, Save-Data, ≤2 GB memory or ≤2 cores; A if ≥6 cores and ≥6 GB (unknown memory counts as 8, so recent iPhones get A); B otherwise. A typical ₹12,000 phone (8 × A55, 4 GB) lands on B.
+- `?tier=a|b|c` overrides for testing; `?nosplash` skips the splash.
+
+## Design
+
+- Hero: dark "ink" with a denim glow, so the leather-dark splash opens onto a contrasting stage; tag-orange CTAs; brass accents.
+- The hero bag is a holdall (doctor-bag mouth) rather than a backpack, because its mouth can visibly *unzip and open* in 2D.
+- The baggage carousel is a perspective oval (far run + near run) rather than a flat arc: it reads instantly as an airport carousel on a phone.
+- Brand names are set in type, not logos, until real logo files are supplied (`logo` in `content/suppliers.ts`).
+- The page-long stitch line runs in the left gutter (10 px on phones) so it never crosses body text.
+- Reels without real clips show an animated SVG poster and a "Clip coming soon" label rather than pretending to be video.
+- Bulk-order output and the order list share one message builder (`app/lib/messages.ts`).
+
+## Content and truthfulness
+
+- **Starter catalogue:** brand sites aren't reachable from the build environment, so `content/catalogue.csv` is seeded with *representative item types* per category (origin `starter`), under Hinglaj Select or under a brand only where the brief says that brand is known for that kind of bag. No model names, prices, MOQs or stock counts. Every item shows "Available to order". Replace or extend with `npm run import:catalogue`.
+- Brand stories say only what the brief's supplier table says (company, known-for). No founding dates or claims.
+- "Stitch by stitch" advice is general (zip sizes, stitch density, wheel types, denier, PC vs ABS), with no claims about this shop's stock.
+- Delivery note: says delivery is offered (Google listing) and that area/charges/timing are confirmed on WhatsApp or by phone, nothing more.
+- Trade terms on `/wholesale` are empty in `content/wholesale.ts` → hidden in production, visible as TODOs in development.
+- `/about` is placeholder copy plus TODOs. No founders, dates or awards.
+- No `Review`/`AggregateRating` markup; reviews link to the Google Maps listing.
+- Every Kannada/Hindi string is marked `// REVIEW native speaker` in `content/strings.ts`.
+
+## Seasons
+
+- Ranges overlap in the brief (festive Oct–Nov vs wedding Nov–Feb; summer Apr–May vs school May–Jun), so they are split: festive 1 Oct–15 Nov, wedding 16 Nov–28 Feb, summer travel 1 Apr–10 May, school reopening 11 May–30 Jun, college 1 Jul–31 Aug; March and September use the default theme. First match wins; editable in `content/seasons.ts`.
+- The prerendered HTML carries the build-day season; the client switches to today's season (IST) after hydration, so a stale deploy still shows the right theme.
+
+## Hosting and offline
+
+- Netlify: prerendered files are served as-is; unknown paths fall back to `__spa-fallback.html` (rendered as the 404 page by the router).
+- Service worker (`build/client/sw.js`, generated): precaches JS/CSS, fonts and the shell pages (/, /offline, /order-list, /bulk-order, /visit, /bags, /wholesale); network-first for pages and route data, cache-first for hashed assets; `/offline` as the last resort. Order list, bulk builder and quiz work offline.
+- Pull-to-refresh is custom only in standalone (installed) mode; browser tabs keep the native gesture.
+
+## Images
+
+- `npm run images` (also run automatically before `dev` and `build`): AVIF + WebP + JPEG at 480/768/1080/1440 (never upscaled) and a 16 px blur placeholder, into `public/img/` (gitignored; rebuilt from sources, cached by content hash).
+- Clip slots: drop `content/photos/reel-N.mp4` (+ an optional `.jpg` poster).

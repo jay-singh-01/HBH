@@ -8,15 +8,20 @@
   },
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build && node scripts/postbuild.mjs",
-    "preview": "vite preview --outDir build/client --port 4173",
+    "predev": "node scripts/fonts.mjs && node scripts/images.mjs --quiet",
+    "build": "node scripts/fonts.mjs && node scripts/images.mjs --quiet && react-router build && node scripts/postbuild.mjs",
+    "preview": "node scripts/serve.mjs 4173",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "playwright test",
+    "test": "node --test tests/*.test.mjs && playwright test",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "budgets": "node scripts/budgets.mjs",
     "images": "node scripts/images.mjs",
+    "icons": "node scripts/icons.mjs",
     "import:catalogue": "node scripts/import-catalogue.mjs",
-    "budgets": "node scripts/budgets.mjs"
+    "screenshots": "node scripts/shoot.mjs"
   },
   "dependencies": {
     "@fontsource-variable/anek-devanagari": "5.3.0",
@@ -44,6 +49,7 @@
     "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.0",
+    "pdf-to-img": "7.0.2",
     "playwright-core": "1.65.2",
     "prettier": "3.10.2",
     "prettier-plugin-tailwindcss": "0.8.1",
