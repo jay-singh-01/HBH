@@ -73,7 +73,9 @@ To use a different photo for a category, change `photo` in `content/categories.t
 
 ### Add photos and clips
 
-Follow [`docs/PHOTO_SHOT_LIST.md`](docs/PHOTO_SHOT_LIST.md): drop files with the exact names (e.g. `shopfront.jpg`, `reel-1.mp4`) into `content/photos/`, then push. The build makes AVIF/WebP/JPEG sizes and blur placeholders automatically, and the illustration in that slot is replaced.
+Follow [`docs/PHOTO_SHOT_LIST.md`](docs/PHOTO_SHOT_LIST.md): drop photos with the exact names (e.g. `shopfront.jpg`) into `content/photos/` and clips (e.g. `reel-1.mp4`, any phone format) into `content/videos/`, then push. The build makes AVIF/WebP/JPEG sizes and blur placeholders for photos, and converts each clip to a small, silent, phone-friendly MP4 (about 1.5 MB) with a poster. Clip captions and links (category or brand) are in `content/videos.json`; until a clip exists, its reel shows a slow camera move across a photo.
+
+Video files you put in a brand's catalogue folder (`content/catalogues/<brand-id>/`) are converted by `npm run import:catalogue` and appear as that brand's reels.
 
 ### Add brand catalogues
 

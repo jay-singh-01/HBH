@@ -1,13 +1,10 @@
-import { lazy, Suspense } from "react";
 import { Link } from "react-router";
 import { bulkPresets } from "@content/bulk";
 import { t } from "@content/strings";
 import type { ItemLite } from "~/lib/catalogue-types";
 import { LazyMount } from "~/components/LazyMount";
 
-const BulkBuilder = lazy(() =>
-  import("~/components/BulkBuilder").then((m) => ({ default: m.BulkBuilder })),
-);
+const loadBulk = () => import("~/components/BulkBuilder").then((m) => m.BulkBuilder);
 
 /** S6: the trader's tool, lazy-loaded as it nears the viewport. */
 export function BulkSection({ items }: { items: ItemLite[] }) {
@@ -38,11 +35,7 @@ export function BulkSection({ items }: { items: ItemLite[] }) {
           {t.bulk.title}
         </h2>
         <p className="mt-4 mb-10 text-lg text-muted">{t.bulk.sub}</p>
-        <LazyMount placeholder={teaser}>
-          <Suspense fallback={teaser}>
-            <BulkBuilder items={items} />
-          </Suspense>
-        </LazyMount>
+        <LazyMount placeholder={teaser} load={loadBulk} props={{ items }} />
       </div>
     </section>
   );

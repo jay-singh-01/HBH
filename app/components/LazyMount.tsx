@@ -1,34 +1,60 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  startTransition,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 
 /**
- * Mounts heavy children only when the placeholder nears the viewport. The
+ * Mounts a heavy component only when the placeholder nears the viewport. The
  * placeholder (prerendered, meaningful content) is shown until then.
+ *
+ * The component's chunk is fetched while the browser is idle after load, and
+ * it mounts as a transition, so React renders it in small slices instead of
+ * one long task mid-scroll. (No Suspense: the page-level <ViewTransition> is
+ * update="none", so this never snapshots the page.)
  */
-export function LazyMount({
-  children,
+export function LazyMount<P extends object>({
   placeholder,
+  load,
+  props,
   margin = "600px",
 }: {
-  children: ReactNode;
   placeholder: ReactNode;
+  load: () => Promise<ComponentType<P>>;
+  props: P;
   margin?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [show, setShow] = useState(false);
+  const [Comp, setComp] = useState<ComponentType<P> | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    let alive = true;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e!.isIntersecting) {
-          setShow(true);
-          io.disconnect();
-        }
+        if (!e!.isIntersecting) return;
+        io.disconnect();
+        load()
+          .then((C) => alive && startTransition(() => setComp(() => C)))
+          .catch(() => {});
       },
       { rootMargin: margin },
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, [margin]);
-  return <div ref={ref}>{show ? children : placeholder}</div>;
+    let idle = 0;
+    const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
+    const timer = window.setTimeout(() => {
+      idle = ric(() => void load().catch(() => {}), { timeout: 4000 });
+    }, 2500);
+    return () => {
+      alive = false;
+      io.disconnect();
+      clearTimeout(timer);
+      if (idle) window.cancelIdleCallback?.(idle);
+    };
+  }, [margin, load]);
+  return <div ref={ref}>{Comp ? <Comp {...props} /> : placeholder}</div>;
 }

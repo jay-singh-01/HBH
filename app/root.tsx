@@ -1,5 +1,6 @@
 import { ViewTransition } from "react";
 import {
+  useLocation,
   isRouteErrorResponse,
   Links,
   Meta,
@@ -85,6 +86,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <MotionProvider>
       <a
@@ -95,7 +97,10 @@ export default function App() {
       </a>
       <StitchProgress />
       <Header />
-      <ViewTransition>
+      {/* Keyed by page and update="none": only navigations (exit + enter) animate.
+          In-page updates (lazy sections mounting, filters) never start a
+          page-wide view transition. */}
+      <ViewTransition key={pathname} update="none">
         <Outlet />
       </ViewTransition>
       <Footer />

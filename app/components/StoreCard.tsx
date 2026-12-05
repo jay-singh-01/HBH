@@ -68,7 +68,9 @@ export function HoursTable() {
 }
 
 /** "Find us in Durgad Bail": street art, address, hours, open-now, actions. */
-export function StoreCard() {
+/** `level`: heading level for the card's small headings (2 when the card sits right under the page h1). */
+export function StoreCard({ level = 3 }: { level?: 2 | 3 }) {
+  const H = level === 2 ? "h2" : "h3";
   return (
     <div className="overflow-hidden rounded-[28px] bg-ink-2 text-chalk shadow-[var(--shadow-lift)] ring-1 ring-chalk/10">
       <a
@@ -78,15 +80,15 @@ export function StoreCard() {
         className="block"
         aria-label={t.visit.openInMaps}
       >
-        <StreetArt className="h-auto w-full" />
+        <StreetArt className="h-auto w-full" decorative />
       </a>
       <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-2">
         <div className="space-y-4">
           <OpenBadge />
           <div>
-            <h3 className="text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
+            <H className="text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
               {t.visit.address}
-            </h3>
+            </H>
             <address className="mt-1 text-lg leading-snug not-italic">{fullAddress}</address>
             {store.landmark ? (
               <p className="mt-1 text-muted-dark">{store.landmark}</p>
@@ -131,9 +133,9 @@ export function StoreCard() {
           </div>
         </div>
         <div>
-          <h3 className="mb-2 text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
+          <H className="mb-2 text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
             {t.visit.hours}
-          </h3>
+          </H>
           <HoursTable />
           <a
             href={mapsPlaceUrl}

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type ComponentType, type RefObject } from "react";
 import { categoryBySlug } from "@content/categories";
 import { suppliers } from "@content/suppliers";
 import { t } from "@content/strings";
@@ -12,7 +12,10 @@ import { RepNote } from "~/components/CategoryPhoto";
 import { PressButton } from "~/components/Press";
 import { PlusIcon } from "~/components/Icons";
 
-const ReelsFeed = lazy(() => import("./ReelsFeed"));
+type FeedProps = { reels: Reel[]; start: number; onClose: () => void };
+// Loaded on first tap and mounted without Suspense, so opening the feed never
+// starts a page-wide view transition.
+const loadFeed = () => import("./ReelsFeed").then((m) => m.default as ComponentType<FeedProps>);
 
 /**
  * S5 "Unbox it": a swipeable rail of vertical reels. Tapping one opens the
@@ -22,6 +25,16 @@ const ReelsFeed = lazy(() => import("./ReelsFeed"));
  */
 export function Reels() {
   const [open, setOpen] = useState<number | null>(null);
+  const [Feed, setFeed] = useState<ComponentType<FeedProps> | null>(null);
+  const openAt = (i: number) => {
+    if (Feed) return setOpen(i);
+    loadFeed()
+      .then((C) => {
+        setFeed(() => C);
+        setOpen(i);
+      })
+      .catch(() => {});
+  };
   const list = reels();
   if (!list.length) return null;
   const clips = hasRealClips();
@@ -37,15 +50,11 @@ export function Reels() {
       <ul className="scroller-x mt-8 gap-3 px-5 pb-2 md:px-10" aria-label={t.reels.title}>
         {list.map((r, i) => (
           <li key={r.id} className="w-[min(62vw,15rem)]">
-            <ReelCard reel={r} index={i} onOpen={() => setOpen(i)} />
+            <ReelCard reel={r} index={i} onOpen={() => openAt(i)} />
           </li>
         ))}
       </ul>
-      {open !== null && (
-        <Suspense fallback={null}>
-          <ReelsFeed reels={list} start={open} onClose={() => setOpen(null)} />
-        </Suspense>
-      )}
+      {open !== null && Feed && <Feed reels={list} start={open} onClose={() => setOpen(null)} />}
     </section>
   );
 }

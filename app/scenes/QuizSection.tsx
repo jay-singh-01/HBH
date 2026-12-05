@@ -1,10 +1,9 @@
-import { lazy, Suspense } from "react";
 import { useOptions } from "@content/quiz";
 import { t } from "@content/strings";
 import type { ItemLite } from "~/lib/catalogue-types";
 import { LazyMount } from "~/components/LazyMount";
 
-const Quiz = lazy(() => import("./Quiz").then((m) => ({ default: m.Quiz })));
+const loadQuiz = () => import("./Quiz").then((m) => m.Quiz);
 
 /** S7 wrapper: a static first question in the HTML; the quiz loads near the viewport. */
 export function QuizSection({ items }: { items: ItemLite[] }) {
@@ -34,11 +33,5 @@ export function QuizSection({ items }: { items: ItemLite[] }) {
       </div>
     </section>
   );
-  return (
-    <LazyMount placeholder={placeholder}>
-      <Suspense fallback={placeholder}>
-        <Quiz items={items} />
-      </Suspense>
-    </LazyMount>
-  );
+  return <LazyMount placeholder={placeholder} load={loadQuiz} props={{ items }} />;
 }

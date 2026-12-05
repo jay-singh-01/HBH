@@ -28,7 +28,7 @@ export default function Visit() {
       />
       <section className="tex-canvas py-10 md:py-14">
         <div className="wrap">
-          <StoreCard />
+          <StoreCard level={2} />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               {

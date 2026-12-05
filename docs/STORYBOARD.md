@@ -73,7 +73,7 @@ Infinite marquee of brand names (linear `belt` easing, pauses on hover/focus; wr
 
 ## S5 Reels: "unbox it"
 
-A swipeable rail of 9:16 clip cards with poster first; overlay: name, "+ Add to order list", "Ask on WhatsApp". Tap → full-screen vertical snap feed in a native `<dialog>` (lazy-loaded), always closable with ✕ or Esc. Clips play only at ≥60% visibility and pause otherwise; `preload="none"` until within 300 px, then `metadata`. Tier C: tap-to-play with native controls. Until real clips exist, the poster is an animated SVG loop.
+A swipeable rail of 9:16 clip cards with poster first; overlay: name, "+ Add to order list", "Ask on WhatsApp". Tap → full-screen vertical snap feed in a native `<dialog>` (lazy-loaded), always closable with ✕ or Esc. Clips play only at ≥60% visibility and pause otherwise; `preload="none"` until within 300 px, then `metadata`. Tier C: tap-to-play with native controls. Until real clips exist, each reel is a slow camera move across a real photo (pan, 1.02→1.16 zoom, a few degrees of turn, 16 s alternate, transform only; three different moves so neighbours differ), captioned with what the photo shows and labelled "Representative photo". Kicker switches from "Unbox it" to "Up close" while there are no clips. Tier C and reduced motion: static photo.
 
 ## S6 Bulk-order builder
 

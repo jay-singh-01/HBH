@@ -35,6 +35,7 @@ export default function Bags({ loaderData }: Route.ComponentProps) {
           {categories.map((c, i) => (
             <li key={c.slug}>
               <CategoryTag
+                level={2}
                 category={c}
                 count={loaderData.counts[c.slug]}
                 index={i}

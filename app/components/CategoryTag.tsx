@@ -15,6 +15,7 @@ export function CategoryTag({
   index,
   vtName = true,
   eager,
+  level = 3,
 }: {
   category: Category;
   count?: number;
@@ -22,7 +23,10 @@ export function CategoryTag({
   index?: number;
   vtName?: boolean;
   eager?: boolean;
+  /** Heading level of the tag's title: 2 where the tags sit right under the page h1. */
+  level?: 2 | 3;
 }) {
+  const H = level === 2 ? "h2" : "h3";
   const card = (
     <div className="tag-card flex h-full flex-col px-4 pt-9 pb-4">
       <span className="tag-hole" aria-hidden="true" />
@@ -42,7 +46,7 @@ export function CategoryTag({
           </span>
         )}
       </div>
-      <h3 className="text-[1.35rem] leading-[1.02] font-bold">{category.name}</h3>
+      <H className="text-[1.35rem] leading-[1.02] font-bold">{category.name}</H>
       <p className="mt-1 line-clamp-2 text-sm leading-snug text-muted">{category.short}</p>
       <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
         {count !== undefined && count > 0 && (

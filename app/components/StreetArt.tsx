@@ -1,5 +1,12 @@
 /** Original stylised street: Belgaum Galli, Durgad Bail, with the shop pin. */
-export function StreetArt({ className = "" }: { className?: string }) {
+/** `decorative`: inside a link that is already labelled, so hide it from assistive tech. */
+export function StreetArt({
+  className = "",
+  decorative,
+}: {
+  className?: string;
+  decorative?: boolean;
+}) {
   const shops = [
     { x: 0, w: 70, h: 92, c: "#24406B", a: "#D4A537" },
     { x: 74, w: 58, h: 78, c: "#5B6B3A", a: "#F4F1EA" },
@@ -11,8 +18,12 @@ export function StreetArt({ className = "" }: { className?: string }) {
     <svg
       viewBox="0 0 360 220"
       className={className}
-      role="img"
-      aria-label="Illustrated map of Belgaum Galli in Durgad Bail with the Hinglaj Bags shop pinned"
+      {...(decorative ? { "aria-hidden": true } : { role: "img" })}
+      aria-label={
+        decorative
+          ? undefined
+          : "Illustrated map of Belgaum Galli in Durgad Bail with the Hinglaj Bags shop pinned"
+      }
     >
       <rect width="360" height="220" fill="#1a1b1f" />
       {/* sky glow */}

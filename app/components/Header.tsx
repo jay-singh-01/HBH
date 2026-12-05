@@ -43,7 +43,10 @@ export function Header() {
             className={`${pill} pointer-events-auto h-11 gap-2 pr-4 pl-1.5 font-display text-[1.05rem] font-bold tracking-tight`}
             aria-label={`${site.brandName}, home`}
           >
-            <span className="grid size-8 place-items-center rounded-full bg-tag text-[.65rem] font-extrabold tracking-wider text-ink">
+            <span
+              aria-hidden="true"
+              className="grid size-8 place-items-center rounded-full bg-tag text-[.65rem] font-extrabold tracking-wider text-ink"
+            >
               HB
             </span>
             {site.brandName}
