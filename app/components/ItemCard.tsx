@@ -6,6 +6,7 @@ import { itemMessage } from "~/lib/messages";
 import { AddToList } from "./AddToList";
 import { AskButton } from "./AskButton";
 import { Picture } from "./Picture";
+import { RepNote } from "./CategoryPhoto";
 
 /** One catalogue item: picture, caption, chips, quantity + add, ask. */
 export function ItemCard({ item }: { item: Item }) {
@@ -13,16 +14,32 @@ export function ItemCard({ item }: { item: Item }) {
   return (
     <article className="grid grid-cols-[minmax(0,36%)_minmax(0,1fr)] overflow-hidden rounded-[22px] bg-white shadow-[0_1px_0_rgb(16_17_20/.06),0_12px_30px_-18px_rgb(16_17_20/.35)] ring-1 ring-ink/5 sm:flex sm:flex-col">
       <div className="relative min-w-0">
-        <Picture
-          className="h-full w-full sm:h-auto"
-          img={item.img}
-          alt={item.alt}
-          art={cat?.art ?? "backpack"}
-          aspect="4 / 3"
-          surface="var(--color-chalk-2)"
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          slot={`item:${item.id}`}
-        />
+        {item.img ? (
+          <>
+            <Picture
+              className="h-full w-full sm:h-auto"
+              img={item.img}
+              alt={item.alt}
+              art={cat?.art ?? "backpack"}
+              aspect="4 / 3"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 40vw"
+            />
+            {item.img.stock && <RepNote />}
+          </>
+        ) : (
+          // No photo yet (e.g. a brand row awaiting its catalogue images): a clean
+          // type tile, never another product's photo.
+          <div
+            className="tex-canvas flex h-full min-h-32 w-full flex-col justify-end bg-chalk-2 p-3 sm:aspect-[4/3] sm:p-4"
+            role="img"
+            aria-label={`${item.brand} ${item.name}: ${t.item.photoSoon}`}
+          >
+            <span className="font-display text-lg leading-none font-bold tracking-tight text-ink/80 sm:text-2xl">
+              {item.brand}
+            </span>
+            <span className="mt-1 text-[11px] text-muted sm:text-xs">{t.item.photoSoon}</span>
+          </div>
+        )}
         <span
           className={`chip absolute top-2 left-2 text-[11px] sm:top-3 sm:left-3 sm:text-[13px] ${item.inStock ? "bg-olive text-chalk" : "bg-chalk/95 text-ink"}`}
         >

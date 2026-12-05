@@ -11,7 +11,10 @@ import { PressButton } from "~/components/Press";
 import { PlusIcon } from "~/components/Icons";
 
 const ReelsFeed = lazy(() => import("./ReelsFeed"));
-export const reels = () => slotMetas.filter((s) => s.video);
+/** Clip slots that have a real clip. Without any, the section is hidden in
+ *  production (and shows its placeholders in development). */
+export const reels = () =>
+  slotMetas.filter((s) => s.video && (import.meta.env.DEV || slotImage(s.id)?.video));
 
 /**
  * S5 "Unbox it": a swipeable rail of vertical clips. Tapping one opens the
@@ -21,6 +24,7 @@ export const reels = () => slotMetas.filter((s) => s.video);
 export function Reels() {
   const [open, setOpen] = useState<number | null>(null);
   const list = reels();
+  if (!list.length) return null;
   return (
     <section aria-labelledby="reels-title" className="tex-ink cv-auto relative py-20 text-chalk">
       <div className="wrap">

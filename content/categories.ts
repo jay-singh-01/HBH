@@ -18,6 +18,8 @@ export interface Category {
   /** Three-letter code printed on the luggage tag, after HBX. */
   code: string;
   art: BagArt;
+  /** Cover photo: a file name (without .jpg) in content/photos/stock/ or, later, your own photo. */
+  photo?: string;
   story: string;
   sizeGuideTitle: string;
   sizeGuide: SizeRow[];
@@ -31,6 +33,7 @@ export const categories: Category[] = [
     short: "LKG to Class 12, every size and print",
     code: "SCH",
     art: "school",
+    photo: "school-1",
     story:
       "School bags for every class, from first-day nursery packs to roomy high-school backpacks with padded straps. Come before the June reopening rush, or send your list on WhatsApp and we'll keep it ready.",
     sizeGuideTitle: "Pick the size by class",
@@ -47,6 +50,7 @@ export const categories: Category[] = [
     short: "Daily carry for college and coaching",
     code: "CLG",
     art: "backpack",
+    photo: "college-1",
     story:
       "Backpacks for college, coaching classes and the daily bus ride, with laptop sleeves, bottle pockets and straps that hold up to a full semester.",
     sizeGuideTitle: "Match the laptop and the load",
@@ -63,6 +67,7 @@ export const categories: Category[] = [
     short: "Messengers, briefcases, laptop sleeves",
     code: "OFC",
     art: "laptop",
+    photo: "office-1",
     story:
       "Office bags for every desk: slim laptop sleeves, messengers, briefcases and executive backpacks. A good choice for corporate gifting too.",
     sizeGuideTitle: "Measure the laptop, not the screen",
@@ -78,6 +83,7 @@ export const categories: Category[] = [
     short: "Cabin, medium, large and sets of three",
     code: "TRL",
     art: "trolley",
+    photo: "trolley-1",
     story:
       "Hard and soft trolleys in cabin, medium and large sizes, and matching sets of three. Popular for weddings, family trips and gifting.",
     sizeGuideTitle: "Trolley sizes (height including wheels)",
@@ -94,6 +100,7 @@ export const categories: Category[] = [
     short: "Weekenders, rolling duffels, travel kits",
     code: "DUF",
     art: "duffel",
+    photo: "duffel-1",
     story:
       "Duffels and travel bags for bus and train journeys, weekend trips and pilgrimages. Easy to carry, easy to stack on a rack.",
     sizeGuideTitle: "How much will you carry?",
@@ -109,6 +116,7 @@ export const categories: Category[] = [
     short: "Totes, slings, clutches, everyday handbags",
     code: "LDS",
     art: "handbag",
+    photo: "handbag-4",
     story:
       "Handbags, totes, sling bags and clutches for daily use, office and functions. New styles come in through the year.",
     sizeGuideTitle: "Choose by what goes inside",
@@ -125,6 +133,7 @@ export const categories: Category[] = [
     short: "Wallets, card holders, utility pouches",
     code: "WLT",
     art: "wallet",
+    photo: "wallet-1",
     story:
       "Wallets for men and women, card holders, coin purses and zip pouches. Small items that sell all year at a shop counter.",
     sizeGuideTitle: "Wallet types",
@@ -141,6 +150,7 @@ export const categories: Category[] = [
     short: "Character prints, tiny backpacks, tiffin bags",
     code: "KDS",
     art: "kids",
+    photo: "kids-1",
     story:
       "Small, light bags for little ones: picnic packs, tiffin bags and bright printed backpacks that fit small shoulders.",
     sizeGuideTitle: "Fit for small shoulders",
@@ -156,6 +166,7 @@ export const categories: Category[] = [
     short: "Gym duffels, kit bags, rucksacks",
     code: "SPT",
     art: "duffel",
+    photo: "sports-1",
     story:
       "Gym bags with shoe compartments, kit bags for cricket and football, and rucksacks for treks in the Western Ghats.",
     sizeGuideTitle: "From gym to trek",
@@ -172,6 +183,7 @@ export const categories: Category[] = [
     short: "Locks, tags, rain covers, neck pillows",
     code: "ACC",
     art: "sling",
+    photo: "travel-1",
     story:
       "The small things every traveller forgets: number locks, luggage tags, rain covers, neck pillows and organiser pouches.",
     sizeGuideTitle: "Good to have",
@@ -187,6 +199,7 @@ export const categories: Category[] = [
     short: "Bulk bags for companies, events and NGOs",
     code: "CRP",
     art: "laptop",
+    photo: "corporate-1",
     story:
       "Bulk bags for companies, conferences, schools, NGOs and events. Tell us the quantity and the need-by date on WhatsApp and we'll suggest options.",
     sizeGuideTitle: "Plan a bulk order",

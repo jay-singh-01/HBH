@@ -1,6 +1,6 @@
 # Photo and clip shot list
 
-Drop each file into `content/photos/` using the exact file name below, then run `npm run images` (or just push: the build runs it). Until a file exists, an original illustration fills the slot. Alt text and credits live in `content/images.json`.
+Real shop photos always beat the representative stock photos in `content/photos/stock/` (see the README): replace them as soon as you can. Drop each file into `content/photos/` using the exact file name below, then run `npm run images` (or just push: the build runs it). Until a file exists, an original illustration fills the slot. Alt text and credits live in `content/images.json`.
 
 **General:** shoot on a phone in good daylight, rear camera, highest resolution, no digital zoom, no filters. Keep the horizon level. Avoid people's faces unless they've agreed. JPG for photos, MP4 (H.264) for clips. Vertical clips: 1080×1920, 6–10 s, steady, no music needed (clips play muted).
 

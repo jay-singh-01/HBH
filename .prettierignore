@@ -4,3 +4,4 @@ public/img
 content/catalogue.csv
 package-lock.json
 app/scenes/hero-script.generated.ts
+app/generated/

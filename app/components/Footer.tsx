@@ -135,7 +135,10 @@ export function Footer() {
         </div>
         <div className="mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-dashed border-chalk/20 pt-6 text-sm text-muted-dark">
           <p>
-            © {site.brandName} · <span lang="kn">{t.script.hubballiKn}</span> · {t.footer.made}
+            © {site.brandName} · <span lang="kn">{t.script.hubballiKn}</span> · {t.footer.made} ·{" "}
+            <Link to="/credits" className="underline underline-offset-4 hover:text-brass">
+              Photo credits
+            </Link>
           </p>
           <p lang="hi" className="text-base text-chalk/80">
             {t.script.traderLineHi}

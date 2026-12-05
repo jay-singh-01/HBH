@@ -6,7 +6,7 @@ import { t } from "@content/strings";
 import { itemsInCategory } from "~/lib/catalogue.server";
 import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
 import { categoryMessage } from "~/lib/messages";
-import { BagArt } from "~/components/BagArt";
+import { CategoryPhoto } from "~/components/CategoryPhoto";
 import { CatalogueGrid } from "~/components/CatalogueGrid";
 import { AskButton } from "~/components/AskButton";
 import { AddToList } from "~/components/AddToList";
@@ -76,8 +76,8 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
                 />
                 <span>{c.code}</span>
               </div>
-              <div className="relative mt-3 aspect-[5/4] rounded-xl bg-chalk-2">
-                <BagArt kind={c.art} className="absolute inset-[6%] h-[88%] w-[88%]" />
+              <div className="relative mt-3 aspect-[5/4] overflow-hidden rounded-xl bg-chalk-2">
+                <CategoryPhoto category={c} sizes="(min-width: 768px) 300px, 190px" eager />
               </div>
               <p className="mt-3 text-center font-display text-xl font-bold">
                 {t.carousel.items(loaderData.items.length)}
@@ -125,11 +125,9 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
               <span className="text-sm text-muted-dark">Next on the belt</span>
               <span className="block font-display text-3xl font-bold">{next.name}</span>
             </span>
-            <BagArt
-              kind={next.art}
-              className="size-20 transition-transform group-hover:-rotate-6"
-              flat
-            />
+            <span className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-chalk-2">
+              <CategoryPhoto category={next} sizes="80px" note={false} />
+            </span>
           </Link>
         </div>
       </section>

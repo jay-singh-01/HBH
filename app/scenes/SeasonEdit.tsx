@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { categoryBySlug } from "@content/categories";
 import { t } from "@content/strings";
 import { useSeason } from "~/lib/season";
-import { BagArt } from "~/components/BagArt";
+import { CategoryPhoto } from "~/components/CategoryPhoto";
 import { ArrowIcon } from "~/components/Icons";
 
 /** S8: config-driven season edit. Accent, line and featured category switch by date (IST). */
@@ -53,12 +53,12 @@ export function SeasonEdit({ buildSeason }: { buildSeason: string }) {
                 <span>{season.name.toUpperCase()}</span>
               </p>
               <div
-                className="relative mt-3 aspect-square rounded-2xl"
+                className="relative mt-3 aspect-square overflow-hidden rounded-2xl"
                 style={{
                   background: "color-mix(in oklab, var(--season) 22%, var(--color-chalk-2))",
                 }}
               >
-                <BagArt kind={c.art} className="absolute inset-[8%] h-[84%] w-[84%]" />
+                <CategoryPhoto category={c} sizes="(min-width: 640px) 360px, 80vw" />
               </div>
               <p className="mt-4 font-display text-2xl font-bold">{c.name}</p>
               <p className="text-sm text-muted">{c.short}</p>

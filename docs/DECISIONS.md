@@ -78,3 +78,13 @@ Every choice made while building, newest last within each section. Defaults from
 - **Lighthouse (mobile, simulated throttling), Dec 2026:** home 97 / 100 / 100 / 100 (CLS 0, TBT ≈ 40 ms); `/bags/school-bags` and `/bulk-order` 100 / 100 / 100 / 100.
 - **Accessibility:** axe-core (WCAG 2.1 AA, serious + critical) runs on ten routes in `tests/a11y.spec.ts`; scroll rails without focusable children get `tabIndex={0}` and a label.
 - **CI:** `.github/workflows/ci.yml` runs typecheck, lint, Prettier, build, budgets, unit tests and the Playwright smoke + a11y suites on every push to `main` and every pull request.
+
+## Real photos (after v1)
+
+- **Hosting:** the owner won't use Netlify. `netlify.toml` stays as a harmless example config; the README now describes deploying `build/client/` to any static host.
+- **Photos instead of illustrations:** product and category pictures are real photos, not drawings. 37 photos from **Unsplash** (Unsplash License: free for commercial use, no attribution required), each checked by eye; anything showing a recognisable brand or designer pattern (Gucci, Prada, Off-White, Valentino-style studs) was rejected. Sources are in `content/photos/stock/sources.json` and credited on `/credits`.
+- **How they were found:** through official channels only: direct Unsplash image URLs and the Wikimedia Commons API (whose Unsplash imports give the original IDs). Search pages behind bot protection were not used.
+- **Truthfulness:** every stock photo carries a quiet "Representative photo" label (one footnote per section for small tiles and tags). Stock photos are used only for general Hinglaj Select rows and category covers, **never for a branded row**: a photo of some other bag under "Lavie handbag" would misrepresent the brand. Branded rows show a typographic "Photo coming soon" tile until `npm run import:catalogue` brings their own images.
+- **Pipeline:** `scripts/images.mjs` processes `content/photos/stock/` once; catalogue rows pointing at `photos/stock/…` reuse that output instead of re-encoding per item.
+- **Reels hidden until clips exist:** without real clips the section showed cartoon posters, so in production it now renders only when at least one `reel-N.mp4` has been added.
+- Lighthouse after the change: home 95 / 100 / 100 / 100, `/bags/ladies-handbags` 100 across the board, CLS 0.

@@ -1,1 +1,190 @@
-{}
+{
+  "SCH-001": {
+    "base": "/img/stock/kids-1",
+    "width": 768,
+    "height": 1152,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoQABgAPu1orU6ppiSiMAgBMB2JYwCdACICimR83Ey9hAxgAP4nrrqI/k30trik3jLsXHACPR6a2eRkEhZn+Zt6rJRlLhIAAAA=",
+    "stock": "kids-1"
+  },
+  "SCH-002": {
+    "base": "/img/stock/school-1",
+    "width": 768,
+    "height": 1152,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAwCdASoQABgAPu1mq04ppaQiMAgBMB2JZwAAW9plj/B3WnmAH/IAAP7TGsG0Woo5SoKkaQA/qom3yitQ9Tshs8VMAb3ftAAAAA==",
+    "stock": "school-1"
+  },
+  "SCH-003": {
+    "base": "/img/stock/school-2",
+    "width": 1440,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQABAAA4BaJaQAAekq+EUAAP7v8y2vkrMubxdkDCvFswM37QAcuG5RXVRLWRAWwAA=",
+    "stock": "school-2"
+  },
+  "CLG-001": {
+    "base": "/img/stock/college-3",
+    "width": 768,
+    "height": 1152,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoQABgAPu1Ct1apoqakGAEwHYlpAABc2m2aHIOraTVgAP7vuJacf4G3Lnp7/DKmt5w2VYIboIu6UmNcbmCQDS9Jo1TpZgAA",
+    "stock": "college-3"
+  },
+  "OFC-001": {
+    "base": "/img/stock/office-1",
+    "width": 768,
+    "height": 1155,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQBACdASoQABgAPu1iqk4ppaQiMAgBMB2JQBOmUABp1+X+r4WWzKLBQAD+FAkDpErJivSSeIesM2Uy33RJjMTfbpJmM7tvOMT4+enwAAA=",
+    "stock": "office-1"
+  },
+  "OFC-002": {
+    "base": "/img/stock/office-3",
+    "width": 768,
+    "height": 1151,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAgCdASoQABgAA4BaJZwAAud/80kzSi2WPuwA/vaKRwU2ot3W4hRIKsKDwLGRs2FKj66D7LCF4IiYAAA=",
+    "stock": "office-3"
+  },
+  "TRL-001": {
+    "base": "/img/stock/trolley-1",
+    "width": 1440,
+    "height": 960,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAsAA4BaJYgCsADFc5ft5YAA/mww8ODF/aqAA7KoNM5HReorSsYvdFQ0b2sxOOlZ6zmW8AA=",
+    "stock": "trolley-1"
+  },
+  "DUF-001": {
+    "base": "/img/stock/duffel-1",
+    "width": 1440,
+    "height": 960,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAsAA4BaJYgCdADwSJ/MAAD+TBdka+tIRvEFL4lp7ITScyVZph5p72GRkUE12oAAAA==",
+    "stock": "duffel-1"
+  },
+  "LDS-001": {
+    "base": "/img/stock/handbag-1",
+    "width": 1080,
+    "height": 1373,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JaAC7ACBjuc9Kvl3HCOAA/qXsGgR82SQzqUieuujZ0I5M2FLE3PP6UVu70XcOyx9cHhEigvYPN48ozjeqwiDprf89qawA",
+    "stock": "handbag-1"
+  },
+  "LDS-002": {
+    "base": "/img/stock/handbag-3",
+    "width": 1080,
+    "height": 1259,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoQABMAPu1kqk2ppaQiMAgBMB2JZAABHus7ATst9RsgAP79KnCt6A54aFPIi5gKuCLtxfZK/JOHsv9WXbG6aB8NjKPISws/AjAAAA==",
+    "stock": "handbag-3"
+  },
+  "LDS-003": {
+    "base": "/img/stock/handbag-9",
+    "width": 768,
+    "height": 1152,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoQABgAPu1orU2ppqSiMAgBMB2JZQCsACHfu0mLp46I6sAA/sN3uuSovRCEZxALzQTpKP4MUWURLdg6bZpL754AAAA=",
+    "stock": "handbag-9"
+  },
+  "LDS-004": {
+    "base": "/img/stock/corporate-2",
+    "width": 768,
+    "height": 1367,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwBACdASoQAB0APu1kq04ppaQiMAgBMB2JQBOl6jcABRzg+kSA73XzNi/MAAD+5B7BbqMdSokgR8qImsunky2pncXkGquVPvVuyEmIzR8OZMtcyNQQBSH2vYRe3rz8qAA=",
+    "stock": "corporate-2"
+  },
+  "WLT-001": {
+    "base": "/img/stock/wallet-1",
+    "width": 1440,
+    "height": 1152,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoQAA0AA4BaJZwAAueDptyfgAD+9XLVx0OzEkg+pRlPlkRaMBAAAA==",
+    "stock": "wallet-1"
+  },
+  "CRP-001": {
+    "base": "/img/stock/office-2",
+    "width": 1440,
+    "height": 858,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAQCdASoQAAoAA4BaJYwCdADrWIAA/tYj56+X/H/3UnNJ0jOgCFZBvgp1ItK5Sc5+R4yFXK3sAAAA",
+    "stock": "office-2"
+  },
+  "CRP-002": {
+    "base": "/img/stock/college-4",
+    "width": 768,
+    "height": 1152,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQBACdASoQABgAPu1kqk2ppaQiMAgBMB2JZwDLLCHgDENcgEWOipWYAAD+9BvnU8pPQjtjPr19YQKKjeAAAA==",
+    "stock": "college-4"
+  },
+  "CRP-003": {
+    "base": "/img/stock/corporate-1",
+    "width": 768,
+    "height": 1152,
+    "widths": [
+      480,
+      768
+    ],
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoQABgAPu1mqk2ppaQiMAgBMB2JQBOgDSvhJEsn9iOHTmuMAP737yAX7TPsclLVfi/CMoK6Fmo7ZTj0S8QSWqKmcBhflTTla2ng2ZtQ/HgAAA==",
+    "stock": "corporate-1"
+  }
+}

@@ -7,7 +7,10 @@
  * Sources:
  *  - content/photos/<slot>.(jpg|jpeg|png|webp) for the slots in content/images.json
  *  - content/photos/<slot>.mp4 for clip slots (copied to public/media/)
- *  - the `image` column of content/catalogue.csv (paths relative to content/)
+ *  - content/photos/stock/*.jpg (representative stock photos, see sources.json)
+ *  - the `image` column of content/catalogue.csv (paths relative to content/);
+ *    rows pointing at photos/stock/… reuse the stock output instead of
+ *    re-encoding the same photo per item
  *
  * Incremental: unchanged sources are skipped. Run: npm run images
  */
@@ -118,11 +121,28 @@ for (const s of manifest.slots) {
   }
 }
 
-// 2. Catalogue item images
+// 2. Stock photos (category covers + representative item photos)
+const stockDir = path.join(photos, "stock");
+const stockOut = {};
+if (fs.existsSync(stockDir)) {
+  for (const f of fs.readdirSync(stockDir).sort()) {
+    if (!/\.(jpe?g|png|webp)$/i.test(f)) continue;
+    const name = f.replace(/\.[^.]+$/, "");
+    stockOut[name] = await processImage(path.join(stockDir, f), "stock", name);
+  }
+}
+
+// 3. Catalogue item images
 const rows = parseCSV(fs.readFileSync(path.join(root, "content/catalogue.csv"), "utf8"));
 const itemOut = {};
 for (const r of rows) {
   if (!r.image) continue;
+  const stock = /^photos\/stock\/([^/]+)\.[a-z]+$/i.exec(r.image);
+  if (stock) {
+    if (stockOut[stock[1]]) itemOut[r.id] = { ...stockOut[stock[1]], stock: stock[1] };
+    else console.warn(`images: missing ${r.image} for ${r.id}`);
+    continue;
+  }
   const src = path.join(root, "content", r.image);
   if (!fs.existsSync(src)) {
     console.warn(`images: missing ${r.image} for ${r.id}`);
@@ -138,8 +158,9 @@ const write = (file, data) => {
 };
 write("slot-images.json", slotOut);
 write("item-images.json", itemOut);
+write("stock-images.json", stockOut);
 fs.mkdirSync(path.dirname(cachePath), { recursive: true });
 fs.writeFileSync(cachePath, JSON.stringify(cache));
 log(
-  `images: ${Object.keys(slotOut).length} slots, ${Object.keys(itemOut).length} catalogue images`,
+  `images: ${Object.keys(slotOut).length} slots, ${Object.keys(stockOut).length} stock photos, ${Object.keys(itemOut).length} catalogue images`,
 );

@@ -1,4 +1,6 @@
 import slotImages from "../generated/slot-images.json";
+import stockImages from "../generated/stock-images.json";
+import stockSources from "@content/photos/stock/sources.json";
 import manifest from "@content/images.json";
 import type { BagArt } from "@content/categories";
 
@@ -13,6 +15,8 @@ export interface ImageInfo {
   blur: string;
   /** Video file (public path) for clip slots. */
   video?: string;
+  /** Set when this is a representative stock photo (its name in content/photos/stock). */
+  stock?: string;
 }
 
 export const WIDTHS = [480, 768, 1080, 1440];
@@ -35,4 +39,21 @@ export function slot(id: string) {
   const meta = slotMetas.find((s) => s.id === id);
   if (!meta) throw new Error(`Unknown image slot: ${id}`);
   return { meta, img: slots[id], aspect: meta.aspect.replace(":", " / ") };
+}
+
+export interface StockSource {
+  alt: string;
+  source: string;
+  url: string;
+  license: string;
+  licenseUrl: string;
+  photographer?: string;
+}
+export const stockPhotos = stockSources.photos as Record<string, StockSource>;
+const stock = stockImages as Record<string, ImageInfo>;
+
+/** A stock photo with its alt text, marked as representative. */
+export function stockPhoto(name?: string) {
+  if (!name || !stock[name]) return undefined;
+  return { img: { ...stock[name], stock: name }, alt: stockPhotos[name]?.alt ?? "" };
 }

@@ -166,6 +166,9 @@ export const en = {
   item: {
     inShop: "In the shop now",
     toOrder: "Available to order",
+    repPhoto: "Representative photo",
+    photoSoon: "Photo coming soon",
+    repPhotos: "Representative photos until our own shop photos arrive.",
     caption: (brand: string) => `${brand} · colours may vary, see it in store`,
     filters: "Filter",
     brand: "Brand",

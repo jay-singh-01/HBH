@@ -2,7 +2,7 @@ import { ViewTransition } from "react";
 import { Link } from "react-router";
 import type { Category } from "@content/categories";
 import { t } from "@content/strings";
-import { BagArt } from "./BagArt";
+import { CategoryPhoto } from "./CategoryPhoto";
 
 /**
  * A category as a luggage tag: HBX code, name, item count, optional MOQ.
@@ -32,10 +32,10 @@ export function CategoryTag({
         <span>{category.code}</span>
       </div>
       <div className="relative my-2 aspect-[5/4] overflow-hidden rounded-xl bg-chalk-2">
-        <BagArt kind={category.art} className="absolute inset-[6%] h-[88%] w-[88%]" />
+        <CategoryPhoto category={category} sizes="240px" eager={eager} note={false} />
         {index !== undefined && (
           <span
-            className="outline-num absolute top-1 left-2 text-4xl text-ink/25"
+            className="outline-num absolute top-1 left-2 text-4xl text-chalk/70"
             aria-hidden="true"
           >
             {String(index + 1).padStart(2, "0")}

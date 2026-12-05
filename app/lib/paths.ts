@@ -12,6 +12,7 @@ export const pagePaths = [
   "/bulk-order",
   "/visit",
   "/about",
+  "/credits",
 ];
 export const privatePaths = ["/order-list", "/offline"];
 export const ogPaths = [

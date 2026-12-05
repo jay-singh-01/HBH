@@ -11,6 +11,7 @@ export default [
   route("visit", "routes/visit.tsx"),
   route("order-list", "routes/order-list.tsx"),
   route("about", "routes/about.tsx"),
+  route("credits", "routes/credits.tsx"),
   route("offline", "routes/offline.tsx"),
   route("og/:file", "routes/og.tsx"),
   route("sitemap.xml", "routes/sitemap.tsx"),

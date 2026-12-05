@@ -14,6 +14,7 @@ const routes = [
   "/visit",
   "/order-list",
   "/about",
+  "/credits",
   "/offline",
 ];
 

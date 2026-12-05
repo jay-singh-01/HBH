@@ -65,6 +65,12 @@ whatsapp: "+919876543210",
 
 Until these are filled in, Call buttons stay hidden and every "Ask on WhatsApp" button falls back to Call, then to Directions. Once the numbers are in, the buttons appear across the whole site: the hero, bottom bar, order list, bulk builder, reels and the visit card.
 
+### Photos on the site now
+
+Product and category pictures currently come from **Unsplash** (free for commercial use), stored in `content/photos/stock/` with their sources in `content/photos/stock/sources.json` and listed on the `/credits` page. Every one is labelled "Representative photo". They are only used for general Hinglaj Select items and category covers, never for a branded item: those show a clean "Photo coming soon" tile until the brand's own catalogue images are imported.
+
+To use a different photo for a category, change `photo` in `content/categories.ts`; for an item, change its `image` column in `content/catalogue.csv`. Swap them for real shop photos as soon as you have them.
+
 ### Add photos and clips
 
 Follow [`docs/PHOTO_SHOT_LIST.md`](docs/PHOTO_SHOT_LIST.md): drop files with the exact names (e.g. `shopfront.jpg`, `reel-1.mp4`) into `content/photos/`, then push. The build makes AVIF/WebP/JPEG sizes and blur placeholders automatically, and the illustration in that slot is replaced.
@@ -83,14 +89,14 @@ Search the project for `TODO` to see what still needs real information: phone an
 
 ---
 
-## Deploy on Netlify
+## Put it online
 
-1. On [netlify.com](https://netlify.com): **Add new site → Import an existing project → GitHub → jay-singh-01/HBH**.
-2. Netlify reads `netlify.toml` (build `npm run build`, publish `build/client`, Node 22); nothing to change.
-3. Optional: under **Site configuration → Environment variables**, set `SITE_URL` to the final domain (e.g. `https://hinglajbags.in`) so canonical links, the sitemap and share images use it. Without it, Netlify's own site address is used.
-4. Every push to `main` deploys; every pull request gets its own preview link.
+`npm run build` writes a complete static site to `build/client/`: every page is a ready HTML file, so any static host works (your own server, cPanel hosting, Cloudflare Pages, GitHub Pages, Vercel…). Upload the **contents** of `build/client/` and set two things on the host:
 
-To add a custom domain: **Domain management → Add a domain**, then follow Netlify's DNS steps.
+- **Unknown addresses** should serve `__spa-fallback.html` with status 200 (it shows the site's own "not found" page).
+- **Site address:** build with `SITE_URL=https://your-domain.in npm run build`, so canonical links, the sitemap and share images use your domain.
+
+Files under `assets/`, `fonts/` and `img/` have content hashes in their names and can be cached for a year.
 
 ---
 

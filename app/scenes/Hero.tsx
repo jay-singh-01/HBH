@@ -7,7 +7,7 @@ import { priceListMessage } from "~/lib/messages";
 import { useScene } from "~/motion/useScene";
 import { getTier } from "~/motion/tier";
 import { AskButton } from "~/components/AskButton";
-import { BagArt } from "~/components/BagArt";
+import { CategoryPhoto } from "~/components/CategoryPhoto";
 import { ArrowIcon, PinIcon, TiltIcon } from "~/components/Icons";
 import { HeroBag } from "./HeroBag";
 
@@ -201,11 +201,15 @@ export function Unpacked({ counts }: { counts: Record<string, number> }) {
                   <span className="font-mono text-[10px] tracking-widest text-muted">
                     HBX · {c.code}
                   </span>
-                  <BagArt
-                    kind={c.art}
-                    className={`mx-auto my-1 h-24 w-auto transition-transform duration-300 group-hover:-rotate-3`}
-                    flat
-                  />
+                  <span className="relative -mx-3 my-2 block aspect-[4/3] overflow-hidden">
+                    <span className="absolute inset-0 block transition-transform duration-500 group-hover:scale-[1.04]">
+                      <CategoryPhoto
+                        category={c}
+                        sizes="(min-width: 1024px) 16vw, 45vw"
+                        note={false}
+                      />
+                    </span>
+                  </span>
                   <span className="font-display text-lg leading-tight font-bold">
                     {c.name.split(" &")[0]}
                   </span>
@@ -228,6 +232,7 @@ export function Unpacked({ counts }: { counts: Record<string, number> }) {
             </Link>
           </li>
         </ul>
+        <p className="mt-3 text-xs text-chalk/50">{t.item.repPhotos}</p>
       </div>
     </section>
   );
