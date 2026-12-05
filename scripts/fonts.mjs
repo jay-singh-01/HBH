@@ -20,7 +20,10 @@ function walk(dir, out = []) {
   return out;
 }
 
-const text = scan.flatMap((d) => walk(path.join(root, d))).map((f) => fs.readFileSync(f, "utf8")).join("");
+const text = scan
+  .flatMap((d) => walk(path.join(root, d)))
+  .map((f) => fs.readFileSync(f, "utf8"))
+  .join("");
 const pick = (re) => [...new Set(text.match(re) ?? [])].join("");
 // Joiners (ZWJ/ZWNJ) are needed for correct conjunct shaping.
 const kannada = pick(/[ಀ-೿]/g) + "‌‍";
@@ -46,5 +49,7 @@ for (const job of jobs) {
     variationAxes: { wght: { min: 400, max: 800 } },
   });
   fs.writeFileSync(path.join(root, "app/styles/fonts", job.out), output);
-  console.log(`fonts: ${job.out} ${(output.length / 1024).toFixed(1)} KB (${job.chars.length} chars)`);
+  console.log(
+    `fonts: ${job.out} ${(output.length / 1024).toFixed(1)} KB (${job.chars.length} chars)`,
+  );
 }

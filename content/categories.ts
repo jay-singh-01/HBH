@@ -4,15 +4,7 @@
  * `art` picks the placeholder illustration used until photos arrive.
  */
 export type BagArt =
-  | "backpack"
-  | "school"
-  | "trolley"
-  | "duffel"
-  | "handbag"
-  | "sling"
-  | "wallet"
-  | "laptop"
-  | "kids";
+  "backpack" | "school" | "trolley" | "duffel" | "handbag" | "sling" | "wallet" | "laptop" | "kids";
 
 export interface SizeRow {
   label: string;
@@ -60,8 +52,8 @@ export const categories: Category[] = [
     sizeGuideTitle: "Match the laptop and the load",
     sizeGuide: [
       { label: "Light day use", value: "20–25 L" },
-      { label: "Laptop up to 14\"", value: "25–30 L with padded sleeve" },
-      { label: "Laptop up to 15.6\"", value: "30–35 L" },
+      { label: 'Laptop up to 14"', value: "25–30 L with padded sleeve" },
+      { label: 'Laptop up to 15.6"', value: "30–35 L" },
       { label: "Hostel weekends", value: "35–45 L" },
     ],
   },
@@ -75,9 +67,9 @@ export const categories: Category[] = [
       "Office bags for every desk: slim laptop sleeves, messengers, briefcases and executive backpacks. A good choice for corporate gifting too.",
     sizeGuideTitle: "Measure the laptop, not the screen",
     sizeGuide: [
-      { label: "13–14\" laptop", value: "Sleeve or slim messenger" },
-      { label: "15.6\" laptop", value: "Messenger or executive backpack" },
-      { label: "17\" laptop", value: "Large backpack or trolley briefcase" },
+      { label: '13–14" laptop', value: "Sleeve or slim messenger" },
+      { label: '15.6" laptop', value: "Messenger or executive backpack" },
+      { label: '17" laptop', value: "Large backpack or trolley briefcase" },
     ],
   },
   {

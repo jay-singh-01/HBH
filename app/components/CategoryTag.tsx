@@ -34,7 +34,10 @@ export function CategoryTag({
       <div className="relative my-2 aspect-[5/4] overflow-hidden rounded-xl bg-chalk-2">
         <BagArt kind={category.art} className="absolute inset-[6%] h-[88%] w-[88%]" />
         {index !== undefined && (
-          <span className="outline-num absolute top-1 left-2 text-4xl text-ink/25" aria-hidden="true">
+          <span
+            className="outline-num absolute top-1 left-2 text-4xl text-ink/25"
+            aria-hidden="true"
+          >
             {String(index + 1).padStart(2, "0")}
           </span>
         )}
@@ -42,8 +45,12 @@ export function CategoryTag({
       <h3 className="text-[1.35rem] leading-[1.02] font-bold">{category.name}</h3>
       <p className="mt-1 line-clamp-2 text-sm leading-snug text-muted">{category.short}</p>
       <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
-        {count !== undefined && count > 0 && <span className="chip bg-ink text-chalk">{t.carousel.items(count)}</span>}
-        {category.moq && <span className="chip bg-brass text-ink">{t.carousel.moq(category.moq)}</span>}
+        {count !== undefined && count > 0 && (
+          <span className="chip bg-ink text-chalk">{t.carousel.items(count)}</span>
+        )}
+        {category.moq && (
+          <span className="chip bg-brass text-ink">{t.carousel.moq(category.moq)}</span>
+        )}
       </div>
     </div>
   );

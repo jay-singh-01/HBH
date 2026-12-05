@@ -39,7 +39,10 @@ export function Hero({ heroLine }: { heroLine?: string }) {
       <div className="hero-pin wrap relative flex min-h-[100svh] flex-col pt-[max(5.5rem,calc(env(safe-area-inset-top)+4.75rem))] pb-6 lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-10 lg:pt-28">
         <div className="hero-copy relative z-10">
           <p className="kicker intro-rise text-brass">{t.hero.kicker}</p>
-          <h1 id="hero-title" className="hero-title mt-4 text-[clamp(2.65rem,11.4vw,6.4rem)] leading-[.92]">
+          <h1
+            id="hero-title"
+            className="hero-title mt-4 text-[clamp(2.65rem,11.4vw,6.4rem)] leading-[.92]"
+          >
             {t.hero.headline.map((line, i) => (
               <span
                 key={line}
@@ -49,27 +52,40 @@ export function Hero({ heroLine }: { heroLine?: string }) {
               </span>
             ))}
           </h1>
-          <p className="intro-rise mt-4 hidden max-w-md text-lg text-chalk/75 lg:block">{heroLine ? `${heroLine} ${t.hero.sub}` : t.hero.sub}</p>
+          <p className="intro-rise mt-4 hidden max-w-md text-lg text-chalk/75 lg:block">
+            {heroLine ? `${heroLine} ${t.hero.sub}` : t.hero.sub}
+          </p>
           <div className="mt-7 hidden flex-wrap gap-3 lg:flex">
             <HeroCtas />
           </div>
         </div>
 
         <div className="hero-stage relative mx-auto mt-2 w-[min(84vw,30rem)] flex-1 [perspective:900px] lg:mt-0 lg:w-full lg:max-w-[34rem]">
-          <div className="hero-tilt relative h-full" style={{ transform: "rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))", transition: "transform 400ms var(--ease-snap)" }}>
+          <div
+            className="hero-tilt relative h-full"
+            style={{
+              transform: "rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))",
+              transition: "transform 400ms var(--ease-snap)",
+            }}
+          >
             <div className="intro-bag relative">
               <HeroBag />
               {/* luggage tag on the handle, cycling ಚೀಲ → Bags → थैला */}
               <div className="hero-tag absolute top-[30%] right-[8%] origin-top" aria-hidden="true">
                 <span className="mx-auto block h-7 w-px bg-chalk/60" />
-                <span className="tag-card block w-[5.6rem] px-2 pt-6 pb-2 text-center" style={{ animation: "swing 3.6s ease-in-out infinite" }}>
+                <span
+                  className="tag-card block w-[5.6rem] px-2 pt-6 pb-2 text-center"
+                  style={{ animation: "swing 3.6s ease-in-out infinite" }}
+                >
                   <span className="tag-hole" style={{ top: 6, ["--hole" as string]: "5px" }} />
                   <span className="cycle h-[1.5em] text-[1.35rem] leading-[1.5em] font-bold">
                     <span lang="kn">{t.script.bagKn}</span>
                     <span>Bags</span>
                     <span lang="hi">{t.script.bagHi}</span>
                   </span>
-                  <span className="block font-mono text-[9px] tracking-[.25em] text-muted">HBX</span>
+                  <span className="block font-mono text-[9px] tracking-[.25em] text-muted">
+                    HBX
+                  </span>
                 </span>
               </div>
             </div>
@@ -96,7 +112,11 @@ function HeroCtas() {
       <AskButton
         message={priceListMessage()}
         className="btn btn-primary text-[1.08rem]"
-        labels={{ whatsapp: t.actions.getPriceList, call: "Call for today's rates", directions: "Directions to the shop" }}
+        labels={{
+          whatsapp: t.actions.getPriceList,
+          call: "Call for today's rates",
+          directions: "Directions to the shop",
+        }}
       />
       <Link to="/visit" className="btn btn-ghost text-chalk">
         <PinIcon size={20} />
@@ -138,7 +158,9 @@ function TiltButton() {
       className="absolute bottom-1 left-0 flex min-h-11 items-center gap-1.5 rounded-full bg-chalk/10 px-3 text-sm text-chalk/80"
       aria-pressed={on}
       onClick={async () => {
-        const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+        const D = DeviceOrientationEvent as unknown as {
+          requestPermission?: () => Promise<string>;
+        };
         try {
           if (D.requestPermission && (await D.requestPermission()) !== "granted") return;
           setOn((v) => !v);
@@ -157,7 +179,11 @@ export function Unpacked({ counts }: { counts: Record<string, number> }) {
   const ref = useRef<HTMLElement>(null);
   useScene(ref, () => import("./unpacked.motion"));
   return (
-    <section ref={ref} aria-labelledby="unpacked-title" className="tex-ink relative pt-6 pb-16 text-chalk">
+    <section
+      ref={ref}
+      aria-labelledby="unpacked-title"
+      className="tex-ink relative pt-6 pb-16 text-chalk"
+    >
       <div className="wrap">
         <h2 id="unpacked-title" className="kicker text-brass">
           {t.hero.unpacked}
@@ -171,10 +197,20 @@ export function Unpacked({ counts }: { counts: Record<string, number> }) {
                   to={`/bags/${slug}`}
                   className="group relative flex h-full flex-col overflow-hidden rounded-[22px] bg-chalk p-3 text-ink transition-transform active:scale-[.97]"
                 >
-                  <span className="font-mono text-[10px] tracking-widest text-muted">HBX · {c.code}</span>
-                  <BagArt kind={c.art} className={`mx-auto my-1 h-24 w-auto transition-transform duration-300 group-hover:-rotate-3`} flat />
-                  <span className="font-display text-lg leading-tight font-bold">{c.name.split(" &")[0]}</span>
-                  <span className="text-sm text-muted">{counts[slug] ? t.carousel.items(counts[slug]) : c.short}</span>
+                  <span className="font-mono text-[10px] tracking-widest text-muted">
+                    HBX · {c.code}
+                  </span>
+                  <BagArt
+                    kind={c.art}
+                    className={`mx-auto my-1 h-24 w-auto transition-transform duration-300 group-hover:-rotate-3`}
+                    flat
+                  />
+                  <span className="font-display text-lg leading-tight font-bold">
+                    {c.name.split(" &")[0]}
+                  </span>
+                  <span className="text-sm text-muted">
+                    {counts[slug] ? t.carousel.items(counts[slug]) : c.short}
+                  </span>
                 </Link>
               </li>
             );

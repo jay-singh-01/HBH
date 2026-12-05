@@ -61,14 +61,19 @@ export function StitchByStitch() {
                 <div className="relative aspect-square overflow-hidden rounded-[28px] bg-ink shadow-[var(--shadow-lift)]">
                   {c.art}
                 </div>
-                <span className="outline-num absolute -top-8 -left-2 text-[6.5rem] text-ink/80" aria-hidden="true">
+                <span
+                  className="outline-num absolute -top-8 -left-2 text-[6.5rem] text-ink/80"
+                  aria-hidden="true"
+                >
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
               <div className="reveal">
                 <h3 className="text-[clamp(2rem,7vw,3.25rem)]">{c.title}</h3>
                 <p className="mt-4 text-lg leading-relaxed">{c.body}</p>
-                <p className="mt-4 flex gap-3 border-l-2 border-dashed border-tag pl-4 text-muted">{c.tip}</p>
+                <p className="mt-4 flex gap-3 border-l-2 border-dashed border-tag pl-4 text-muted">
+                  {c.tip}
+                </p>
               </div>
             </li>
           ))}
@@ -80,12 +85,40 @@ export function StitchByStitch() {
 
 /* ── Macro illustrations (original SVG). `.draw` paths draw on scroll. ── */
 
-function Callout({ d, x, y, label, anchor = "start" }: { d: string; x: number; y: number; label: string; anchor?: "start" | "end" }) {
+function Callout({
+  d,
+  x,
+  y,
+  label,
+  anchor = "start",
+}: {
+  d: string;
+  x: number;
+  y: number;
+  label: string;
+  anchor?: "start" | "end";
+}) {
   return (
     <g>
-      <path className="draw" pathLength={1} d={d} fill="none" stroke="#FF5B24" strokeWidth="2.5" strokeLinecap="round" />
+      <path
+        className="draw"
+        pathLength={1}
+        d={d}
+        fill="none"
+        stroke="#FF5B24"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
       <circle cx={d.split(" ")[0]!.slice(1)} cy={d.split(" ")[1]} r="5" fill="#FF5B24" />
-      <text x={x} y={y} textAnchor={anchor} fontFamily="var(--font-sans)" fontWeight="600" fontSize="17" fill="#F4F1EA">
+      <text
+        x={x}
+        y={y}
+        textAnchor={anchor}
+        fontFamily="var(--font-sans)"
+        fontWeight="600"
+        fontSize="17"
+        fill="#F4F1EA"
+      >
         {label}
       </text>
     </g>
@@ -94,12 +127,24 @@ function Callout({ d, x, y, label, anchor = "start" }: { d: string; x: number; y
 
 function ZipMacro() {
   return (
-    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Macro view of zip teeth and a zip pull">
+    <svg
+      viewBox="0 0 400 400"
+      className="h-full w-full"
+      role="img"
+      aria-label="Macro view of zip teeth and a zip pull"
+    >
       <rect width="400" height="400" fill="#24406B" />
       <rect x="150" y="0" width="100" height="400" fill="#1a1b1f" />
       {Array.from({ length: 22 }, (_, i) => (
         <g key={i}>
-          <rect x={i % 2 ? 196 : 166} y={i * 19 - 4} width="38" height="12" rx="3" fill={i % 2 ? "#b8902c" : "#D4A537"} />
+          <rect
+            x={i % 2 ? 196 : 166}
+            y={i * 19 - 4}
+            width="38"
+            height="12"
+            rx="3"
+            fill={i % 2 ? "#b8902c" : "#D4A537"}
+          />
         </g>
       ))}
       <g transform="translate(200 230)">
@@ -116,13 +161,37 @@ function ZipMacro() {
 
 function SeamMacro() {
   return (
-    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Macro view of a stitched seam with a box-and-cross stitch">
+    <svg
+      viewBox="0 0 400 400"
+      className="h-full w-full"
+      role="img"
+      aria-label="Macro view of a stitched seam with a box-and-cross stitch"
+    >
       <rect width="400" height="400" fill="#8B5A2B" />
       <rect y="200" width="400" height="200" fill="#6a4220" />
       <path d="M0 200 H400" stroke="#3a2414" strokeWidth="4" />
-      <path d="M0 180 H400" stroke="#F4F1EA" strokeWidth="5" strokeDasharray="16 9" strokeLinecap="round" />
-      <path d="M0 222 H400" stroke="#F4F1EA" strokeWidth="5" strokeDasharray="16 9" strokeLinecap="round" />
-      <g transform="translate(200 300)" stroke="#F4F1EA" strokeWidth="5" strokeLinecap="round" fill="none" strokeDasharray="12 7">
+      <path
+        d="M0 180 H400"
+        stroke="#F4F1EA"
+        strokeWidth="5"
+        strokeDasharray="16 9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M0 222 H400"
+        stroke="#F4F1EA"
+        strokeWidth="5"
+        strokeDasharray="16 9"
+        strokeLinecap="round"
+      />
+      <g
+        transform="translate(200 300)"
+        stroke="#F4F1EA"
+        strokeWidth="5"
+        strokeLinecap="round"
+        fill="none"
+        strokeDasharray="12 7"
+      >
         <rect x="-60" y="-50" width="120" height="100" />
         <path d="M-60 -50 L60 50 M60 -50 L-60 50" />
       </g>
@@ -134,7 +203,12 @@ function SeamMacro() {
 
 function WheelMacro() {
   return (
-    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Macro view of a spinner wheel in its housing">
+    <svg
+      viewBox="0 0 400 400"
+      className="h-full w-full"
+      role="img"
+      aria-label="Macro view of a spinner wheel in its housing"
+    >
       <rect width="400" height="400" fill="#5B6B3A" />
       <rect x="0" y="0" width="400" height="150" fill="#4a5830" />
       <path d="M120 150 L280 150 L260 210 L140 210 Z" fill="#1a1b1f" />
@@ -143,7 +217,15 @@ function WheelMacro() {
       <circle cx="200" cy="290" r="58" fill="#2a2c31" />
       <circle cx="200" cy="290" r="18" fill="#8a8f98" />
       <path d="M200 232 V348 M142 290 H258" stroke="#3a3d45" strokeWidth="6" />
-      <path className="draw" pathLength={1} d="M110 290 A90 90 0 0 1 290 290" fill="none" stroke="#D4A537" strokeWidth="3" strokeDasharray="1" />
+      <path
+        className="draw"
+        pathLength={1}
+        d="M110 290 A90 90 0 0 1 290 290"
+        fill="none"
+        stroke="#D4A537"
+        strokeWidth="3"
+        strokeDasharray="1"
+      />
       <Callout d="M215 225 L300 120 L340 120" x={340} y={108} label="360° swivel" anchor="end" />
       <Callout d="M150 340 L80 380 L50 380" x={50} y={370} label="Rolls quietly" />
     </svg>
@@ -152,7 +234,12 @@ function WheelMacro() {
 
 function HandleMacro() {
   return (
-    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Macro view of a telescopic trolley handle with lock button">
+    <svg
+      viewBox="0 0 400 400"
+      className="h-full w-full"
+      role="img"
+      aria-label="Macro view of a telescopic trolley handle with lock button"
+    >
       <rect width="400" height="400" fill="#26272d" />
       <rect x="110" y="60" width="180" height="56" rx="28" fill="#101114" />
       <rect x="170" y="74" width="60" height="28" rx="14" fill="#FF5B24" />
@@ -170,7 +257,12 @@ function HandleMacro() {
 
 function FabricMacro() {
   return (
-    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Macro view of a woven fabric showing thick yarns">
+    <svg
+      viewBox="0 0 400 400"
+      className="h-full w-full"
+      role="img"
+      aria-label="Macro view of a woven fabric showing thick yarns"
+    >
       <rect width="400" height="400" fill="#101114" />
       {Array.from({ length: 10 }, (_, r) =>
         Array.from({ length: 10 }, (_, c) => (
@@ -187,7 +279,12 @@ function FabricMacro() {
         )),
       )}
       {Array.from({ length: 10 }, (_, i) => (
-        <path key={i} d={`M${i * 40 + 20} 0 V400`} stroke="rgba(255,255,255,.06)" strokeWidth="14" />
+        <path
+          key={i}
+          d={`M${i * 40 + 20} 0 V400`}
+          stroke="rgba(255,255,255,.06)"
+          strokeWidth="14"
+        />
       ))}
       <Callout d="M182 182 L260 110 L340 110" x={340} y={98} label="600D – 1680D" anchor="end" />
       <Callout d="M140 260 L80 330 L40 330" x={40} y={320} label="Coated inside" />

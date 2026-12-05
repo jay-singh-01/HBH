@@ -7,8 +7,18 @@ import { ItemCard } from "./ItemCard";
 type Facet = "brand" | "colour" | "size";
 
 /** Catalogue grid filterable by brand, colour and size. */
-export function CatalogueGrid({ items, facets = ["brand", "colour", "size"] }: { items: Item[]; facets?: Facet[] }) {
-  const [sel, setSel] = useState<Record<Facet, string | null>>({ brand: null, colour: null, size: null });
+export function CatalogueGrid({
+  items,
+  facets = ["brand", "colour", "size"],
+}: {
+  items: Item[];
+  facets?: Facet[];
+}) {
+  const [sel, setSel] = useState<Record<Facet, string | null>>({
+    brand: null,
+    colour: null,
+    size: null,
+  });
   const options = useMemo(() => {
     const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
     return {
@@ -23,7 +33,11 @@ export function CatalogueGrid({ items, facets = ["brand", "colour", "size"] }: {
       (!sel.colour || i.colours.includes(sel.colour)) &&
       (!sel.size || i.sizes.includes(sel.size)),
   );
-  const label: Record<Facet, string> = { brand: t.item.brand, colour: t.item.colour, size: t.item.size };
+  const label: Record<Facet, string> = {
+    brand: t.item.brand,
+    colour: t.item.colour,
+    size: t.item.size,
+  };
   const active = Object.values(sel).some(Boolean);
 
   return (
@@ -46,7 +60,10 @@ export function CatalogueGrid({ items, facets = ["brand", "colour", "size"] }: {
                       className={`flex min-h-11 items-center gap-2 rounded-full px-4 text-[.95rem] font-medium whitespace-nowrap ring-1 transition-colors ${on ? "bg-ink text-chalk ring-ink" : "bg-white ring-ink/15 hover:ring-ink/40"}`}
                     >
                       {f === "colour" && o && (
-                        <span className="size-3.5 rounded-full ring-1 ring-ink/20" style={{ background: swatch(o) }} />
+                        <span
+                          className="size-3.5 rounded-full ring-1 ring-ink/20"
+                          style={{ background: swatch(o) }}
+                        />
                       )}
                       {o ?? t.item.all}
                     </button>
@@ -59,7 +76,11 @@ export function CatalogueGrid({ items, facets = ["brand", "colour", "size"] }: {
       <p className="mt-5 text-sm text-muted" aria-live="polite">
         {shown.length} of {items.length}
         {active && (
-          <button type="button" className="ml-3 underline underline-offset-4" onClick={() => setSel({ brand: null, colour: null, size: null })}>
+          <button
+            type="button"
+            className="ml-3 underline underline-offset-4"
+            onClick={() => setSel({ brand: null, colour: null, size: null })}
+          >
             {t.item.reset}
           </button>
         )}
@@ -75,7 +96,9 @@ export function CatalogueGrid({ items, facets = ["brand", "colour", "size"] }: {
           ))}
         </ul>
       ) : (
-        <p className="mt-6 rounded-xl border border-dashed border-ink/25 p-6 text-center text-muted">{t.item.none}</p>
+        <p className="mt-6 rounded-xl border border-dashed border-ink/25 p-6 text-center text-muted">
+          {t.item.none}
+        </p>
       )}
     </div>
   );

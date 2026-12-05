@@ -32,22 +32,30 @@ export function formatTime(hhmm: string) {
 }
 
 export type OpenState =
-  | { open: true; closes: string; soon: boolean }
-  | { open: false; opens: string };
+  { open: true; closes: string; soon: boolean } | { open: false; opens: string };
 
 export function openState(date = new Date()): OpenState {
   const { day, minutes } = istNow(date);
   const today = store.hours[day];
   if (today && minutes >= toMin(today.open) && minutes < toMin(today.close)) {
-    return { open: true, closes: formatTime(today.close), soon: toMin(today.close) - minutes <= 45 };
+    return {
+      open: true,
+      closes: formatTime(today.close),
+      soon: toMin(today.close) - minutes <= 45,
+    };
   }
   // Find the next opening.
   const idx = DAYS.indexOf(day);
-  if (today && minutes < toMin(today.open)) return { open: false, opens: `today ${formatTime(today.open)}` };
+  if (today && minutes < toMin(today.open))
+    return { open: false, opens: `today ${formatTime(today.open)}` };
   for (let i = 1; i <= 7; i++) {
     const d = DAYS[(idx + i) % 7]!;
     const h = store.hours[d];
-    if (h) return { open: false, opens: `${i === 1 ? "tomorrow" : DAY_LABELS[d]} ${formatTime(h.open)}` };
+    if (h)
+      return {
+        open: false,
+        opens: `${i === 1 ? "tomorrow" : DAY_LABELS[d]} ${formatTime(h.open)}`,
+      };
   }
   return { open: false, opens: "" };
 }

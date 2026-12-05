@@ -16,7 +16,8 @@ export function loader() {
 export const meta: Route.MetaFunction = () =>
   seo({
     title: "Bag brands we stock | Hinglaj Bags, Hubballi",
-    description: "VIP, Skybags, Safari, American Tourister, Wildcraft, Lavie and our own Hinglaj Select range, under one roof in Durgad Bail, Hubballi.",
+    description:
+      "VIP, Skybags, Safari, American Tourister, Wildcraft, Lavie and our own Hinglaj Select range, under one roof in Durgad Bail, Hubballi.",
     path: "/brands",
   });
 
@@ -24,7 +25,12 @@ export default function Brands({ loaderData }: Route.ComponentProps) {
   return (
     <main id="main">
       <JsonLd data={breadcrumbJsonLd([{ name: "Brands", path: "/brands" }])} />
-      <PageHeader kicker={t.brands.kicker} title={t.brands.title} sub={t.brands.sub} crumbs={[{ name: "Brands", path: "/brands" }]} />
+      <PageHeader
+        kicker={t.brands.kicker}
+        title={t.brands.title}
+        sub={t.brands.sub}
+        crumbs={[{ name: "Brands", path: "/brands" }]}
+      />
       <BrandMarquee />
       <section className="tex-canvas py-12">
         <ul className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

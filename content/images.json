@@ -1,20 +1,128 @@
 {
   "$comment": "Image slots for our own photos and clips. Drop a file into content/photos/<id>.jpg (or .mp4 for clips) and run `npm run images`. Until then, an original SVG illustration (art) fills the slot.",
   "slots": [
-    {"id": "shopfront", "alt": "The Hinglaj Bags shopfront in Belgaum Galli, Durgad Bail", "credit": "", "aspect": "4:5", "art": "trolley"},
-    {"id": "street", "alt": "Belgaum Galli in Durgad Bail at golden hour", "credit": "", "aspect": "16:9", "art": "duffel"},
-    {"id": "stock-wall", "alt": "A wall of stacked bags inside the shop", "credit": "", "aspect": "4:5", "art": "backpack"},
-    {"id": "trolley-lineup", "alt": "A lineup of trolley bags in different sizes", "credit": "", "aspect": "4:3", "art": "trolley"},
-    {"id": "school-lineup", "alt": "School bags lined up by size", "credit": "", "aspect": "4:3", "art": "school"},
-    {"id": "staff-demo", "alt": "A staff member showing the compartments of a backpack", "credit": "", "aspect": "4:5", "art": "backpack"},
-    {"id": "zip-closeup", "alt": "Close-up of a zip and its pull", "credit": "", "aspect": "1:1", "art": "duffel"},
-    {"id": "wheel-closeup", "alt": "Close-up of a trolley's spinner wheels", "credit": "", "aspect": "1:1", "art": "trolley"},
-    {"id": "stitch-closeup", "alt": "Close-up of stitching on a bag seam", "credit": "", "aspect": "1:1", "art": "handbag"},
-    {"id": "reel-1", "alt": "Unboxing a new trolley set", "credit": "", "aspect": "9:16", "art": "trolley", "video": true, "title": "Trolley set, unboxed", "ref": "trolley-bags"},
-    {"id": "reel-2", "alt": "A trolley spinning on its four wheels", "credit": "", "aspect": "9:16", "art": "trolley", "video": true, "title": "360° spinner wheels", "ref": "trolley-bags"},
-    {"id": "reel-3", "alt": "Checking a school bag's fit on a student's back", "credit": "", "aspect": "9:16", "art": "school", "video": true, "title": "School bag fit check", "ref": "school-bags"},
-    {"id": "reel-4", "alt": "Testing a trolley's wheels on a rough floor", "credit": "", "aspect": "9:16", "art": "trolley", "video": true, "title": "Wheel test", "ref": "trolley-bags"},
-    {"id": "reel-5", "alt": "Opening the compartments of a laptop backpack", "credit": "", "aspect": "9:16", "art": "backpack", "video": true, "title": "Laptop backpack, inside", "ref": "college-backpacks"},
-    {"id": "reel-6", "alt": "A handbag shown from every side", "credit": "", "aspect": "9:16", "art": "handbag", "video": true, "title": "Handbag, every angle", "ref": "ladies-handbags"}
+    {
+      "id": "shopfront",
+      "alt": "The Hinglaj Bags shopfront in Belgaum Galli, Durgad Bail",
+      "credit": "",
+      "aspect": "4:5",
+      "art": "trolley"
+    },
+    {
+      "id": "street",
+      "alt": "Belgaum Galli in Durgad Bail at golden hour",
+      "credit": "",
+      "aspect": "16:9",
+      "art": "duffel"
+    },
+    {
+      "id": "stock-wall",
+      "alt": "A wall of stacked bags inside the shop",
+      "credit": "",
+      "aspect": "4:5",
+      "art": "backpack"
+    },
+    {
+      "id": "trolley-lineup",
+      "alt": "A lineup of trolley bags in different sizes",
+      "credit": "",
+      "aspect": "4:3",
+      "art": "trolley"
+    },
+    {
+      "id": "school-lineup",
+      "alt": "School bags lined up by size",
+      "credit": "",
+      "aspect": "4:3",
+      "art": "school"
+    },
+    {
+      "id": "staff-demo",
+      "alt": "A staff member showing the compartments of a backpack",
+      "credit": "",
+      "aspect": "4:5",
+      "art": "backpack"
+    },
+    {
+      "id": "zip-closeup",
+      "alt": "Close-up of a zip and its pull",
+      "credit": "",
+      "aspect": "1:1",
+      "art": "duffel"
+    },
+    {
+      "id": "wheel-closeup",
+      "alt": "Close-up of a trolley's spinner wheels",
+      "credit": "",
+      "aspect": "1:1",
+      "art": "trolley"
+    },
+    {
+      "id": "stitch-closeup",
+      "alt": "Close-up of stitching on a bag seam",
+      "credit": "",
+      "aspect": "1:1",
+      "art": "handbag"
+    },
+    {
+      "id": "reel-1",
+      "alt": "Unboxing a new trolley set",
+      "credit": "",
+      "aspect": "9:16",
+      "art": "trolley",
+      "video": true,
+      "title": "Trolley set, unboxed",
+      "ref": "trolley-bags"
+    },
+    {
+      "id": "reel-2",
+      "alt": "A trolley spinning on its four wheels",
+      "credit": "",
+      "aspect": "9:16",
+      "art": "trolley",
+      "video": true,
+      "title": "360° spinner wheels",
+      "ref": "trolley-bags"
+    },
+    {
+      "id": "reel-3",
+      "alt": "Checking a school bag's fit on a student's back",
+      "credit": "",
+      "aspect": "9:16",
+      "art": "school",
+      "video": true,
+      "title": "School bag fit check",
+      "ref": "school-bags"
+    },
+    {
+      "id": "reel-4",
+      "alt": "Testing a trolley's wheels on a rough floor",
+      "credit": "",
+      "aspect": "9:16",
+      "art": "trolley",
+      "video": true,
+      "title": "Wheel test",
+      "ref": "trolley-bags"
+    },
+    {
+      "id": "reel-5",
+      "alt": "Opening the compartments of a laptop backpack",
+      "credit": "",
+      "aspect": "9:16",
+      "art": "backpack",
+      "video": true,
+      "title": "Laptop backpack, inside",
+      "ref": "college-backpacks"
+    },
+    {
+      "id": "reel-6",
+      "alt": "A handbag shown from every side",
+      "credit": "",
+      "aspect": "9:16",
+      "art": "handbag",
+      "video": true,
+      "title": "Handbag, every angle",
+      "ref": "ladies-handbags"
+    }
   ]
 }

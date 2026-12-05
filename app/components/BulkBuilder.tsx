@@ -37,7 +37,14 @@ const schema = z.object({
 });
 type FormValues = z.infer<typeof schema>;
 
-const EMPTY: FormValues = { lines: [], shop: "", town: "", name: "", needBy: "", fulfilment: "pickup" };
+const EMPTY: FormValues = {
+  lines: [],
+  shop: "",
+  town: "",
+  name: "",
+  needBy: "",
+  fulfilment: "pickup",
+};
 
 /**
  * The bulk-order builder. No backend: it produces one clean, itemised
@@ -52,7 +59,11 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
     return { id: ref, name: c?.name ?? ref, category: ref };
   };
 
-  const form = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: EMPTY, mode: "onTouched" });
+  const form = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: EMPTY,
+    mode: "onTouched",
+  });
   const { control, register, handleSubmit, reset, formState } = form;
   const { fields, append, remove, replace } = useFieldArray({ control, name: "lines" });
   const values = useWatch({ control }) as FormValues;
@@ -67,7 +78,11 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
     if (draft?.lines) reset({ ...EMPTY, ...draft });
     else {
       const list = orderList.get();
-      if (list.length) reset({ ...EMPTY, lines: list.map((l) => ({ ref: l.id, qty: l.qty, note: l.note ?? "" })) });
+      if (list.length)
+        reset({
+          ...EMPTY,
+          lines: list.map((l) => ({ ref: l.id, qty: l.qty, note: l.note ?? "" })),
+        });
     }
     setToday(new Date().toISOString().slice(0, 10));
     setRestored(true);
@@ -104,7 +119,9 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
     <form onSubmit={onSubmit} noValidate className="space-y-8" aria-label={t.bulk.title}>
       {/* Presets */}
       <fieldset>
-        <legend className="mb-3 text-sm font-semibold tracking-[.14em] text-muted uppercase">{t.bulk.presets}</legend>
+        <legend className="mb-3 text-sm font-semibold tracking-[.14em] text-muted uppercase">
+          {t.bulk.presets}
+        </legend>
         <div className="scroller-x -mx-5 gap-3 px-5 pb-1">
           {bulkPresets.map((p) => (
             <PressButton
@@ -130,7 +147,11 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
       {/* Items */}
       <fieldset>
         <legend className="mb-3 font-display text-3xl font-bold">{t.bulk.items}</legend>
-        {fields.length === 0 && <p className="rounded-2xl border border-dashed border-ink/25 p-5 text-muted">{t.bulk.empty}.</p>}
+        {fields.length === 0 && (
+          <p className="rounded-2xl border border-dashed border-ink/25 p-5 text-muted">
+            {t.bulk.empty}.
+          </p>
+        )}
         <ul className="space-y-3">
           {fields.map((f, i) => {
             const ref = values.lines?.[i]?.ref ?? f.ref;
@@ -141,10 +162,17 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
                   <div>
                     <p className="leading-tight font-semibold">{r.name}</p>
                     <p className="text-sm text-muted">
-                      {r.brand ? `${r.brand} · ref ${r.id}` : `Category · ${categoryBySlug(r.category ?? "")?.short ?? ""}`}
+                      {r.brand
+                        ? `${r.brand} · ref ${r.id}`
+                        : `Category · ${categoryBySlug(r.category ?? "")?.short ?? ""}`}
                     </p>
                   </div>
-                  <button type="button" onClick={() => remove(i)} className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-ink/5" aria-label={`${t.actions.remove} ${r.name}`}>
+                  <button
+                    type="button"
+                    onClick={() => remove(i)}
+                    className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-ink/5"
+                    aria-label={`${t.actions.remove} ${r.name}`}
+                  >
                     <CloseIcon size={20} />
                   </button>
                 </div>
@@ -152,11 +180,17 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
                   <Controller
                     control={control}
                     name={`lines.${i}.qty`}
-                    render={({ field: q }) => <QtyStepper value={q.value} onChange={q.onChange} label={r.name} />}
+                    render={({ field: q }) => (
+                      <QtyStepper value={q.value} onChange={q.onChange} label={r.name} />
+                    )}
                   />
                   <label className="min-w-44 flex-1">
                     <span className="sr-only">{t.bulk.note}</span>
-                    <input {...register(`lines.${i}.note`)} placeholder={t.bulk.note} className={field} />
+                    <input
+                      {...register(`lines.${i}.note`)}
+                      placeholder={t.bulk.note}
+                      className={field}
+                    />
                   </label>
                 </div>
               </li>
@@ -209,14 +243,35 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
         <legend className="mb-3 font-display text-3xl font-bold">{t.bulk.yourDetails}</legend>
         <label className="sm:col-span-2">
           <span className="mb-1 block text-sm font-semibold">{t.bulk.shopName}</span>
-          <input {...register("shop")} className={field} autoComplete="organization" aria-invalid={!!formState.errors.shop} />
+          <input
+            {...register("shop")}
+            className={field}
+            autoComplete="organization"
+            aria-invalid={!!formState.errors.shop}
+          />
           {err(formState.errors.shop?.message)}
         </label>
         <label>
           <span className="mb-1 block text-sm font-semibold">{t.bulk.town}</span>
-          <input {...register("town")} className={field} autoComplete="address-level2" list="towns" aria-invalid={!!formState.errors.town} />
+          <input
+            {...register("town")}
+            className={field}
+            autoComplete="address-level2"
+            list="towns"
+            aria-invalid={!!formState.errors.town}
+          />
           <datalist id="towns">
-            {["Hubballi", "Dharwad", "Gadag", "Haveri", "Belagavi", "Bagalkot", "Koppal", "Karwar", "Ballari"].map((x) => (
+            {[
+              "Hubballi",
+              "Dharwad",
+              "Gadag",
+              "Haveri",
+              "Belagavi",
+              "Bagalkot",
+              "Koppal",
+              "Karwar",
+              "Ballari",
+            ].map((x) => (
               <option key={x} value={x} />
             ))}
           </datalist>
@@ -234,7 +289,10 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
           <legend className="mb-1 block text-sm font-semibold">{t.bulk.fulfilment}</legend>
           <div className="grid grid-cols-2 gap-2">
             {(["pickup", "delivery"] as const).map((v) => (
-              <label key={v} className="flex h-12 cursor-pointer items-center justify-center rounded-xl bg-white text-[.95rem] font-semibold ring-1 ring-ink/15 has-checked:bg-ink has-checked:text-chalk has-focus-visible:outline-3 has-focus-visible:outline-brass">
+              <label
+                key={v}
+                className="flex h-12 cursor-pointer items-center justify-center rounded-xl bg-white text-[.95rem] font-semibold ring-1 ring-ink/15 has-checked:bg-ink has-checked:text-chalk has-focus-visible:outline-3 has-focus-visible:outline-brass"
+              >
                 <input type="radio" value={v} {...register("fulfilment")} className="sr-only" />
                 {v === "pickup" ? "Pickup" : t.bulk.delivery}
               </label>
@@ -246,14 +304,33 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
       {/* Output */}
       <div className="rounded-[22px] bg-ink p-5 text-chalk">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">{t.bulk.preview}</p>
-          <p className="text-xs text-muted-dark" aria-live="polite">{restored && t.bulk.draftSaved}</p>
+          <p className="text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
+            {t.bulk.preview}
+          </p>
+          <p className="text-xs text-muted-dark" aria-live="polite">
+            {restored && t.bulk.draftSaved}
+          </p>
         </div>
-        <pre className="mt-3 max-h-72 overflow-auto rounded-xl bg-chalk/5 p-4 font-sans text-[.95rem] leading-relaxed whitespace-pre-wrap">{message}</pre>
+        <pre className="mt-3 max-h-72 overflow-auto rounded-xl bg-chalk/5 p-4 font-sans text-[.95rem] leading-relaxed whitespace-pre-wrap">
+          {message}
+        </pre>
         <div className="mt-4 flex flex-wrap gap-2">
-          <PressButton type="submit" className={`btn flex-1 ${ask.kind === "whatsapp" ? "btn-wa" : "btn-primary"}`}>
-            {ask.kind === "whatsapp" ? <WhatsAppIcon size={20} /> : ask.kind === "call" ? <PhoneIcon size={20} /> : <DirectionsIcon size={20} />}
-            {ask.kind === "whatsapp" ? t.bulk.send : ask.kind === "call" ? t.actions.call : t.actions.directions}
+          <PressButton
+            type="submit"
+            className={`btn flex-1 ${ask.kind === "whatsapp" ? "btn-wa" : "btn-primary"}`}
+          >
+            {ask.kind === "whatsapp" ? (
+              <WhatsAppIcon size={20} />
+            ) : ask.kind === "call" ? (
+              <PhoneIcon size={20} />
+            ) : (
+              <DirectionsIcon size={20} />
+            )}
+            {ask.kind === "whatsapp"
+              ? t.bulk.send
+              : ask.kind === "call"
+                ? t.actions.call
+                : t.actions.directions}
           </PressButton>
           <PressButton
             type="button"
@@ -271,7 +348,9 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
             <CopyIcon size={20} /> {copied ? t.actions.copied : t.actions.copy}
           </PressButton>
         </div>
-        {ask.kind !== "whatsapp" && <Todo>add store.whatsapp in content/store.ts to send on WhatsApp</Todo>}
+        {ask.kind !== "whatsapp" && (
+          <Todo>add store.whatsapp in content/store.ts to send on WhatsApp</Todo>
+        )}
         <button
           type="button"
           className="mt-4 text-sm text-muted-dark underline underline-offset-4"

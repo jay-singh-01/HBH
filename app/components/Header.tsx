@@ -31,7 +31,8 @@ export function Header() {
     setMenuOpen(false);
   }, [location.pathname]);
 
-  const pill = "flex items-center rounded-full bg-ink/85 text-chalk shadow-lg ring-1 ring-chalk/10 backdrop-blur-md";
+  const pill =
+    "flex items-center rounded-full bg-ink/85 text-chalk shadow-lg ring-1 ring-chalk/10 backdrop-blur-md";
 
   return (
     <>
@@ -47,7 +48,10 @@ export function Header() {
             </span>
             {site.brandName}
           </Link>
-          <nav aria-label="Main" className={`${pill} pointer-events-auto hidden h-11 gap-1 px-2 lg:flex`}>
+          <nav
+            aria-label="Main"
+            className={`${pill} pointer-events-auto hidden h-11 gap-1 px-2 lg:flex`}
+          >
             {NAV.map((n) => (
               <NavLink
                 key={n.to}
@@ -98,7 +102,11 @@ export function Header() {
       <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} title={t.nav.menu}>
         <nav aria-label="Menu" className="pb-4">
           <ul className="divide-y divide-dashed divide-ink/20">
-            {[{ to: "/", label: t.nav.home }, ...NAV, { to: "/order-list", label: t.nav.orderList }].map((n) => (
+            {[
+              { to: "/", label: t.nav.home },
+              ...NAV,
+              { to: "/order-list", label: t.nav.orderList },
+            ].map((n) => (
               <li key={n.to}>
                 <NavLink
                   to={n.to}
@@ -108,7 +116,9 @@ export function Header() {
                   }
                 >
                   {n.label}
-                  <span aria-hidden="true" className="text-base text-muted">→</span>
+                  <span aria-hidden="true" className="text-base text-muted">
+                    →
+                  </span>
                 </NavLink>
               </li>
             ))}

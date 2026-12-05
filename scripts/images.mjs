@@ -38,7 +38,11 @@ async function processImage(src, group, name) {
   const hash = hashFile(src);
   const key = `${group}/${name}`;
   const cached = cache[key];
-  if (cached && cached.hash === hash && fs.existsSync(path.join(dir, `${name}-${cached.info.widths[0]}.jpg`))) {
+  if (
+    cached &&
+    cached.hash === hash &&
+    fs.existsSync(path.join(dir, `${name}-${cached.info.widths[0]}.jpg`))
+  ) {
     return cached.info;
   }
   fs.mkdirSync(dir, { recursive: true });
@@ -49,14 +53,30 @@ async function processImage(src, group, name) {
   const widths = WIDTHS.filter((w) => w <= srcW);
   if (!widths.length) widths.push(srcW);
   for (const w of widths) {
-    const resized = sharp(src, { failOn: "none" }).rotate().resize({ width: w, withoutEnlargement: true });
+    const resized = sharp(src, { failOn: "none" })
+      .rotate()
+      .resize({ width: w, withoutEnlargement: true });
     await Promise.all([
-      resized.clone().avif({ quality: 50, effort: 4 }).toFile(path.join(dir, `${name}-${w}.avif`)),
-      resized.clone().webp({ quality: 72 }).toFile(path.join(dir, `${name}-${w}.webp`)),
-      resized.clone().jpeg({ quality: 76, mozjpeg: true }).toFile(path.join(dir, `${name}-${w}.jpg`)),
+      resized
+        .clone()
+        .avif({ quality: 50, effort: 4 })
+        .toFile(path.join(dir, `${name}-${w}.avif`)),
+      resized
+        .clone()
+        .webp({ quality: 72 })
+        .toFile(path.join(dir, `${name}-${w}.webp`)),
+      resized
+        .clone()
+        .jpeg({ quality: 76, mozjpeg: true })
+        .toFile(path.join(dir, `${name}-${w}.jpg`)),
     ]);
   }
-  const blurBuf = await sharp(src, { failOn: "none" }).rotate().resize(16).blur(1.2).webp({ quality: 40 }).toBuffer();
+  const blurBuf = await sharp(src, { failOn: "none" })
+    .rotate()
+    .resize(16)
+    .blur(1.2)
+    .webp({ quality: 40 })
+    .toBuffer();
   const maxW = widths.at(-1);
   const info = {
     base,
@@ -89,8 +109,12 @@ for (const s of manifest.slots) {
   if (video) {
     fs.mkdirSync(outMedia, { recursive: true });
     const dest = path.join(outMedia, `${s.id}.mp4`);
-    if (!fs.existsSync(dest) || fs.statSync(dest).mtimeMs < fs.statSync(video).mtimeMs) fs.copyFileSync(video, dest);
-    slotOut[s.id] = { ...(slotOut[s.id] ?? { base: "", width: 1080, height: 1920, widths: [], blur: "" }), video: `/media/${s.id}.mp4` };
+    if (!fs.existsSync(dest) || fs.statSync(dest).mtimeMs < fs.statSync(video).mtimeMs)
+      fs.copyFileSync(video, dest);
+    slotOut[s.id] = {
+      ...(slotOut[s.id] ?? { base: "", width: 1080, height: 1920, widths: [], blur: "" }),
+      video: `/media/${s.id}.mp4`,
+    };
   }
 }
 
@@ -116,4 +140,6 @@ write("slot-images.json", slotOut);
 write("item-images.json", itemOut);
 fs.mkdirSync(path.dirname(cachePath), { recursive: true });
 fs.writeFileSync(cachePath, JSON.stringify(cache));
-log(`images: ${Object.keys(slotOut).length} slots, ${Object.keys(itemOut).length} catalogue images`);
+log(
+  `images: ${Object.keys(slotOut).length} slots, ${Object.keys(itemOut).length} catalogue images`,
+);

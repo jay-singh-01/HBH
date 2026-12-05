@@ -12,7 +12,11 @@ export const setup: SceneSetup = (root, { gsap, SplitText }, tier) => {
 
   // SplitText headline: only if we're ready while the splash is still opening,
   // so text never disappears after it has been seen.
-  const splashMs = html.classList.contains("sp-off") ? 0 : html.classList.contains("sp-return") ? 450 : 1450;
+  const splashMs = html.classList.contains("sp-off")
+    ? 0
+    : html.classList.contains("sp-return")
+      ? 450
+      : 1450;
   const now = performance.now();
   const title = q(".hero-title")[0];
   if (title && splashMs && now < splashMs - 150) {
@@ -35,10 +39,19 @@ export const setup: SceneSetup = (root, { gsap, SplitText }, tier) => {
   });
 
   tl.to(q(".hb-pull"), { motionPath: { path: ZIP_PATH }, duration: 0.45 }, 0)
-    .to(q(".hb-pull-inner"), { rotation: -18, svgOrigin: "0 0", duration: 0.2, yoyo: true, repeat: 1 }, 0.05)
+    .to(
+      q(".hb-pull-inner"),
+      { rotation: -18, svgOrigin: "0 0", duration: 0.2, yoyo: true, repeat: 1 },
+      0.05,
+    )
     .to(q(".hb-lid"), { y: "-=44", duration: 0.45, ease: "power1.out" }, 0.1)
     .to(q(".hb-handle"), { y: "+=6", duration: 0.45 }, 0.1)
-    .fromTo(q(".hb-inside"), { opacity: 0, scaleY: 0.1, svgOrigin: "200 156" }, { opacity: 1, scaleY: 1, duration: 0.35 }, 0.12)
+    .fromTo(
+      q(".hb-inside"),
+      { opacity: 0, scaleY: 0.1, svgOrigin: "200 156" },
+      { opacity: 1, scaleY: 1, duration: 0.35 },
+      0.12,
+    )
     .to(
       q(".hb-p"),
       {
@@ -71,7 +84,8 @@ export const setup: SceneSetup = (root, { gsap, SplitText }, tier) => {
     });
   };
   const onPointer = (e: PointerEvent) => apply(e.clientX, e.clientY);
-  const onTouch = (e: TouchEvent) => e.touches[0] && apply(e.touches[0].clientX, e.touches[0].clientY);
+  const onTouch = (e: TouchEvent) =>
+    e.touches[0] && apply(e.touches[0].clientX, e.touches[0].clientY);
   const reset = () => {
     tilt.style.setProperty("--rx", "0deg");
     tilt.style.setProperty("--ry", "0deg");

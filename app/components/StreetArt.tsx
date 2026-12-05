@@ -8,7 +8,12 @@ export function StreetArt({ className = "" }: { className?: string }) {
     { x: 284, w: 76, h: 98, c: "#24406B", a: "#F4F1EA" },
   ];
   return (
-    <svg viewBox="0 0 360 220" className={className} role="img" aria-label="Illustrated map of Belgaum Galli in Durgad Bail with the Hinglaj Bags shop pinned">
+    <svg
+      viewBox="0 0 360 220"
+      className={className}
+      role="img"
+      aria-label="Illustrated map of Belgaum Galli in Durgad Bail with the Hinglaj Bags shop pinned"
+    >
       <rect width="360" height="220" fill="#1a1b1f" />
       {/* sky glow */}
       <rect width="360" height="140" fill="url(#sky)" />
@@ -23,7 +28,14 @@ export function StreetArt({ className = "" }: { className?: string }) {
           <rect width={s.w} height={s.h} fill={s.c} />
           {/* windows */}
           <rect x="8" y="10" width={s.w / 2 - 12} height="16" fill="#F4F1EA" opacity=".18" />
-          <rect x={s.w / 2 + 4} y="10" width={s.w / 2 - 12} height="16" fill="#F4F1EA" opacity=".18" />
+          <rect
+            x={s.w / 2 + 4}
+            y="10"
+            width={s.w / 2 - 12}
+            height="16"
+            fill="#F4F1EA"
+            opacity=".18"
+          />
           {/* awning, scalloped */}
           <path
             d={`M-2 ${s.h - 46} H${s.w + 2} V${s.h - 36} ${Array.from({ length: Math.ceil(s.w / 12) }, () => `q6 8 12 0`).join(" ")} V${s.h - 46}Z`}
@@ -33,7 +45,15 @@ export function StreetArt({ className = "" }: { className?: string }) {
           {s.us && (
             <>
               <rect x="10" y={s.h - 72} width={s.w - 20} height="20" rx="3" fill="#F4F1EA" />
-              <text x={s.w / 2} y={s.h - 58} textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="800" fontSize="10" fill="#101114">
+              <text
+                x={s.w / 2}
+                y={s.h - 58}
+                textAnchor="middle"
+                fontFamily="system-ui, sans-serif"
+                fontWeight="800"
+                fontSize="10"
+                fill="#101114"
+              >
                 HINGLAJ BAGS
               </text>
               {/* bags in the doorway */}
@@ -48,12 +68,24 @@ export function StreetArt({ className = "" }: { className?: string }) {
       {/* road */}
       <rect y="150" width="360" height="70" fill="#26272d" />
       <path d="M0 186 H360" stroke="#D4A537" strokeWidth="2.5" strokeDasharray="10 8" />
-      <text x="16" y="210" fontFamily="system-ui, sans-serif" fontSize="10" letterSpacing="2" fill="#a9a49a">
+      <text
+        x="16"
+        y="210"
+        fontFamily="system-ui, sans-serif"
+        fontSize="10"
+        letterSpacing="2"
+        fill="#a9a49a"
+      >
         BELGAUM GALLI · DURGAD BAIL
       </text>
       {/* pin */}
       <g transform="translate(178 6)">
-        <path d="M0 0 C-16 0 -24 12 -24 22 C-24 38 0 56 0 56 C0 56 24 38 24 22 C24 12 16 0 0 0Z" fill="#FF5B24" stroke="#101114" strokeWidth="2" />
+        <path
+          d="M0 0 C-16 0 -24 12 -24 22 C-24 38 0 56 0 56 C0 56 24 38 24 22 C24 12 16 0 0 0Z"
+          fill="#FF5B24"
+          stroke="#101114"
+          strokeWidth="2"
+        />
         <circle cy="22" r="8" fill="#101114" />
         <circle cy="22" r="3.5" fill="#D4A537" />
       </g>

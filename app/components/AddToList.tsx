@@ -51,9 +51,7 @@ export function AddToList({
         }}
       >
         {inList ? <TagIcon size={18} /> : <PlusIcon size={18} />}
-        <span>
-          {inList ? `${t.actions.added} · ${inList.qty}` : t.actions.addToList}
-        </span>
+        <span>{inList ? `${t.actions.added} · ${inList.qty}` : t.actions.addToList}</span>
       </PressButton>
     </div>
   );

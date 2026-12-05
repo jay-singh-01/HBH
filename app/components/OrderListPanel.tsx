@@ -44,7 +44,9 @@ export function OrderListPanel({ onNavigate }: { onNavigate?: () => void }) {
               <div className="min-w-0">
                 <p className="leading-tight font-semibold">{l.name}</p>
                 <p className="text-sm text-muted">
-                  {[l.brand, l.category && l.id !== l.category ? `ref ${l.id}` : null].filter(Boolean).join(" · ")}
+                  {[l.brand, l.category && l.id !== l.category ? `ref ${l.id}` : null]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
               </div>
               <button
@@ -57,7 +59,11 @@ export function OrderListPanel({ onNavigate }: { onNavigate?: () => void }) {
               </button>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <QtyStepper value={l.qty} onChange={(n) => orderList.setQty(l.id, n)} label={l.name} />
+              <QtyStepper
+                value={l.qty}
+                onChange={(n) => orderList.setQty(l.id, n)}
+                label={l.name}
+              />
               <label className="min-w-40 flex-1">
                 <span className="sr-only">{t.bulk.note}</span>
                 <input
@@ -120,7 +126,11 @@ export function OrderListPanel({ onNavigate }: { onNavigate?: () => void }) {
           {copied ? t.actions.copied : t.actions.copy}
         </PressButton>
       </div>
-      <button type="button" className="text-sm text-muted underline underline-offset-4" onClick={() => orderList.clear()}>
+      <button
+        type="button"
+        className="text-sm text-muted underline underline-offset-4"
+        onClick={() => orderList.clear()}
+      >
         {t.actions.clear}
       </button>
     </div>

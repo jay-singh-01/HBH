@@ -77,7 +77,9 @@ export function BagArt({ kind, body, className, title, flat }: Props) {
       aria-label={title}
       focusable="false"
     >
-      {!flat && <Shadow w={kind === "duffel" || kind === "laptop" ? 78 : kind === "wallet" ? 56 : 62} />}
+      {!flat && (
+        <Shadow w={kind === "duffel" || kind === "laptop" ? 78 : kind === "wallet" ? 56 : 62} />
+      )}
       {ART[kind](c)}
     </svg>
   );
@@ -87,10 +89,28 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
   backpack: (c) => (
     <g>
       {/* straps behind */}
-      <path d="M58 70 Q40 110 52 165" stroke="#1a1b1f" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <path d="M142 70 Q160 110 148 165" stroke="#1a1b1f" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <path
+        d="M58 70 Q40 110 52 165"
+        stroke="#1a1b1f"
+        strokeWidth="9"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path
+        d="M142 70 Q160 110 148 165"
+        stroke="#1a1b1f"
+        strokeWidth="9"
+        fill="none"
+        strokeLinecap="round"
+      />
       {/* top loop */}
-      <path d="M86 40 Q100 20 114 40" stroke="#1a1b1f" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <path
+        d="M86 40 Q100 20 114 40"
+        stroke="#1a1b1f"
+        strokeWidth="6"
+        fill="none"
+        strokeLinecap="round"
+      />
       <rect x="52" y="38" width="96" height="140" rx="34" fill={c} />
       <path d="M52 80 Q100 64 148 80 L148 72 Q148 38 114 38 L86 38 Q52 38 52 72 Z" fill={LIGHT} />
       <Stitch d="M60 76 Q60 46 88 46 L112 46 Q140 46 140 76 L140 160 Q140 170 130 170 L70 170 Q60 170 60 160 Z" />
@@ -107,12 +127,34 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
   ),
   school: (c) => (
     <g>
-      <path d="M60 64 Q42 108 56 166" stroke="#1a1b1f" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <path d="M140 64 Q158 108 144 166" stroke="#1a1b1f" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <path d="M88 34 Q100 18 112 34" stroke="#1a1b1f" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <path
+        d="M60 64 Q42 108 56 166"
+        stroke="#1a1b1f"
+        strokeWidth="9"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path
+        d="M140 64 Q158 108 144 166"
+        stroke="#1a1b1f"
+        strokeWidth="9"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path
+        d="M88 34 Q100 18 112 34"
+        stroke="#1a1b1f"
+        strokeWidth="6"
+        fill="none"
+        strokeLinecap="round"
+      />
       {/* side bottle mesh */}
       <rect x="40" y="120" width="18" height="44" rx="6" fill="#24406B" />
-      <path d="M42 126 L56 126 M42 134 L56 134 M42 142 L56 142 M42 150 L56 150 M42 158 L56 158" stroke="rgba(244,241,234,.35)" strokeWidth="1.5" />
+      <path
+        d="M42 126 L56 126 M42 134 L56 134 M42 142 L56 142 M42 150 L56 150 M42 158 L56 158"
+        stroke="rgba(244,241,234,.35)"
+        strokeWidth="1.5"
+      />
       <rect x="50" y="32" width="100" height="146" rx="22" fill={c} />
       <path d="M50 72 L150 72 L150 54 Q150 32 128 32 L72 32 Q50 32 50 54 Z" fill={LIGHT} />
       <Stitch d="M58 56 Q58 40 74 40 L126 40 Q142 40 142 56 L142 162 Q142 170 134 170 L66 170 Q58 170 58 162 Z" />
@@ -138,10 +180,28 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
       {/* shell */}
       <rect x="54" y="48" width="92" height="124" rx="16" fill={c} />
       <rect x="54" y="48" width="46" height="124" rx="16" fill={LIGHT} />
-      <rect x="54" y="48" width="92" height="124" rx="16" fill="none" stroke="rgba(16,17,20,.25)" strokeWidth="2" />
+      <rect
+        x="54"
+        y="48"
+        width="92"
+        height="124"
+        rx="16"
+        fill="none"
+        stroke="rgba(16,17,20,.25)"
+        strokeWidth="2"
+      />
       {/* ribs */}
-      <path d="M78 58 L78 162 M100 58 L100 162 M122 58 L122 162" stroke="rgba(16,17,20,.28)" strokeWidth="3" strokeLinecap="round" />
-      <path d="M79 58 L79 162 M101 58 L101 162 M123 58 L123 162" stroke="rgba(255,255,255,.18)" strokeWidth="1.2" />
+      <path
+        d="M78 58 L78 162 M100 58 L100 162 M122 58 L122 162"
+        stroke="rgba(16,17,20,.28)"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M79 58 L79 162 M101 58 L101 162 M123 58 L123 162"
+        stroke="rgba(255,255,255,.18)"
+        strokeWidth="1.2"
+      />
       {/* zip around */}
       <Zip d="M60 60 Q60 54 66 54 L134 54 Q140 54 140 60" />
       {/* top handle */}
@@ -165,9 +225,21 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
   duffel: (c) => (
     <g>
       {/* handles */}
-      <path d="M72 82 Q74 44 100 44 Q126 44 128 82" stroke="#1a1b1f" strokeWidth="7" fill="none" strokeLinecap="round" />
+      <path
+        d="M72 82 Q74 44 100 44 Q126 44 128 82"
+        stroke="#1a1b1f"
+        strokeWidth="7"
+        fill="none"
+        strokeLinecap="round"
+      />
       {/* strap */}
-      <path d="M30 104 Q100 56 170 104" stroke="#1a1b1f" strokeWidth="4" fill="none" opacity=".55" />
+      <path
+        d="M30 104 Q100 56 170 104"
+        stroke="#1a1b1f"
+        strokeWidth="4"
+        fill="none"
+        opacity=".55"
+      />
       <rect x="24" y="78" width="152" height="94" rx="44" fill={c} />
       <path d="M24 122 Q24 78 68 78 L132 78 Q176 78 176 122 Z" fill={LIGHT} />
       {/* end caps */}
@@ -189,8 +261,21 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
   ),
   handbag: (c) => (
     <g>
-      <path d="M70 86 Q70 40 100 40 Q130 40 130 86" stroke="#5a3a1c" strokeWidth="7" fill="none" strokeLinecap="round" />
-      <path d="M78 86 Q78 54 100 54 Q122 54 122 86" stroke="#5a3a1c" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".6" />
+      <path
+        d="M70 86 Q70 40 100 40 Q130 40 130 86"
+        stroke="#5a3a1c"
+        strokeWidth="7"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path
+        d="M78 86 Q78 54 100 54 Q122 54 122 86"
+        stroke="#5a3a1c"
+        strokeWidth="5"
+        fill="none"
+        strokeLinecap="round"
+        opacity=".6"
+      />
       <path d="M52 84 L148 84 L160 170 Q160 176 154 176 L46 176 Q40 176 40 170 Z" fill={c} />
       <path d="M52 84 L100 84 L92 176 L46 176 Q40 176 40 170 Z" fill={LIGHT} />
       <Stitch d="M56 92 L144 92 L152 166 L48 166 Z" />
@@ -208,8 +293,20 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
   ),
   sling: (c) => (
     <g>
-      <path d="M150 30 Q60 30 54 110" stroke="#1a1b1f" strokeWidth="6" fill="none" strokeLinecap="round" />
-      <path d="M150 30 Q156 90 146 112" stroke="#1a1b1f" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <path
+        d="M150 30 Q60 30 54 110"
+        stroke="#1a1b1f"
+        strokeWidth="6"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path
+        d="M150 30 Q156 90 146 112"
+        stroke="#1a1b1f"
+        strokeWidth="6"
+        fill="none"
+        strokeLinecap="round"
+      />
       <rect x="40" y="100" width="120" height="76" rx="22" fill={c} />
       <path d="M40 130 Q40 100 62 100 L138 100 Q160 100 160 130 Z" fill={LIGHT} />
       <Stitch d="M48 122 Q48 108 62 108 L138 108 Q152 108 152 122 L152 160 Q152 168 144 168 L56 168 Q48 168 48 160 Z" />
@@ -224,15 +321,34 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
   wallet: (c) => (
     <g>
       {/* cards peeking */}
-      <rect x="62" y="56" width="66" height="44" rx="5" fill="#FF5B24" transform="rotate(-8 95 78)" />
-      <rect x="70" y="52" width="66" height="44" rx="5" fill="#24406B" transform="rotate(4 103 74)" />
+      <rect
+        x="62"
+        y="56"
+        width="66"
+        height="44"
+        rx="5"
+        fill="#FF5B24"
+        transform="rotate(-8 95 78)"
+      />
+      <rect
+        x="70"
+        y="52"
+        width="66"
+        height="44"
+        rx="5"
+        fill="#24406B"
+        transform="rotate(4 103 74)"
+      />
       <rect x="44" y="76" width="112" height="92" rx="12" fill={c} />
       <rect x="44" y="76" width="112" height="40" rx="12" fill={LIGHT} />
       <Stitch d="M52 84 L148 84 L148 160 L52 160 Z" />
       {/* fold line */}
       <path d="M100 76 L100 168" stroke={SHADE} strokeWidth="3" />
       {/* snap tab */}
-      <path d="M128 106 L162 106 Q168 106 168 112 L168 128 Q168 134 162 134 L128 134 Z" fill={SHADE} />
+      <path
+        d="M128 106 L162 106 Q168 106 168 112 L168 128 Q168 134 162 134 L128 134 Z"
+        fill={SHADE}
+      />
       <path d="M126 104 L160 104 Q166 104 166 110 L166 126 Q166 132 160 132 L126 132 Z" fill={c} />
       <circle cx="152" cy="118" r="5" fill={BRASS} />
       <circle cx="152" cy="118" r="2" fill={BRASS_DARK} />
@@ -246,14 +362,26 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
       <rect x="28" y="64" width="144" height="30" rx="10" fill={LIGHT} />
       <Stitch d="M36 72 L164 72 L164 166 L36 166 Z" />
       {/* flap */}
-      <path d="M28 70 Q28 64 36 64 L164 64 Q172 64 172 70 L172 128 Q100 140 28 128 Z" fill={SHADE} />
+      <path
+        d="M28 70 Q28 64 36 64 L164 64 Q172 64 172 70 L172 128 Q100 140 28 128 Z"
+        fill={SHADE}
+      />
       <path d="M28 68 Q28 62 36 62 L164 62 Q172 62 172 68 L172 124 Q100 136 28 124 Z" fill={c} />
       <Stitch d="M36 70 L164 70 L164 118 Q100 128 36 118 Z" />
       {/* buckles */}
       {[64, 136].map((x) => (
         <g key={x}>
           <rect x={x - 6} y="112" width="12" height="40" rx="3" fill="#5a3a1c" />
-          <rect x={x - 9} y="128" width="18" height="12" rx="2" fill="none" stroke={BRASS} strokeWidth="2.6" />
+          <rect
+            x={x - 9}
+            y="128"
+            width="18"
+            height="12"
+            rx="2"
+            fill="none"
+            stroke={BRASS}
+            strokeWidth="2.6"
+          />
           <path d={`M${x} 128 L${x} 140`} stroke={BRASS} strokeWidth="2" />
         </g>
       ))}
@@ -261,8 +389,20 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
   ),
   kids: (c) => (
     <g>
-      <path d="M62 80 Q46 118 58 166" stroke="#1a1b1f" strokeWidth="8" fill="none" strokeLinecap="round" />
-      <path d="M138 80 Q154 118 142 166" stroke="#1a1b1f" strokeWidth="8" fill="none" strokeLinecap="round" />
+      <path
+        d="M62 80 Q46 118 58 166"
+        stroke="#1a1b1f"
+        strokeWidth="8"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path
+        d="M138 80 Q154 118 142 166"
+        stroke="#1a1b1f"
+        strokeWidth="8"
+        fill="none"
+        strokeLinecap="round"
+      />
       {/* ears */}
       <circle cx="66" cy="62" r="17" fill={c} />
       <circle cx="134" cy="62" r="17" fill={c} />
@@ -278,7 +418,13 @@ const ART: Record<Kind, (c: string) => React.ReactNode> = {
       <circle cx="89.5" cy="124.5" r="1.2" fill="#fff" />
       <circle cx="113.5" cy="124.5" r="1.2" fill="#fff" />
       <ellipse cx="100" cy="136" rx="5" ry="3.5" fill="#8B5A2B" />
-      <path d="M94 142 Q100 147 106 142" stroke="#101114" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path
+        d="M94 142 Q100 147 106 142"
+        stroke="#101114"
+        strokeWidth="2"
+        fill="none"
+        strokeLinecap="round"
+      />
       <Zip d="M64 100 Q100 88 136 100" pull={[122, 95]} />
     </g>
   ),

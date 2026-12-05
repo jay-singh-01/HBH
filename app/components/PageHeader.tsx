@@ -27,7 +27,9 @@ export function PageHeader({
   tone?: "ink" | "leather";
 }) {
   return (
-    <header className={`${tone === "ink" ? "tex-ink" : "tex-leather"} relative overflow-hidden pt-28 pb-12 text-chalk md:pt-36 md:pb-16`}>
+    <header
+      className={`${tone === "ink" ? "tex-ink" : "tex-leather"} relative overflow-hidden pt-28 pb-12 text-chalk md:pt-36 md:pb-16`}
+    >
       {script && (
         <p
           aria-hidden="true"

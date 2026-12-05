@@ -11,12 +11,14 @@ You are the creative director and lead developer. Nobody will answer questions o
    - `docs/DECISIONS.md`: the defaults below, plus every choice you make along the way
 
    Then build every milestone in section 12, in order, until the definition of done in section 13 is met.
+
 4. **Check, fix, commit, push, continue.** After each milestone:
    - run the build and that milestone's checks, and fix anything that fails
    - commit with a clear message and push the branch
    - go straight on to the next milestone
 
    Pushing often means the owner can follow progress from the phone.
+
 5. **Hold an award-winning bar.** After each visual milestone:
    - capture Playwright screenshots of every scene and route at 390×844 and 360×800
    - review them critically against sections 2, 4 and 6, and refine until they look and move like award-winning work
@@ -124,6 +126,7 @@ This mirrors the owner's other site builds, so both repos feel identical in VS C
 ## 3. Tech stack (current as of December 2026; use the latest stable versions)
 
 **Framework and build**
+
 - **React 19.3+ with TypeScript** (strict mode).
 - **Vite 8** (Rolldown-based).
 - **React Router v8 in framework mode**, with `ssr: false` and `prerender` covering every route, including all dynamic category and brand paths.
@@ -133,10 +136,12 @@ This mirrors the owner's other site builds, so both repos feel identical in VS C
 - **Forms:** React Hook Form + Zod for the bulk-order builder. There is no backend: the form produces a WhatsApp message.
 
 **Styling**
+
 - **Tailwind CSS v4.3** via `@tailwindcss/vite`. Put design tokens in CSS with `@theme`; there is no `tailwind.config.js`.
 - Use shadcn/ui only where an accessible primitive is genuinely needed (Drawer/Sheet, Dialog).
 
 **Animation**
+
 - **GSAP 3.13+** with `@gsap/react` (`useGSAP`) for scroll choreography: ScrollTrigger, SplitText, DrawSVG, MorphSVG, MotionPath, Flip and Observer.
   - The entire GSAP toolset, plugins included, is now free for commercial use.
   - Register only the plugins you use.
@@ -150,15 +155,18 @@ This mirrors the owner's other site builds, so both repos feel identical in VS C
 - **3D:** CSS 3D transforms only. No WebGL or three.js unless you justify it in `docs/DECISIONS.md`.
 
 **Fonts** (self-hosted via Fontsource, subset, `font-display: swap`)
+
 - A bold variable display face for headlines and supergraphics (suggest Bricolage Grotesque).
 - Anek Latin for UI text.
 - Anek Kannada (and Anek Devanagari for the Hindi line) for script accents.
 
 **Images**
+
 - A `sharp` build script that outputs AVIF + WebP (+ JPEG fallback) at 480, 768, 1080 and 1440 widths, plus a tiny blur placeholder.
 - Render through a single `<Picture>` component that always sets `width`/`height`, so there is no layout shift.
 
 **Do not add**
+
 - jQuery or Bootstrap.
 - Carousel or slider libraries (GSAP and Motion cover this).
 - Lottie or Rive runtimes. Build loaders in SVG + CSS.
@@ -168,6 +176,7 @@ This mirrors the owner's other site builds, so both repos feel identical in VS C
 ## 4. Brand, art direction and motion system
 
 **Brand**
+
 - Umbrella name: "Hinglaj Bags".
 - House label for unbranded stock: "Hinglaj Select".
 - Don't use religious imagery unless the owner adds it to `content/site.ts`.
@@ -176,26 +185,28 @@ This mirrors the owner's other site builds, so both repos feel identical in VS C
 
 **Palette tokens** (tune them, but keep WCAG AA for all text):
 
-| Token | Hex | Colour |
-|---|---|---|
-| `--ink` | #101114 | near-black |
-| `--chalk` | #F4F1EA | off-white |
-| `--leather` | #8B5A2B | dark leather |
-| `--tan` | #C68A4E | tan |
-| `--brass` | #D4A537 | zip brass |
-| `--tag` | #FF5B24 | luggage-tag orange, the call-to-action colour |
-| `--denim` | #24406B | denim navy |
-| `--olive` | #5B6B3A | backpack olive |
+| Token       | Hex     | Colour                                        |
+| ----------- | ------- | --------------------------------------------- |
+| `--ink`     | #101114 | near-black                                    |
+| `--chalk`   | #F4F1EA | off-white                                     |
+| `--leather` | #8B5A2B | dark leather                                  |
+| `--tan`     | #C68A4E | tan                                           |
+| `--brass`   | #D4A537 | zip brass                                     |
+| `--tag`     | #FF5B24 | luggage-tag orange, the call-to-action colour |
+| `--denim`   | #24406B | denim navy                                    |
+| `--olive`   | #5B6B3A | backpack olive                                |
 
 Never set body text on busy imagery.
 
 **Typography**
+
 - Huge, tight display headlines with calm UI text.
 - Kannada words appear as decorative supergraphics: ಚೀಲ (cheela, bag), ಹುಬ್ಬಳ್ಳಿ (Hubballi), ಸ್ವಾಗತ (welcome).
 - The Hindi line for traders: थोक दाम पर हर तरह के बैग (every kind of bag at wholesale rates).
 - Mark every non-English string for review by a native speaker.
 
 **Supergraphics** (all original, generated as SVG; no copied artwork)
+
 - Running stitch lines (dashed strokes) that sew sections together.
 - Oversized zipper-teeth bands as section dividers.
 - Luggage tags as cards, carrying the code "HBX", Hubballi airport's code.
@@ -205,10 +216,12 @@ Never set body text on busy imagery.
 - One continuous **stitch line** that runs down the whole page and ties the scenes together.
 
 **Texture and icons**
+
 - Subtle leather-grain and canvas-weave textures in CSS (noise and gradients), with no heavy background video.
 - Thin-stroke custom icons: zip pull, tag, trolley, backpack, phone. For the chat button, use the official WhatsApp glyph as their brand guidelines allow.
 
 **Motion tokens** (define once and reuse everywhere)
+
 - Easing:
   - `zip` = `cubic-bezier(0.83, 0, 0.17, 1)` for zipper reveals and scene changes
   - `snap` = `cubic-bezier(0.22, 1, 0.36, 1)` for reveals
@@ -225,20 +238,20 @@ Never set body text on busy imagery.
 
 ## 5. Site map
 
-| Route | Page |
-|---|---|
-| `/` | Home |
-| `/bags` | All categories |
-| `/bags/:category` | One category |
-| `/brands` | Brand wall |
-| `/brands/:brand` | One brand's catalogue |
-| `/wholesale` | How buying wholesale works |
-| `/bulk-order` | Bulk-order builder |
-| `/visit` | Visit the shop |
-| `/order-list` | Saved items and quantities |
-| `/about` | Our story |
-| `/offline` | Offline fallback |
-| 404 | Not found |
+| Route             | Page                       |
+| ----------------- | -------------------------- |
+| `/`               | Home                       |
+| `/bags`           | All categories             |
+| `/bags/:category` | One category               |
+| `/brands`         | Brand wall                 |
+| `/brands/:brand`  | One brand's catalogue      |
+| `/wholesale`      | How buying wholesale works |
+| `/bulk-order`     | Bulk-order builder         |
+| `/visit`          | Visit the shop             |
+| `/order-list`     | Saved items and quantities |
+| `/about`          | Our story                  |
+| `/offline`        | Offline fallback           |
+| 404               | Not found                  |
 
 ## 6. Home page, scene by scene (the signature experience)
 
@@ -299,6 +312,7 @@ Never set body text on busy imagery.
 ### S6 Bulk-order builder: the trader's tool
 
 This is the signature feature (React Hook Form + Zod). The user picks:
+
 - **Items:** categories or catalogue items, each with a quantity stepper and an optional colour or print note.
 - **Their details:** shop or organisation name and town.
 - **When they need it:** a need-by date.
@@ -388,10 +402,12 @@ The output is a clean, itemised WhatsApp message. Offer "Send on WhatsApp" and "
 ## 8. Performance and device tiers (non-negotiable)
 
 **Targets** (75th percentile, mobile)
+
 - LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1.
 - Lighthouse mobile on every route: Performance ≥ 90; Accessibility, SEO and Best Practices ≥ 95.
 
 **Budgets**
+
 - Initial-route JS ≤ 180 KB gzipped.
 - Hero image or illustration ≤ 120 KB.
 - Initial fonts ≤ 120 KB, subset.
@@ -399,13 +415,14 @@ The output is a clean, itemised WhatsApp message. Offer "Send on WhatsApp" and "
 
 **Device tiers:** decide once at startup and set `<html data-tier="a|b|c">`.
 
-| Tier | Who | What they get |
-|---|---|---|
-| A | ≥ 6 logical cores, `deviceMemory` ≥ 6 where available, no Save-Data, no reduced-motion preference | Full scroll choreography and 3D tilt |
-| B | Mid-range devices | At most one pinned scene active; lighter effects |
-| C | Low-end devices, Save-Data or `prefers-reduced-motion` | No pinning or scrub; videos are tap-to-play; simple fades; identical content |
+| Tier | Who                                                                                               | What they get                                                                |
+| ---- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| A    | ≥ 6 logical cores, `deviceMemory` ≥ 6 where available, no Save-Data, no reduced-motion preference | Full scroll choreography and 3D tilt                                         |
+| B    | Mid-range devices                                                                                 | At most one pinned scene active; lighter effects                             |
+| C    | Low-end devices, Save-Data or `prefers-reduced-motion`                                            | No pinning or scrub; videos are tap-to-play; simple fades; identical content |
 
 **Rules**
+
 - Animate only `transform` and `opacity`, and use `filter` sparingly.
 - Pause off-screen videos and ScrollTriggers.
 - Use `content-visibility: auto` on below-the-fold sections.
@@ -413,6 +430,7 @@ The output is a clean, itemised WhatsApp message. Offer "Send on WhatsApp" and "
 - Preconnect only to what the page actually uses.
 
 **Testing**
+
 - Chrome DevTools at 4× CPU slowdown and Slow 4G.
 - A real mid-range Android phone.
 - iPhone Safari.
@@ -434,6 +452,7 @@ The output is a clean, itemised WhatsApp message. Offer "Send on WhatsApp" and "
 **Meta tags:** per-route title, description, canonical, Open Graph and Twitter tags via React Router `meta` exports. For example: "Hinglaj Bags | Bag wholesaler in Durgad Bail, Hubballi: school bags, trolleys, handbags". Generate a 1200×630 OG image per category and brand at build time.
 
 **JSON-LD**
+
 - `WholesaleStore` (a LocalBusiness subtype) on the home and visit pages, with:
   - `name`, `image`, `address` (PostalAddress), `geo`
   - `telephone` (only when present)
@@ -448,6 +467,7 @@ The output is a clean, itemised WhatsApp message. Offer "Send on WhatsApp" and "
 **Crawl files:** generate `sitemap.xml` and `robots.txt` at build time.
 
 **Link formats** (build them from `content/store.ts`; never hand-type them)
+
 - Maps place: `https://www.google.com/maps/search/?api=1&query=<lat>%2C<lng>&query_place_id=<placeId>`
 - Directions: `https://www.google.com/maps/dir/?api=1&destination=<lat>%2C<lng>&destination_place_id=<placeId>`
 - WhatsApp: `https://wa.me/<country code + number, digits only>?text=<URL-encoded message>`
@@ -455,6 +475,7 @@ The output is a clean, itemised WhatsApp message. Offer "Send on WhatsApp" and "
 - Share: the Web Share API, falling back to copy-link.
 
 **WhatsApp message templates**
+
 - Price list: "Namaste! Please send today's wholesale price list. — {name}, {town}"
 - Item: "Namaste! I'd like rates for {item name} ({brand}, ref {item id}), qty {n}."
 - Order list or bulk order: an itemised list with quantities and notes, then name, town, need-by date and delivery or pickup.
@@ -463,34 +484,34 @@ The output is a clean, itemised WhatsApp message. Offer "Send on WhatsApp" and "
 
 **Files**
 
-| File | Contents |
-|---|---|
-| `content/site.ts` | brandName, houseLabel, domain (`TODO`), default language, social handles (empty), `authorisedDealerFor` (empty list; show an "Authorised dealer" badge only for brands listed here) |
-| `content/store.ts` | the shop |
-| `content/categories.ts` | categories, size guides, optional minimum order quantities |
-| `content/suppliers.ts` | the brands we stock: name, logo (optional), parent company, catalogue pages |
-| `content/catalogue.csv` | one row per catalogue item: name, brand, category, colours, sizes, in stock or on order, featured |
-| `content/bulk.ts` | preset order mixes |
-| `content/seasons.ts` | season themes |
-| `content/quiz.ts` | quiz logic |
-| `content/images.json` | image manifest: slot id, file, alt text, credit, aspect ratio |
+| File                    | Contents                                                                                                                                                                            |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/site.ts`       | brandName, houseLabel, domain (`TODO`), default language, social handles (empty), `authorisedDealerFor` (empty list; show an "Authorised dealer" badge only for brands listed here) |
+| `content/store.ts`      | the shop                                                                                                                                                                            |
+| `content/categories.ts` | categories, size guides, optional minimum order quantities                                                                                                                          |
+| `content/suppliers.ts`  | the brands we stock: name, logo (optional), parent company, catalogue pages                                                                                                         |
+| `content/catalogue.csv` | one row per catalogue item: name, brand, category, colours, sizes, in stock or on order, featured                                                                                   |
+| `content/bulk.ts`       | preset order mixes                                                                                                                                                                  |
+| `content/seasons.ts`    | season themes                                                                                                                                                                       |
+| `content/quiz.ts`       | quiz logic                                                                                                                                                                          |
+| `content/images.json`   | image manifest: slot id, file, alt text, credit, aspect ratio                                                                                                                       |
 
 ### Store
 
 Hours, coordinates and services come from the shop's current Google listing.
 
-| Field | Value |
-|---|---|
-| Name | Hinglaj Bags |
-| Address | Belgaum Galli, Durgad Bail, New Hubli, Hubballi, Karnataka 580028 |
-| Phone | TODO |
-| WhatsApp | TODO (see the fallback in section 0) |
-| Hours | Mon, Tue, Thu–Sun 9:00–21:00; Wednesday closed |
-| Lat, Lng | 15.3435794, 75.1415888 |
-| Google place ID | ChIJYVGNv2jXuDsRQzqJ-4GF9d0 |
-| Services | In-store shopping, delivery |
-| Quieter times | Weekday mornings, Monday evenings (busiest Thursday–Saturday afternoons) |
-| Greeting | Kannada |
+| Field           | Value                                                                    |
+| --------------- | ------------------------------------------------------------------------ |
+| Name            | Hinglaj Bags                                                             |
+| Address         | Belgaum Galli, Durgad Bail, New Hubli, Hubballi, Karnataka 580028        |
+| Phone           | TODO                                                                     |
+| WhatsApp        | TODO (see the fallback in section 0)                                     |
+| Hours           | Mon, Tue, Thu–Sun 9:00–21:00; Wednesday closed                           |
+| Lat, Lng        | 15.3435794, 75.1415888                                                   |
+| Google place ID | ChIJYVGNv2jXuDsRQzqJ-4GF9d0                                              |
+| Services        | In-store shopping, delivery                                              |
+| Quieter times   | Weekday mornings, Monday evenings (busiest Thursday–Saturday afternoons) |
+| Greeting        | Kannada                                                                  |
 
 ### Categories
 
@@ -512,14 +533,14 @@ A starter list; edit it in `content/categories.ts`.
 
 Well-known Indian bag brands. Seed `content/suppliers.ts` with them and run the catalogue import against their catalogue pages. The list can be edited at any time.
 
-| id | Brand(s) | Company | Known for | Catalogue page |
-|---|---|---|---|---|
-| vip | VIP, Aristocrat, Carlton, Caprese | VIP Industries | Luggage, backpacks; Caprese handbags | https://vipindustries.co.in/our-brands |
-| skybags | Skybags | VIP Industries | Youth backpacks, school bags, trolleys | https://skybags.co.in |
-| safari | Safari, Genie, Magnum, Genius | Safari Industries | Luggage; Genie and Genius school bags and backpacks | https://www.safaribags.com |
-| american-tourister | American Tourister, Kamiliant | Samsonite India | Mass-premium luggage and backpacks; Kamiliant budget trolleys | https://www.americantourister.in |
-| wildcraft | Wildcraft | Wildcraft India (Bengaluru) | Backpacks, rucksacks, travel gear | https://wildcraft.com |
-| lavie | Lavie | Bagzone Lifestyles | Women's handbags, slings, wallets | https://www.lavieworld.com |
+| id                 | Brand(s)                          | Company                     | Known for                                                     | Catalogue page                         |
+| ------------------ | --------------------------------- | --------------------------- | ------------------------------------------------------------- | -------------------------------------- |
+| vip                | VIP, Aristocrat, Carlton, Caprese | VIP Industries              | Luggage, backpacks; Caprese handbags                          | https://vipindustries.co.in/our-brands |
+| skybags            | Skybags                           | VIP Industries              | Youth backpacks, school bags, trolleys                        | https://skybags.co.in                  |
+| safari             | Safari, Genie, Magnum, Genius     | Safari Industries           | Luggage; Genie and Genius school bags and backpacks           | https://www.safaribags.com             |
+| american-tourister | American Tourister, Kamiliant     | Samsonite India             | Mass-premium luggage and backpacks; Kamiliant budget trolleys | https://www.americantourister.in       |
+| wildcraft          | Wildcraft                         | Wildcraft India (Bengaluru) | Backpacks, rucksacks, travel gear                             | https://wildcraft.com                  |
+| lavie              | Lavie                             | Bagzone Lifestyles          | Women's handbags, slings, wallets                             | https://www.lavieworld.com             |
 
 ### Images: brand catalogues, our own photos, placeholders
 
@@ -568,6 +589,7 @@ These fill any slot until real images arrive.
 ### M1 Foundation
 
 Build:
+
 - `docs/BRIEF.md`, `docs/STORYBOARD.md` and `docs/DECISIONS.md`
 - the React Router v8 framework scaffold with prerendering
 - Tailwind v4 tokens and fonts
@@ -577,6 +599,7 @@ Build:
 - the layout shell, all routes, the bottom action bar and the order-list button
 
 Check:
+
 - every route prerenders to real HTML
 - the blank shell scores Lighthouse mobile ≥ 95
 - `npm run typecheck` and `npm run lint` pass
@@ -586,33 +609,39 @@ Check:
 ### M2 Splash and hero
 
 Build:
+
 - the inline zip splash, including the first-visit, return and reduced-motion variants
 - the unzipping hero with tiered effects
 - the SplitText headline and the stitch progress line
 
 Check:
+
 - the LCP element is the hero illustration or headline, and LCP ≤ 2.5 s on 4× CPU + Slow 4G
 - the splash is skippable and causes zero CLS
 
 ### M3 Categories and brands
 
 Build:
+
 - the baggage-carousel scene
 - category and brand pages with catalogue grids and filters
 - shared-element transitions
 
 Check:
+
 - no long tasks over 50 ms during scroll on tier B
 - the tier C layout is static and complete
 
 ### M4 Order list and bulk-order builder
 
 Build:
+
 - the order list with quantities
 - the bulk-order builder with presets
 - WhatsApp message generation, with the Call and Directions fallbacks
 
 Check:
+
 - messages are correctly encoded and itemised
 - drafts survive a reload
 - everything works offline
@@ -620,6 +649,7 @@ Check:
 ### M5 Reels, "stitch by stitch", quiz and seasons
 
 Check:
+
 - videos never autoplay on tier C
 - the quiz works offline
 - season themes switch correctly by date
@@ -627,6 +657,7 @@ Check:
 ### M6 Visit, SEO and PWA
 
 Build:
+
 - the visit page and footer, with open-now logic (closed Wednesdays) and quieter times
 - `WholesaleStore` JSON-LD, the sitemap and OG images
 - the manifest: name, short_name, theme and background colours, and icons including a maskable icon. Android builds its launch splash from this.
@@ -635,6 +666,7 @@ Build:
 - the custom pull-to-refresh, in standalone mode only
 
 Check:
+
 - Google's Rich Results Test passes on the home page
 - the site is installable
 - the offline page works
@@ -642,6 +674,7 @@ Check:
 ### M7 QA and handover
 
 Build:
+
 - the accessibility audit
 - a cross-browser pass
 - performance budgets enforced in CI
@@ -654,6 +687,7 @@ Build:
 Then open the pull request "Hinglaj Bags website v1".
 
 Check:
+
 - the tests and the CI budgets pass
 
 ## 13. Definition of done
@@ -667,6 +701,7 @@ Check:
   6. taps Directions to the shop
 
   All of this happens without a stutter, inside the performance budgets.
+
 - With reduced motion turned on, the same journey works calmly with nothing missing.
 - Every fact on the site comes from the content files, and every unknown fact is a visible `TODO` in development, never a guess.
 - The repository opens cleanly in VS Code on a laptop: `npm install && npm run dev` just works.

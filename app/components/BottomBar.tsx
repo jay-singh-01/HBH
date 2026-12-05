@@ -4,7 +4,15 @@ import { t } from "@content/strings";
 import { directionsUrl, telUrl, whatsappUrl } from "~/lib/links";
 import { priceListMessage } from "~/lib/messages";
 import { tick } from "~/lib/haptics";
-import { DirectionsIcon, ListIcon, PhoneIcon, PinIcon, TagIcon, TrolleyIcon, WhatsAppIcon } from "./Icons";
+import {
+  DirectionsIcon,
+  ListIcon,
+  PhoneIcon,
+  PinIcon,
+  TagIcon,
+  TrolleyIcon,
+  WhatsAppIcon,
+} from "./Icons";
 
 interface Action {
   key: string;
@@ -22,15 +30,48 @@ interface Action {
 export function bottomActions(): Action[] {
   const a: Action[] = [];
   const wa = whatsappUrl(priceListMessage());
-  if (wa) a.push({ key: "price", label: t.actions.priceList, href: wa, icon: <TagIcon size={22} />, primary: true });
-  if (telUrl) a.push({ key: "call", label: t.actions.call, href: telUrl, icon: <PhoneIcon size={22} /> });
+  if (wa)
+    a.push({
+      key: "price",
+      label: t.actions.priceList,
+      href: wa,
+      icon: <TagIcon size={22} />,
+      primary: true,
+    });
+  if (telUrl)
+    a.push({ key: "call", label: t.actions.call, href: telUrl, icon: <PhoneIcon size={22} /> });
   const chat = whatsappUrl("Namaste!");
-  if (chat) a.push({ key: "wa", label: t.actions.whatsapp, href: chat, icon: <WhatsAppIcon size={22} /> });
-  a.push({ key: "dir", label: t.actions.directions, href: directionsUrl, icon: <DirectionsIcon size={22} />, primary: !wa });
+  if (chat)
+    a.push({ key: "wa", label: t.actions.whatsapp, href: chat, icon: <WhatsAppIcon size={22} /> });
+  a.push({
+    key: "dir",
+    label: t.actions.directions,
+    href: directionsUrl,
+    icon: <DirectionsIcon size={22} />,
+    primary: !wa,
+  });
   const fill: Action[] = [
-    { key: "list", label: t.nav.orderList, href: "/order-list", icon: <ListIcon size={22} />, internal: true },
-    { key: "bulk", label: t.nav.bulkOrder, href: "/bulk-order", icon: <TrolleyIcon size={22} />, internal: true },
-    { key: "visit", label: t.nav.visit, href: "/visit", icon: <PinIcon size={22} />, internal: true },
+    {
+      key: "list",
+      label: t.nav.orderList,
+      href: "/order-list",
+      icon: <ListIcon size={22} />,
+      internal: true,
+    },
+    {
+      key: "bulk",
+      label: t.nav.bulkOrder,
+      href: "/bulk-order",
+      icon: <TrolleyIcon size={22} />,
+      internal: true,
+    },
+    {
+      key: "visit",
+      label: t.nav.visit,
+      href: "/visit",
+      icon: <PinIcon size={22} />,
+      internal: true,
+    },
   ];
   while (a.length < 4 && fill.length) a.push(fill.shift()!);
   return a;
@@ -50,7 +91,9 @@ export function BottomBar() {
     setPastHero(false);
     const hero = document.getElementById("hero");
     if (!hero) return;
-    const io = new IntersectionObserver(([e]) => setPastHero(!e!.isIntersecting), { rootMargin: "-40% 0px 0px 0px" });
+    const io = new IntersectionObserver(([e]) => setPastHero(!e!.isIntersecting), {
+      rootMargin: "-40% 0px 0px 0px",
+    });
     io.observe(hero);
     return () => io.disconnect();
   }, [isHome]);

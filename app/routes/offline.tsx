@@ -5,7 +5,12 @@ import { meta as seo, fullAddress } from "~/lib/seo";
 import { PageHeader } from "~/components/PageHeader";
 
 export const meta: Route.MetaFunction = () =>
-  seo({ title: "Offline | Hinglaj Bags", description: "You're offline.", path: "/offline", noindex: true });
+  seo({
+    title: "Offline | Hinglaj Bags",
+    description: "You're offline.",
+    path: "/offline",
+    noindex: true,
+  });
 
 export default function Offline() {
   return (
@@ -15,7 +20,9 @@ export default function Offline() {
         <div className="wrap space-y-4">
           <p className="text-lg">{fullAddress}</p>
           <p className="text-muted">{t.visit.hoursSummary}</p>
-          <Link to="/order-list" className="btn btn-dark">{t.nav.orderList}</Link>
+          <Link to="/order-list" className="btn btn-dark">
+            {t.nav.orderList}
+          </Link>
         </div>
       </section>
     </main>

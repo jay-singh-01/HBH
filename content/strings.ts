@@ -75,6 +75,7 @@ export const en = {
     items: (n: number) => (n === 1 ? "1 item" : `${n} items`),
     moq: (n: number) => `Min ${n}`,
     swipe: "Swipe the belt",
+    scroll: "Keep scrolling to ride the belt. Tap a tag to open it.",
   },
   stitch: {
     kicker: "Stitch by stitch",

@@ -45,9 +45,17 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
         <div className="wrap grid items-end gap-8 md:grid-cols-[1.2fr_1fr]">
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-dark">
-              <Link to="/" className="hover:underline">Home</Link> <span className="text-brass">⟶</span>{" "}
-              <Link to="/bags" className="hover:underline">Bags</Link> <span className="text-brass">⟶</span>{" "}
-              <span aria-current="page" className="text-chalk">{c.name}</span>
+              <Link to="/" className="hover:underline">
+                Home
+              </Link>{" "}
+              <span className="text-brass">⟶</span>{" "}
+              <Link to="/bags" className="hover:underline">
+                Bags
+              </Link>{" "}
+              <span className="text-brass">⟶</span>{" "}
+              <span aria-current="page" className="text-chalk">
+                {c.name}
+              </span>
             </nav>
             <p className="kicker mb-4 font-mono text-brass">HBX ⟶ {c.code}</p>
             <h1 className="text-[clamp(2.75rem,11vw,6rem)]">{c.name}</h1>
@@ -58,17 +66,22 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
             </div>
           </div>
           <ViewTransition name={`tag-${c.slug}`}>
-            <div className="tag-card mx-auto w-full max-w-[340px] rotate-2 px-5 pt-10 pb-5">
+            <div className="tag-card mx-auto w-full max-w-[220px] rotate-2 px-4 pt-9 pb-4 md:max-w-[340px]">
               <span className="tag-hole" aria-hidden="true" />
               <div className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-widest text-muted">
                 <span>HBX</span>
-                <span aria-hidden="true" className="mx-2 h-0 flex-1 border-t border-dashed border-ink/25" />
+                <span
+                  aria-hidden="true"
+                  className="mx-2 h-0 flex-1 border-t border-dashed border-ink/25"
+                />
                 <span>{c.code}</span>
               </div>
               <div className="relative mt-3 aspect-[5/4] rounded-xl bg-chalk-2">
                 <BagArt kind={c.art} className="absolute inset-[6%] h-[88%] w-[88%]" />
               </div>
-              <p className="mt-3 text-center font-display text-xl font-bold">{t.carousel.items(loaderData.items.length)}</p>
+              <p className="mt-3 text-center font-display text-xl font-bold">
+                {t.carousel.items(loaderData.items.length)}
+              </p>
             </div>
           </ViewTransition>
         </div>
@@ -76,7 +89,9 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
 
       <section className="tex-canvas py-10" aria-labelledby="size-guide">
         <div className="wrap">
-          <h2 id="size-guide" className="text-3xl">{c.sizeGuideTitle}</h2>
+          <h2 id="size-guide" className="text-3xl">
+            {c.sizeGuideTitle}
+          </h2>
           <dl className="mt-5 grid gap-px overflow-hidden rounded-2xl bg-ink/10 ring-1 ring-ink/10 sm:grid-cols-2 lg:grid-cols-4">
             {c.sizeGuide.map((r) => (
               <div key={r.label} className="bg-chalk p-4">
@@ -85,25 +100,36 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-sm text-muted">General guidance. Ask us and we'll help you pick.</p>
+          <p className="mt-3 text-sm text-muted">
+            General guidance. Ask us and we'll help you pick.
+          </p>
         </div>
       </section>
 
       <section className="py-10" aria-labelledby="catalogue">
         <div className="wrap">
-          <h2 id="catalogue" className="mb-6 text-3xl">Catalogue</h2>
+          <h2 id="catalogue" className="mb-6 text-3xl">
+            Catalogue
+          </h2>
           <CatalogueGrid items={loaderData.items} />
         </div>
       </section>
 
       <section className="pb-14">
         <div className="wrap">
-          <Link to={`/bags/${next.slug}`} className="group flex items-center justify-between gap-4 rounded-3xl bg-ink p-6 text-chalk">
+          <Link
+            to={`/bags/${next.slug}`}
+            className="group flex items-center justify-between gap-4 rounded-3xl bg-ink p-6 text-chalk"
+          >
             <span>
               <span className="text-sm text-muted-dark">Next on the belt</span>
               <span className="block font-display text-3xl font-bold">{next.name}</span>
             </span>
-            <BagArt kind={next.art} className="size-20 transition-transform group-hover:-rotate-6" flat />
+            <BagArt
+              kind={next.art}
+              className="size-20 transition-transform group-hover:-rotate-6"
+              flat
+            />
           </Link>
         </div>
       </section>

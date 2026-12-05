@@ -36,8 +36,4 @@ export function loadGsap() {
   return promise;
 }
 
-export type SceneSetup = (
-  root: HTMLElement,
-  g: GsapBundle,
-  tier: Tier,
-) => void | (() => void);
+export type SceneSetup = (root: HTMLElement, g: GsapBundle, tier: Tier) => void | (() => void);

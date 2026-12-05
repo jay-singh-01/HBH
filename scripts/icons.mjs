@@ -28,7 +28,8 @@ const mark = (size, { pad = 0.14, round = true, bg = "#3a2414" } = {}) => {
   </g></svg>`;
 };
 
-const png = (svg, file) => sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(path.join(pub, file));
+const png = (svg, file) =>
+  sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(path.join(pub, file));
 
 fs.writeFileSync(path.join(pub, "favicon.svg"), mark(64, { pad: 0.06 }));
 await png(mark(192), "icons/icon-192.png");
@@ -37,7 +38,17 @@ await png(mark(512, { pad: 0.22, round: false }), "icons/maskable-512.png");
 await png(mark(180, { pad: 0.12, round: false }), "icons/apple-touch-icon.png");
 
 // iOS launch screens (portrait): leather, the mark, and a brass zip down the middle.
-const screens = [[430, 932, 3], [393, 852, 3], [390, 844, 3], [428, 926, 3], [375, 812, 3], [414, 896, 2], [375, 667, 2], [402, 874, 3], [440, 956, 3]];
+const screens = [
+  [430, 932, 3],
+  [393, 852, 3],
+  [390, 844, 3],
+  [428, 926, 3],
+  [375, 812, 3],
+  [414, 896, 2],
+  [375, 667, 2],
+  [402, 874, 3],
+  [440, 956, 3],
+];
 for (const [w, h, r] of screens) {
   const W = w * r;
   const H = h * r;
@@ -47,8 +58,12 @@ for (const [w, h, r] of screens) {
     <rect width="${W}" height="${H}" fill="url(#g)"/>
     <rect x="${W / 2 - 5 * r}" y="0" width="${10 * r}" height="${H}" fill="#16110c"/>
     <path d="M${W / 2} 0 V${H}" stroke="#D4A537" stroke-width="${7 * r}" stroke-dasharray="${6 * r} ${6 * r}"/>
-    <g transform="translate(${W / 2 - m / 2} ${H / 2 - m / 2})">${mark(m, { pad: 0.1 }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</g>
+    <g transform="translate(${W / 2 - m / 2} ${H / 2 - m / 2})">${mark(m, { pad: 0.1 })
+      .replace(/^<svg[^>]*>/, "")
+      .replace(/<\/svg>$/, "")}</g>
   </svg>`;
-  await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true }).toFile(path.join(pub, `splash/iphone-${W}x${H}.png`));
+  await sharp(Buffer.from(svg))
+    .png({ compressionLevel: 9, palette: true })
+    .toFile(path.join(pub, `splash/iphone-${W}x${H}.png`));
 }
 console.log("icons: done");

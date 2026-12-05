@@ -11,7 +11,8 @@ import { Todo } from "./Todo";
 
 export function OpenBadge({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const s = useOpenState();
-  const base = "chip text-sm " + (tone === "dark" ? "bg-chalk/10 text-chalk" : "bg-ink/[.06] text-ink");
+  const base =
+    "chip text-sm " + (tone === "dark" ? "bg-chalk/10 text-chalk" : "bg-ink/[.06] text-ink");
   if (!s) return <span className={base}>{t.visit.hoursSummary}</span>;
   if (s.open)
     return (
@@ -41,13 +42,22 @@ export function HoursTable() {
         {WEEK.map((d) => {
           const h = store.hours[d];
           return (
-            <tr key={d} className={`border-b border-dashed border-current/15 ${today === d ? "font-bold" : ""}`}>
+            <tr
+              key={d}
+              className={`border-b border-dashed border-current/15 ${today === d ? "font-bold" : ""}`}
+            >
               <th scope="row" className="py-1.5 text-left font-medium">
                 {DAY_LABELS[d]}
-                {today === d && <span className="ml-2 text-xs tracking-wider text-brass uppercase">Today</span>}
+                {today === d && (
+                  <span className="ml-2 text-xs tracking-wider text-brass uppercase">Today</span>
+                )}
               </th>
               <td className="py-1.5 text-right tabular-nums">
-                {h ? `${formatTime(h.open)} – ${formatTime(h.close)}` : <span className="font-semibold text-tag">{t.visit.closed}</span>}
+                {h ? (
+                  `${formatTime(h.open)} – ${formatTime(h.close)}`
+                ) : (
+                  <span className="font-semibold text-tag">{t.visit.closed}</span>
+                )}
               </td>
             </tr>
           );
@@ -61,14 +71,22 @@ export function HoursTable() {
 export function StoreCard() {
   return (
     <div className="overflow-hidden rounded-[28px] bg-ink-2 text-chalk shadow-[var(--shadow-lift)] ring-1 ring-chalk/10">
-      <a href={mapsPlaceUrl} target="_blank" rel="noopener" className="block" aria-label={t.visit.openInMaps}>
+      <a
+        href={mapsPlaceUrl}
+        target="_blank"
+        rel="noopener"
+        className="block"
+        aria-label={t.visit.openInMaps}
+      >
         <StreetArt className="h-auto w-full" />
       </a>
       <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-2">
         <div className="space-y-4">
           <OpenBadge />
           <div>
-            <h3 className="text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">{t.visit.address}</h3>
+            <h3 className="text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
+              {t.visit.address}
+            </h3>
             <address className="mt-1 text-lg leading-snug not-italic">{fullAddress}</address>
             {store.landmark ? (
               <p className="mt-1 text-muted-dark">{store.landmark}</p>
@@ -113,9 +131,16 @@ export function StoreCard() {
           </div>
         </div>
         <div>
-          <h3 className="mb-2 text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">{t.visit.hours}</h3>
+          <h3 className="mb-2 text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
+            {t.visit.hours}
+          </h3>
           <HoursTable />
-          <a href={mapsPlaceUrl} target="_blank" rel="noopener" className="mt-4 inline-block text-sm text-brass underline underline-offset-4">
+          <a
+            href={mapsPlaceUrl}
+            target="_blank"
+            rel="noopener"
+            className="mt-4 inline-block text-sm text-brass underline underline-offset-4"
+          >
             {t.actions.reviews}
           </a>
         </div>

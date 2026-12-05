@@ -11,7 +11,6 @@ import type { ImageInfo } from "./images";
 import type { Item, ItemLite } from "./catalogue-types";
 export type { Item, ItemLite };
 
-
 const list = (s: string) =>
   s
     .split("|")

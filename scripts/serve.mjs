@@ -48,7 +48,8 @@ http
     const ext = path.extname(file);
     res.writeHead(status, {
       "content-type": types[ext] ?? "application/octet-stream",
-      "cache-control": ext === ".html" || file.endsWith("sw.js") ? "no-cache" : "public, max-age=3600",
+      "cache-control":
+        ext === ".html" || file.endsWith("sw.js") ? "no-cache" : "public, max-age=3600",
     });
     fs.createReadStream(file).pipe(res);
   })

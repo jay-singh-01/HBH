@@ -35,11 +35,13 @@ export function AskButton({ message, labels, className = "btn btn-wa", hint, onC
   const { kind, href } = askLink(message);
   const label = labels?.[kind] ?? defaultLabels[kind];
   const external = kind !== "call";
+  // Never dress a Call/Directions fallback in WhatsApp green.
+  const cls = kind === "whatsapp" ? className : className.replace("btn-wa", "btn-ghost");
   return (
     <>
       <PressLink
         href={href}
-        className={className}
+        className={cls}
         data-ask={kind}
         {...(external ? { target: "_blank", rel: "noopener" } : {})}
         onClick={() => {

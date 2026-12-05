@@ -70,7 +70,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <div id="sp" aria-hidden="true" dangerouslySetInnerHTML={{ __html: splashHtml }} suppressHydrationWarning />
+        <div
+          id="sp"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: splashHtml }}
+          suppressHydrationWarning
+        />
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -106,7 +111,10 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   return (
     <MotionProvider>
       <Header />
-      <NotFoundBody title={notFound ? t.notFound.title : "Something came unstitched"} body={notFound ? t.notFound.body : "Please try again in a moment."} />
+      <NotFoundBody
+        title={notFound ? t.notFound.title : "Something came unstitched"}
+        body={notFound ? t.notFound.body : "Please try again in a moment."}
+      />
       <Footer />
     </MotionProvider>
   );
@@ -128,4 +136,8 @@ export function NotFoundBody({ title, body }: { title: string; body: string }) {
 }
 
 export const meta: Route.MetaFunction = () =>
-  seoMeta({ title: "Hinglaj Bags", description: "Bag wholesaler in Durgad Bail, Hubballi.", path: "/" });
+  seoMeta({
+    title: "Hinglaj Bags",
+    description: "Bag wholesaler in Durgad Bail, Hubballi.",
+    path: "/",
+  });

@@ -29,22 +29,46 @@ import { suppliers } from "../content/suppliers.ts";
 import { categories } from "../content/categories.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
-const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=").slice(1).join("=");
+const arg = (k) =>
+  process.argv
+    .find((a) => a.startsWith(`--${k}=`))
+    ?.split("=")
+    .slice(1)
+    .join("=");
 const OFFLINE = process.argv.includes("--offline");
 const CAT_DIR = path.resolve(arg("dir") ?? path.join(root, "content/catalogues"));
 const CSV_PATH = path.resolve(arg("csv") ?? path.join(root, "content/catalogue.csv"));
 const STATE_PATH = path.join(CAT_DIR, ".import-state.json");
 const DELAY_MS = Number(process.env.IMPORT_DELAY_MS ?? 1500);
 const UA = "HinglajBagsCatalogueImporter/1.0 (+catalogue import for an authorised retailer)";
-const HEADER = ["id", "name", "brand", "category", "colours", "sizes", "stock", "featured", "image", "alt", "source_url", "origin"];
+const HEADER = [
+  "id",
+  "name",
+  "brand",
+  "category",
+  "colours",
+  "sizes",
+  "stock",
+  "featured",
+  "image",
+  "alt",
+  "source_url",
+  "origin",
+];
 const MIN_SIZE = 360;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const rowHash = (r) => crypto.createHash("sha1").update(HEADER.map((h) => r[h] ?? "").join("␟")).digest("hex");
+const rowHash = (r) =>
+  crypto
+    .createHash("sha1")
+    .update(HEADER.map((h) => r[h] ?? "").join("␟"))
+    .digest("hex");
 
 // ───────────── existing rows + state ─────────────
 const rows = fs.existsSync(CSV_PATH) ? parseCSV(fs.readFileSync(CSV_PATH, "utf8")) : [];
-const state = fs.existsSync(STATE_PATH) ? JSON.parse(fs.readFileSync(STATE_PATH, "utf8")) : { rows: {}, hashes: {} };
+const state = fs.existsSync(STATE_PATH)
+  ? JSON.parse(fs.readFileSync(STATE_PATH, "utf8"))
+  : { rows: {}, hashes: {} };
 const byId = new Map(rows.map((r) => [r.id, r]));
 /** dHashes of every image already imported, for de-duplication. */
 const knownHashes = Object.entries(state.hashes ?? {});
@@ -53,13 +77,29 @@ const knownHashes = Object.entries(state.hashes ?? {});
 const CATEGORY_WORDS = [
   ["school-bags", ["school", "genie", "genius", "kids school", "class"]],
   ["kids-bags", ["kids", "toddler", "tiffin", "nursery", "cartoon"]],
-  ["trolley-bags", ["trolley", "luggage", "cabin", "check-in", "checkin", "spinner", "hard case", "suitcase", "strolly"]],
+  [
+    "trolley-bags",
+    [
+      "trolley",
+      "luggage",
+      "cabin",
+      "check-in",
+      "checkin",
+      "spinner",
+      "hard case",
+      "suitcase",
+      "strolly",
+    ],
+  ],
   ["duffel-bags", ["duffel", "duffle", "travel bag", "weekender", "holdall"]],
   ["ladies-handbags", ["handbag", "tote", "sling", "clutch", "satchel", "hobo", "women"]],
   ["wallets", ["wallet", "purse", "card holder", "cardholder", "pouch"]],
   ["office-bags", ["office", "messenger", "briefcase", "laptop sleeve", "executive"]],
   ["sports-bags", ["gym", "sports", "rucksack", "trek", "hiking", "kit bag"]],
-  ["travel-accessories", ["lock", "neck pillow", "rain cover", "luggage tag", "organiser", "organizer"]],
+  [
+    "travel-accessories",
+    ["lock", "neck pillow", "rain cover", "luggage tag", "organiser", "organizer"],
+  ],
   ["college-backpacks", ["backpack", "laptop", "college", "daypack", "rucksack"]],
 ];
 export function guessCategory(text, fallback = "college-backpacks") {
@@ -70,8 +110,10 @@ export function guessCategory(text, fallback = "college-backpacks") {
 export function guessSize(text) {
   const t = text.toLowerCase();
   const out = new Set();
-  for (const m of t.matchAll(/(\d{2,3})\s?(cm|l\b|ltr|litre|liter)/g)) out.add(m[2] === "cm" ? `${m[1]} cm` : `${m[1]} L`);
-  for (const w of ["cabin", "medium", "large", "small"]) if (t.includes(w)) out.add(w[0].toUpperCase() + w.slice(1));
+  for (const m of t.matchAll(/(\d{2,3})\s?(cm|l\b|ltr|litre|liter)/g))
+    out.add(m[2] === "cm" ? `${m[1]} cm` : `${m[1]} L`);
+  for (const w of ["cabin", "medium", "large", "small"])
+    if (t.includes(w)) out.add(w[0].toUpperCase() + w.slice(1));
   if (/set of 3|3 pc|3pc/.test(t)) out.add("Set of 3");
   return [...out].slice(0, 3).join("|");
 }
@@ -84,15 +126,31 @@ export function cleanName(text, brand) {
     .trim();
   if (!n || /^\d+$/.test(n)) n = "Catalogue item";
   n = n[0].toUpperCase() + n.slice(1);
-  if (brand && !n.toLowerCase().includes(brand.toLowerCase()) && brand !== "Hinglaj Select") n = `${brand} ${n}`;
+  if (brand && !n.toLowerCase().includes(brand.toLowerCase()) && brand !== "Hinglaj Select")
+    n = `${brand} ${n}`;
   return n.slice(0, 80);
 }
 
 const NAMED = {
-  Black: [20, 20, 22], Grey: [128, 132, 140], Silver: [196, 199, 204], White: [240, 240, 236], Navy: [31, 47, 82],
-  Blue: [45, 95, 179], "Sky blue": [121, 184, 232], Teal: [31, 138, 138], Green: [61, 138, 74], Olive: [91, 107, 58],
-  Yellow: [242, 194, 48], Orange: [255, 122, 47], Red: [198, 42, 42], Maroon: [110, 27, 38], Pink: [236, 122, 168],
-  Purple: [112, 72, 168], Brown: [107, 66, 36], Tan: [198, 138, 78], Beige: [220, 202, 168],
+  Black: [20, 20, 22],
+  Grey: [128, 132, 140],
+  Silver: [196, 199, 204],
+  White: [240, 240, 236],
+  Navy: [31, 47, 82],
+  Blue: [45, 95, 179],
+  "Sky blue": [121, 184, 232],
+  Teal: [31, 138, 138],
+  Green: [61, 138, 74],
+  Olive: [91, 107, 58],
+  Yellow: [242, 194, 48],
+  Orange: [255, 122, 47],
+  Red: [198, 42, 42],
+  Maroon: [110, 27, 38],
+  Pink: [236, 122, 168],
+  Purple: [112, 72, 168],
+  Brown: [107, 66, 36],
+  Tan: [198, 138, 78],
+  Beige: [220, 202, 168],
 };
 export function nearestColour([r, g, b]) {
   let best = "Black";
@@ -108,14 +166,19 @@ export function nearestColour([r, g, b]) {
 async function dHash(buf) {
   const px = await sharp(buf).greyscale().resize(9, 8, { fit: "fill" }).raw().toBuffer();
   let bits = "";
-  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits += px[y * 9 + x] > px[y * 9 + x + 1] ? "1" : "0";
+  for (let y = 0; y < 8; y++)
+    for (let x = 0; x < 8; x++) bits += px[y * 9 + x] > px[y * 9 + x + 1] ? "1" : "0";
   return bits;
 }
 const hamming = (a, b) => [...a].reduce((n, c, i) => n + (c !== b[i] ? 1 : 0), 0);
 
 /** Dominant colour, ignoring a near-white or near-black product-shot background. */
 async function dominantColour(buf) {
-  const { data, info } = await sharp(buf).resize(48, 48, { fit: "inside" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(buf)
+    .resize(48, 48, { fit: "inside" })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
   const counts = new Map();
   for (let i = 0; i < data.length; i += info.channels) {
     const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
@@ -135,7 +198,10 @@ async function allowedByRobots(url) {
   if (!robotsCache.has(u.origin)) {
     let rules = [];
     try {
-      const res = await fetch(`${u.origin}/robots.txt`, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(15000) });
+      const res = await fetch(`${u.origin}/robots.txt`, {
+        headers: { "user-agent": UA },
+        signal: AbortSignal.timeout(15000),
+      });
       if (res.ok) rules = parseRobots(await res.text());
       await sleep(DELAY_MS);
     } catch {
@@ -165,7 +231,8 @@ export function parseRobots(text) {
     if (!k) continue;
     const key = k.toLowerCase();
     if (key === "user-agent") applies = v === "*" || UA.toLowerCase().includes(v.toLowerCase());
-    else if (applies && (key === "disallow" || key === "allow")) rules.push({ allow: key === "allow", path: v });
+    else if (applies && (key === "disallow" || key === "allow"))
+      rules.push({ allow: key === "allow", path: v });
   }
   return rules;
 }
@@ -176,10 +243,16 @@ async function politeFetch(url, as = "text") {
     return null;
   }
   try {
-    const res = await fetch(url, { headers: { "user-agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) });
+    const res = await fetch(url, {
+      headers: { "user-agent": UA },
+      redirect: "follow",
+      signal: AbortSignal.timeout(20000),
+    });
     await sleep(DELAY_MS);
     if (!res.ok) return null;
-    return as === "text" ? { body: await res.text(), url: res.url } : { body: Buffer.from(await res.arrayBuffer()), url: res.url };
+    return as === "text"
+      ? { body: await res.text(), url: res.url }
+      : { body: Buffer.from(await res.arrayBuffer()), url: res.url };
   } catch (e) {
     console.log(`  could not fetch ${url}: ${e.cause?.code ?? e.message}`);
     return null;
@@ -201,12 +274,20 @@ export function extractImages(html, pageUrl) {
     const tag = m[0];
     const attr = (n) => tag.match(new RegExp(`\\b${n}\\s*=\\s*["']([^"']+)["']`, "i"))?.[1];
     const srcset = attr("srcset") ?? attr("data-srcset");
-    const best = srcset ? srcset.split(",").map((s) => s.trim()).at(-1) : null;
+    const best = srcset
+      ? srcset
+          .split(",")
+          .map((s) => s.trim())
+          .at(-1)
+      : null;
     const src = abs(best ?? attr("data-src") ?? attr("src") ?? "");
-    if (!src || /\.(svg|gif)(\?|$)/i.test(src) || /logo|icon|sprite|banner|payment/i.test(src)) continue;
+    if (!src || /\.(svg|gif)(\?|$)/i.test(src) || /logo|icon|sprite|banner|payment/i.test(src))
+      continue;
     out.push({ url: src, alt: (attr("alt") ?? "").trim(), title });
   }
-  for (const m of html.matchAll(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/gi)) {
+  for (const m of html.matchAll(
+    /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/gi,
+  )) {
     const src = abs(m[1]);
     if (src) out.push({ url: src, alt: title, title });
   }
@@ -217,7 +298,7 @@ export function extractImages(html, pageUrl) {
         if (Array.isArray(o)) return o.forEach(walk);
         if (o["@type"] === "Product" && o.image) {
           for (const img of [].concat(o.image)) {
-            const src = abs(typeof img === "string" ? img : img.url ?? "");
+            const src = abs(typeof img === "string" ? img : (img.url ?? ""));
             if (src) out.push({ url: src, alt: o.name ?? title, title });
           }
         }
@@ -233,7 +314,11 @@ export function extractImages(html, pageUrl) {
 }
 
 // ───────────── main ─────────────
-const codeFor = (s) => s.id.replace(/[^a-z]/gi, "").slice(0, 3).toUpperCase();
+const codeFor = (s) =>
+  s.id
+    .replace(/[^a-z]/gi, "")
+    .slice(0, 3)
+    .toUpperCase();
 let added = 0;
 let skippedDup = 0;
 let keptEdited = 0;
@@ -248,17 +333,30 @@ async function addImage(supplier, buf, meta) {
     return;
   }
   const hash = await dHash(buf);
-  const id = `${codeFor(supplier)}-${crypto.createHash("sha1").update(hash + (meta.source ?? "")).digest("hex").slice(0, 6).toUpperCase()}`;
+  const id = `${codeFor(supplier)}-${crypto
+    .createHash("sha1")
+    .update(hash + (meta.source ?? ""))
+    .digest("hex")
+    .slice(0, 6)
+    .toUpperCase()}`;
   if (knownHashes.some(([kid, h]) => kid !== id && hamming(h, hash) <= 6)) {
     skippedDup++;
     return;
   }
-  const brand = supplier.house ? supplier.name : (supplier.brands.find((b) => (meta.text ?? "").toLowerCase().includes(b.toLowerCase())) ?? supplier.brands[0]);
+  const brand = supplier.house
+    ? supplier.name
+    : (supplier.brands.find((b) => (meta.text ?? "").toLowerCase().includes(b.toLowerCase())) ??
+      supplier.brands[0]);
   const text = [meta.text, meta.title].filter(Boolean).join(" ");
   const imgDir = path.join(CAT_DIR, supplier.id, "img");
   fs.mkdirSync(imgDir, { recursive: true });
   const file = path.join(imgDir, `${id.toLowerCase()}.jpg`);
-  await sharp(buf, { failOn: "none" }).rotate().resize({ width: 1440, withoutEnlargement: true }).flatten({ background: "#ffffff" }).jpeg({ quality: 86 }).toFile(file);
+  await sharp(buf, { failOn: "none" })
+    .rotate()
+    .resize({ width: 1440, withoutEnlargement: true })
+    .flatten({ background: "#ffffff" })
+    .jpeg({ quality: 86 })
+    .toFile(file);
   const row = {
     id,
     name: cleanName(meta.text || meta.title || path.basename(meta.source ?? "item"), brand),
@@ -305,7 +403,10 @@ async function importLocal(supplier) {
       let page = 0;
       for await (const png of await pdf(p, { scale: 2 })) {
         page++;
-        await addImage(supplier, png, { text: `${f.replace(/\.pdf$/i, "")} page ${page}`, source: `file:${supplier.id}/${f}#page=${page}` });
+        await addImage(supplier, png, {
+          text: `${f.replace(/\.pdf$/i, "")} page ${page}`,
+          source: `file:${supplier.id}/${f}#page=${page}`,
+        });
       }
     }
   }
@@ -314,12 +415,20 @@ async function importLocal(supplier) {
 async function importWeb(supplier) {
   const sourcesFile = path.join(CAT_DIR, supplier.id, "sources.txt");
   const extra = fs.existsSync(sourcesFile)
-    ? fs.readFileSync(sourcesFile, "utf8").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
+    ? fs
+        .readFileSync(sourcesFile, "utf8")
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l && !l.startsWith("#"))
     : [];
   for (const url of [...supplier.catalogueUrls, ...extra]) {
     if (/\.(jpe?g|png|webp)(\?|$)/i.test(url)) {
       const r = await politeFetch(url, "buffer");
-      if (r) await addImage(supplier, r.body, { text: decodeURIComponent(path.basename(new URL(url).pathname)), source: url });
+      if (r)
+        await addImage(supplier, r.body, {
+          text: decodeURIComponent(path.basename(new URL(url).pathname)),
+          source: url,
+        });
       continue;
     }
     console.log(`  ${supplier.id}: reading ${url}`);
@@ -328,7 +437,13 @@ async function importWeb(supplier) {
     const imgs = extractImages(page.body, page.url).slice(0, 60);
     for (const img of imgs) {
       const r = await politeFetch(img.url, "buffer");
-      if (r) await addImage(supplier, r.body, { text: img.alt || decodeURIComponent(path.basename(new URL(img.url).pathname)), title: img.title, alt: img.alt, source: img.url });
+      if (r)
+        await addImage(supplier, r.body, {
+          text: img.alt || decodeURIComponent(path.basename(new URL(img.url).pathname)),
+          title: img.title,
+          alt: img.alt,
+          source: img.url,
+        });
     }
   }
 }
@@ -344,7 +459,10 @@ async function main() {
   fs.writeFileSync(CSV_PATH, toCSV(HEADER, rows));
   fs.mkdirSync(path.dirname(STATE_PATH), { recursive: true });
   fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
-  console.log(`import: ${added} new rows, ${skippedDup} duplicates skipped, ${keptEdited} hand-edited rows kept. Now run: npm run images`);
+  console.log(
+    `import: ${added} new rows, ${skippedDup} duplicates skipped, ${keptEdited} hand-edited rows kept. Now run: npm run images`,
+  );
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) await main();
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename))
+  await main();

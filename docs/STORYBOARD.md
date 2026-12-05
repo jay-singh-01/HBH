@@ -4,27 +4,27 @@ Phone first (390×844 and 360×800). One hero motion per viewport; secondary mot
 
 Motion tokens (`app/motion/tokens.ts`, mirrored in `app/styles/app.css`):
 
-| Token | Value | Used for |
-|---|---|---|
-| `zip` | `cubic-bezier(0.83, 0, 0.17, 1)` | splash, scene changes, route transitions |
-| `snap` | `cubic-bezier(0.22, 1, 0.36, 1)` | reveals, sheets, the bottom bar |
-| `belt` | `linear` | brand marquee, conveyor slats |
-| tap spring | `{ stiffness: 320, damping: 22 }` | press-scale on every button, tag swing |
-| sheet spring | `{ stiffness: 140, damping: 22 }` | sheets |
-| durations | micro 150 ms · UI 260 ms · reveal 650 ms | |
-| scrub | 0.8 | all scroll-linked scenes |
+| Token        | Value                                    | Used for                                 |
+| ------------ | ---------------------------------------- | ---------------------------------------- |
+| `zip`        | `cubic-bezier(0.83, 0, 0.17, 1)`         | splash, scene changes, route transitions |
+| `snap`       | `cubic-bezier(0.22, 1, 0.36, 1)`         | reveals, sheets, the bottom bar          |
+| `belt`       | `linear`                                 | brand marquee, conveyor slats            |
+| tap spring   | `{ stiffness: 320, damping: 22 }`        | press-scale on every button, tag swing   |
+| sheet spring | `{ stiffness: 140, damping: 22 }`        | sheets                                   |
+| durations    | micro 150 ms · UI 260 ms · reveal 650 ms |                                          |
+| scrub        | 0.8                                      | all scroll-linked scenes                 |
 
 ---
 
 ## S0 Splash: "the zip" (inline HTML + CSS, ~2.8 KB, no JS needed)
 
-| Time | What happens | Easing |
-|---|---|---|
-| 0 ms | Leather-dark screen, a brass zipper down the middle, "Hinglaj Bags / HBX · HUBBALLI" stamped across both halves | – |
-| 120–970 ms | The zip pull slides from the top to the bottom of the screen | zip |
-| 210–900 ms | The halves hinge open from the top (Λ shape) behind the pull: "the teeth part", tearing the wordmark along the zip | zip |
-| 900–1500 ms | Both halves slide fully off-screen, revealing the hero that was already rendered underneath | zip |
-| 1550 ms | Splash becomes `visibility:hidden` | – |
+| Time        | What happens                                                                                                       | Easing |
+| ----------- | ------------------------------------------------------------------------------------------------------------------ | ------ |
+| 0 ms        | Leather-dark screen, a brass zipper down the middle, "Hinglaj Bags / HBX · HUBBALLI" stamped across both halves    | –      |
+| 120–970 ms  | The zip pull slides from the top to the bottom of the screen                                                       | zip    |
+| 210–900 ms  | The halves hinge open from the top (Λ shape) behind the pull: "the teeth part", tearing the wordmark along the zip | zip    |
+| 900–1500 ms | Both halves slide fully off-screen, revealing the hero that was already rendered underneath                        | zip    |
+| 1550 ms     | Splash becomes `visibility:hidden`                                                                                 | –      |
 
 - **Return in the same session:** 0.5 s flick (pull 320 ms, halves 480 ms), no wordmark.
 - **Reduced motion:** no splash at all (`display:none` from the first paint).
@@ -36,14 +36,14 @@ Motion tokens (`app/motion/tokens.ts`, mirrored in `app/styles/app.css`):
 
 Layout: kicker, three-line headline ("Every bag. / Wholesale rates. / Durgad Bail, Hubballi."), the big layered SVG holdall with a luggage tag on its handle cycling ಚೀಲ → Bags → थैला, then the CTAs (Get today's price list · Visit the shop) and the Hindi trader line.
 
-| Scroll | What happens | Easing |
-|---|---|---|
-| First render | CSS keyframes: bag drops in with a small settle, kicker rises (delayed to match the splash) | snap |
-| During splash | SplitText: headline words rise from masked lines, *only* if GSAP is ready before the splash ends (text never vanishes after being seen) | expo.out |
-| 0–45% | Zip pull rides the zip along its curved path (MotionPath) and swings | linear (scrubbed) |
-| 10–55% | Back lid lifts, the dark lining opens, the handle tag swings | power1.out |
-| 30–80% | Four bags rise out of the opening, staggered 60 ms, each with a small rotation | power2.out |
-| 40–100% | Headline drifts up and dims (secondary, ≤30%) | linear |
+| Scroll        | What happens                                                                                                                            | Easing            |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| First render  | CSS keyframes: bag drops in with a small settle, kicker rises (delayed to match the splash)                                             | snap              |
+| During splash | SplitText: headline words rise from masked lines, _only_ if GSAP is ready before the splash ends (text never vanishes after being seen) | expo.out          |
+| 0–45%         | Zip pull rides the zip along its curved path (MotionPath) and swings                                                                    | linear (scrubbed) |
+| 10–55%        | Back lid lifts, the dark lining opens, the handle tag swings                                                                            | power1.out        |
+| 30–80%        | Four bags rise out of the opening, staggered 60 ms, each with a small rotation                                                          | power2.out        |
+| 40–100%       | Headline drifts up and dims (secondary, ≤30%)                                                                                           | linear            |
 
 - **Thumb:** finger drag tilts the bag in CSS 3D (tier A). "Turn on tilt" (touch devices, tier A) asks for device-orientation permission first.
 - **Tier A:** pinned for 0.7 screens. **Tier B:** same timeline, scrubbed as the hero scrolls away, no pin. **Tier C:** static closed bag, CTAs, no scroll motion.
@@ -56,12 +56,12 @@ Six tiles (five departments + "All 11 categories"). On tiers A/B, tiles fly in f
 
 Category luggage tags (HBX code, item-count chip, optional MOQ chip) ride a perspective oval belt: a top (far) run and a bottom (near) run. Near tags are bigger and in front; far ones are smaller and dimmed. Slats on the rubber belt move linearly with the scroll.
 
-| Scroll (pinned 1.3 screens) | What happens |
-|---|---|
-| 0 → 100% | Belt turns 0.82 of a revolution: every tag passes the front-centre position. Positions come from `MotionPathPlugin.getPositionOnPath` on the SVG belt path. |
+| Scroll (pinned 1.3 screens) | What happens                                                                                                                                                |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 → 100%                    | Belt turns 0.82 of a revolution: every tag passes the front-centre position. Positions come from `MotionPathPlugin.getPositionOnPath` on the SVG belt path. |
 
 - **Thumb:** tap any tag → the tag morphs into the category page header (`<ViewTransition name="tag-…">` shared element). A fast flick always gets past the pin (no snapping, no scroll-jacking).
-- **Tier A/B:** pinned scene (on B it is the *only* pinned scene). **Tier C / no JS:** the same tags as a native horizontal swipe row with the next tag peeking at the edge.
+- **Tier A/B:** pinned scene (on B it is the _only_ pinned scene). **Tier C / no JS:** the same tags as a native horizontal swipe row with the next tag peeking at the edge.
 
 ## S3 Stitch by stitch
 

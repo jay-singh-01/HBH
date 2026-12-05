@@ -58,7 +58,11 @@ export const setup: SceneSetup = (root, { gsap, MotionPathPlugin }) => {
       const el = items[i]!;
       // 0.75 = front-centre of the near run.
       const t = (((0.75 - i / N + offset) % 1) + 1) % 1;
-      const pt = MotionPathPlugin.getPositionOnPath(raw, t, true) as { x: number; y: number; angle: number };
+      const pt = MotionPathPlugin.getPositionOnPath(raw, t, true) as {
+        x: number;
+        y: number;
+        angle: number;
+      };
       const depth = (pt.y - (cy - ry)) / (2 * ry); // 0 far … 1 near
       const s = 0.56 + 0.42 * depth;
       const tilt = Math.sin(t * Math.PI * 2) * -5;

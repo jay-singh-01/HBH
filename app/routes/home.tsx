@@ -21,12 +21,19 @@ export function loader() {
   const supplierCounts: Record<string, number> = {};
   for (const i of allItems()) supplierCounts[i.supplier] = (supplierCounts[i.supplier] ?? 0) + 1;
   const season = seasonFor();
-  return { counts: categoryCounts(), supplierCounts, items: itemsLite(), season: season.id, heroLine: season.heroLine };
+  return {
+    counts: categoryCounts(),
+    supplierCounts,
+    items: itemsLite(),
+    season: season.id,
+    heroLine: season.heroLine,
+  };
 }
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Hinglaj Bags | Bag wholesaler in Durgad Bail, Hubballi: school bags, trolleys, handbags",
+    title:
+      "Hinglaj Bags | Bag wholesaler in Durgad Bail, Hubballi: school bags, trolleys, handbags",
     description:
       "Bag wholesale and retail in Durgad Bail, Hubballi (Hubli). School bags, college backpacks, trolley bags, handbags, wallets and more for shops, schools and families across North Karnataka. Rates on WhatsApp.",
     path: "/",
@@ -38,7 +45,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     <main id="main" className="home relative">
       <JsonLd data={storeJsonLd()} />
       {/* One continuous stitch line ties the scenes together. */}
-      <div aria-hidden="true" className="home-stitch pointer-events-none absolute top-0 bottom-0 left-[10px] z-20 w-0 border-l-2 border-dashed border-brass/45 md:left-[18px]" />
+      <div
+        aria-hidden="true"
+        className="home-stitch pointer-events-none absolute top-0 bottom-0 left-[10px] z-20 w-0 border-l-2 border-dashed border-brass/45 md:left-[18px]"
+      />
       <Hero heroLine={heroLine} />
       <Unpacked counts={counts} />
       <Carousel counts={counts} />
@@ -55,7 +65,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <div className="mt-10">
           <BrandMarquee />
         </div>
-        <ul className="scroller-x gap-3 px-5 py-12 md:px-10 lg:grid lg:grid-cols-4 lg:px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))]" aria-label="Brand catalogues">
+        <ul
+          className="scroller-x gap-3 px-5 py-12 md:px-10 lg:grid lg:grid-cols-4 lg:px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))]"
+          aria-label="Brand catalogues"
+        >
           {suppliers.map((s) => (
             <li key={s.id} className="w-[17rem] lg:w-auto">
               <BrandCard supplier={s} count={supplierCounts[s.id] ?? 0} />

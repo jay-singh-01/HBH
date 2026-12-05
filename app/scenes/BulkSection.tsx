@@ -5,13 +5,17 @@ import { t } from "@content/strings";
 import type { ItemLite } from "~/lib/catalogue-types";
 import { LazyMount } from "~/components/LazyMount";
 
-const BulkBuilder = lazy(() => import("~/components/BulkBuilder").then((m) => ({ default: m.BulkBuilder })));
+const BulkBuilder = lazy(() =>
+  import("~/components/BulkBuilder").then((m) => ({ default: m.BulkBuilder })),
+);
 
 /** S6: the trader's tool, lazy-loaded as it nears the viewport. */
 export function BulkSection({ items }: { items: ItemLite[] }) {
   const teaser = (
     <div className="space-y-4">
-      <p className="text-sm font-semibold tracking-[.14em] text-muted uppercase">{t.bulk.presets}</p>
+      <p className="text-sm font-semibold tracking-[.14em] text-muted uppercase">
+        {t.bulk.presets}
+      </p>
       <ul className="scroller-x -mx-5 gap-3 px-5">
         {bulkPresets.map((p) => (
           <li key={p.id} className="tag-card w-56 px-4 pt-8 pb-4">

@@ -37,7 +37,7 @@ Every choice made while building, newest last within each section. Defaults from
 ## Design
 
 - Hero: dark "ink" with a denim glow, so the leather-dark splash opens onto a contrasting stage; tag-orange CTAs; brass accents.
-- The hero bag is a holdall (doctor-bag mouth) rather than a backpack, because its mouth can visibly *unzip and open* in 2D.
+- The hero bag is a holdall (doctor-bag mouth) rather than a backpack, because its mouth can visibly _unzip and open_ in 2D.
 - The baggage carousel is a perspective oval (far run + near run) rather than a flat arc: it reads instantly as an airport carousel on a phone.
 - Brand names are set in type, not logos, until real logo files are supplied (`logo` in `content/suppliers.ts`).
 - The page-long stitch line runs in the left gutter (10 px on phones) so it never crosses body text.
@@ -46,7 +46,7 @@ Every choice made while building, newest last within each section. Defaults from
 
 ## Content and truthfulness
 
-- **Starter catalogue:** brand sites aren't reachable from the build environment, so `content/catalogue.csv` is seeded with *representative item types* per category (origin `starter`), under Hinglaj Select or under a brand only where the brief says that brand is known for that kind of bag. No model names, prices, MOQs or stock counts. Every item shows "Available to order". Replace or extend with `npm run import:catalogue`.
+- **Starter catalogue:** brand sites aren't reachable from the build environment, so `content/catalogue.csv` is seeded with _representative item types_ per category (origin `starter`), under Hinglaj Select or under a brand only where the brief says that brand is known for that kind of bag. No model names, prices, MOQs or stock counts. Every item shows "Available to order". Replace or extend with `npm run import:catalogue`.
 - Brand stories say only what the brief's supplier table says (company, known-for). No founding dates or claims.
 - "Stitch by stitch" advice is general (zip sizes, stitch density, wheel types, denier, PC vs ABS), with no claims about this shop's stock.
 - Delivery note: says delivery is offered (Google listing) and that area/charges/timing are confirmed on WhatsApp or by phone, nothing more.

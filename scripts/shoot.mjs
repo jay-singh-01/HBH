@@ -8,16 +8,28 @@ import fs from "node:fs";
 const base = process.argv[2] ?? "http://localhost:4173";
 const out = process.argv[3] ?? "screenshots";
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=")[1];
-const routes = (arg("routes") ?? "/,/bags,/bags/school-bags,/brands,/brands/skybags,/wholesale,/bulk-order,/visit,/order-list,/about,/offline,/nope").split(",");
+const routes = (
+  arg("routes") ??
+  "/,/bags,/bags/school-bags,/brands,/brands/skybags,/wholesale,/bulk-order,/visit,/order-list,/about,/offline,/nope"
+).split(",");
 const tier = arg("tier") ?? "a";
 const sizes = (arg("sizes") ?? "390x844,360x800").split(",").map((s) => s.split("x").map(Number));
 fs.mkdirSync(out, { recursive: true });
 
-const executablePath = process.env.CHROME_PATH || "/opt/pw-browsers/chromium-1243/chrome-linux/chrome";
-const browser = await chromium.launch({ executablePath: fs.existsSync(executablePath) ? executablePath : undefined, args: ["--no-sandbox"] });
+const executablePath =
+  process.env.CHROME_PATH || "/opt/pw-browsers/chromium-1243/chrome-linux/chrome";
+const browser = await chromium.launch({
+  executablePath: fs.existsSync(executablePath) ? executablePath : undefined,
+  args: ["--no-sandbox"],
+});
 const errors = [];
 for (const [w, h] of sizes) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const ctx = await browser.newContext({
+    viewport: { width: w, height: h },
+    deviceScaleFactor: 1,
+    isMobile: true,
+    hasTouch: true,
+  });
   const page = await ctx.newPage();
   page.on("console", (m) => m.type() === "error" && errors.push(`${w} ${page.url()}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`${w} ${page.url()}: ${e.message}`));

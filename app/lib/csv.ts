@@ -37,5 +37,8 @@ export function parseCSV(text: string): Record<string, string>[] {
 const q = (s: string) => (/[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 
 export function toCSV(header: string[], rows: Record<string, string>[]) {
-  return [header.join(","), ...rows.map((r) => header.map((h) => q(r[h] ?? "")).join(","))].join("\n") + "\n";
+  return (
+    [header.join(","), ...rows.map((r) => header.map((h) => q(r[h] ?? "")).join(","))].join("\n") +
+    "\n"
+  );
 }

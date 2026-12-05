@@ -10,7 +10,15 @@ import { PressButton } from "~/components/Press";
 import { ReelPoster, ReelVideo } from "./Reels";
 
 /** Full-screen vertical snap feed in a native <dialog>. Always closable (Esc, ✕). */
-export default function ReelsFeed({ reels, start, onClose }: { reels: SlotMeta[]; start: number; onClose: () => void }) {
+export default function ReelsFeed({
+  reels,
+  start,
+  onClose,
+}: {
+  reels: SlotMeta[];
+  start: number;
+  onClose: () => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(start);
@@ -22,7 +30,8 @@ export default function ReelsFeed({ reels, start, onClose }: { reels: SlotMeta[]
     s.scrollTop = start * s.clientHeight;
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.intersectionRatio >= 0.6) setActive(Number((e.target as HTMLElement).dataset.i));
+        for (const e of entries)
+          if (e.intersectionRatio >= 0.6) setActive(Number((e.target as HTMLElement).dataset.i));
       },
       { root: s, threshold: [0.6] },
     );
@@ -31,12 +40,25 @@ export default function ReelsFeed({ reels, start, onClose }: { reels: SlotMeta[]
   }, [start]);
 
   return (
-    <dialog ref={ref} onClose={onClose} aria-label={t.reels.title} className="m-0 h-[100dvh] max-h-none w-full max-w-none bg-ink p-0 text-chalk backdrop:bg-ink">
-      <div ref={scroller} className="h-full snap-y snap-mandatory overflow-y-auto overscroll-contain">
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      aria-label={t.reels.title}
+      className="m-0 h-[100dvh] max-h-none w-full max-w-none bg-ink p-0 text-chalk backdrop:bg-ink"
+    >
+      <div
+        ref={scroller}
+        className="h-full snap-y snap-mandatory overflow-y-auto overscroll-contain"
+      >
         {reels.map((r, i) => {
           const c = categoryBySlug(r.ref ?? "");
           return (
-            <section key={r.id} data-i={i} className="relative mx-auto h-[100dvh] max-w-md snap-start snap-always overflow-hidden" aria-label={r.title}>
+            <section
+              key={r.id}
+              data-i={i}
+              className="relative mx-auto h-[100dvh] max-w-md snap-start snap-always overflow-hidden"
+              aria-label={r.title}
+            >
               <ReelPoster reel={r} playing={active === i} />
               <ReelVideo reel={r} active={active === i} />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent p-5 pt-24 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
@@ -47,10 +69,19 @@ export default function ReelsFeed({ reels, start, onClose }: { reels: SlotMeta[]
                 <p className="mt-1 text-chalk/70">{r.alt}</p>
                 {c && (
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <PressButton type="button" className="btn btn-sm bg-chalk text-ink" onClick={() => addToOrderList({ id: c.slug, name: c.name, category: c.slug }, 1)}>
+                    <PressButton
+                      type="button"
+                      className="btn btn-sm bg-chalk text-ink"
+                      onClick={() =>
+                        addToOrderList({ id: c.slug, name: c.name, category: c.slug }, 1)
+                      }
+                    >
                       <PlusIcon size={18} /> {t.actions.addToList}
                     </PressButton>
-                    <AskButton message={categoryMessage(`${r.title} (${c.name})`)} className="btn btn-sm btn-wa" />
+                    <AskButton
+                      message={categoryMessage(`${r.title} (${c.name})`)}
+                      className="btn btn-sm btn-wa"
+                    />
                   </div>
                 )}
               </div>

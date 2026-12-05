@@ -58,6 +58,11 @@
 
 /* ───────────────────────── Base ───────────────────────── */
 @layer base {
+  /* Fieldsets default to min-width: min-content, so a scroll rail inside one
+     would widen the page and make phones zoom out. */
+  fieldset {
+    min-width: 0;
+  }
   :root {
     --accent: var(--color-tag);
     --bar-h: 72px;
@@ -664,8 +669,12 @@ html[data-tier="c"] .marquee-track {
   will-change: transform;
   transform-origin: 50% 55%;
 }
-.belt-on .belt-all {
+.belt-on .belt-all,
+.belt-on .hint-swipe {
   display: none;
+}
+.belt-on .hint-scroll {
+  display: inline;
 }
 
 /* ───────────────────────── Reel placeholder loops ───────────────────────── */

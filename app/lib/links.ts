@@ -11,7 +11,9 @@ export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination
 export const telUrl = store.phone ? `tel:+${digits(store.phone)}` : null;
 
 export const whatsappUrl = (message: string) =>
-  store.whatsapp ? `https://wa.me/${digits(store.whatsapp)}?text=${encodeURIComponent(message)}` : null;
+  store.whatsapp
+    ? `https://wa.me/${digits(store.whatsapp)}?text=${encodeURIComponent(message)}`
+    : null;
 
 export type AskKind = "whatsapp" | "call" | "directions";
 

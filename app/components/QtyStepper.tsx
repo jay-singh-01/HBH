@@ -19,7 +19,11 @@ export function QtyStepper({ value, onChange, min = 1, label, tone = "light" }: 
     "grid size-11 place-items-center rounded-full disabled:opacity-35 " +
     (tone === "dark" ? "bg-chalk/15 hover:bg-chalk/25" : "bg-chalk hover:bg-white shadow-sm");
   return (
-    <div className={`inline-flex items-center gap-1 rounded-full p-1 ${surface}`} role="group" aria-label={`${t.item.qty}: ${label}`}>
+    <div
+      className={`inline-flex items-center gap-1 rounded-full p-1 ${surface}`}
+      role="group"
+      aria-label={`${t.item.qty}: ${label}`}
+    >
       <PressButton
         type="button"
         className={btn}
@@ -32,7 +36,10 @@ export function QtyStepper({ value, onChange, min = 1, label, tone = "light" }: 
       >
         <MinusIcon size={20} />
       </PressButton>
-      <output className="min-w-[3ch] text-center text-lg font-semibold tabular-nums" aria-live="polite">
+      <output
+        className="min-w-[3ch] text-center text-lg font-semibold tabular-nums"
+        aria-live="polite"
+      >
         {value}
       </output>
       <PressButton

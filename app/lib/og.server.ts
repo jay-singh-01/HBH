@@ -17,15 +17,29 @@ let ready: Promise<typeof import("sharp").default> | null = null;
 
 async function setup() {
   fs.mkdirSync(fontDir, { recursive: true });
-  const ascii = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join("") + "’·—–&";
+  const ascii =
+    Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join("") + "’·—–&";
   const make = async (pkg: string, file: string, out: string, wght: number) => {
     const p = path.join(fontDir, out);
     if (fs.existsSync(p)) return;
     const src = fs.readFileSync(path.join(root, "node_modules", pkg, "files", file));
-    fs.writeFileSync(p, await subsetFont(src, ascii, { targetFormat: "truetype", variationAxes: { wght } }));
+    fs.writeFileSync(
+      p,
+      await subsetFont(src, ascii, { targetFormat: "truetype", variationAxes: { wght } }),
+    );
   };
-  await make("@fontsource-variable/bricolage-grotesque", "bricolage-grotesque-latin-wght-normal.woff2", "Bricolage-800.ttf", 800);
-  await make("@fontsource-variable/anek-latin", "anek-latin-latin-wght-normal.woff2", "Anek-600.ttf", 600);
+  await make(
+    "@fontsource-variable/bricolage-grotesque",
+    "bricolage-grotesque-latin-wght-normal.woff2",
+    "Bricolage-800.ttf",
+    800,
+  );
+  await make(
+    "@fontsource-variable/anek-latin",
+    "anek-latin-latin-wght-normal.woff2",
+    "Anek-600.ttf",
+    600,
+  );
   const conf = path.join(fontDir, "fonts.conf");
   fs.writeFileSync(
     conf,
@@ -52,7 +66,19 @@ function wrap(text: string, maxChars: number) {
   return lines.slice(0, 3);
 }
 
-export async function ogImage({ kicker, title, sub, art, code }: { kicker: string; title: string; sub: string; art: Kind; code: string }) {
+export async function ogImage({
+  kicker,
+  title,
+  sub,
+  art,
+  code,
+}: {
+  kicker: string;
+  title: string;
+  sub: string;
+  art: Kind;
+  code: string;
+}) {
   ready ??= setup();
   const sharp = await ready;
   const bag = renderToStaticMarkup(createElement(BagArt, { kind: art }))
@@ -77,5 +103,7 @@ export async function ogImage({ kicker, title, sub, art, code }: { kicker: strin
   ${lines.map((l, i) => `<text x="76" y="${230 + i * size * 0.98}" font-family="Bricolage Grotesque" font-weight="800" font-size="${size}" letter-spacing="-3" fill="#F4F1EA">${esc(l)}</text>`).join("")}
   <text x="80" y="540" font-family="Anek Latin" font-weight="600" font-size="30" fill="#a9a49a">${esc(sub)}</text>
   </svg>`;
-  return sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer();
+  return sharp(Buffer.from(svg))
+    .png({ compressionLevel: 9, palette: true, quality: 90 })
+    .toBuffer();
 }

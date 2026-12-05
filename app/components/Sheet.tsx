@@ -35,7 +35,10 @@ export function Sheet({ open, onClose, title, children, side = "bottom" }: Props
       <div className="flex max-h-[inherit] flex-col">
         <div className="flex items-center justify-between gap-4 px-5 pt-3 pb-2">
           {side === "bottom" && (
-            <span aria-hidden="true" className="absolute top-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-ink/20" />
+            <span
+              aria-hidden="true"
+              className="absolute top-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-ink/20"
+            />
           )}
           <h2 className="mt-3 text-2xl">{title}</h2>
           <button
@@ -47,7 +50,9 @@ export function Sheet({ open, onClose, title, children, side = "bottom" }: Props
             <CloseIcon />
           </button>
         </div>
-        <div className="overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">{children}</div>
+        <div className="overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          {children}
+        </div>
       </div>
     </dialog>
   );

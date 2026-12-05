@@ -34,7 +34,12 @@ export default function Bags({ loaderData }: Route.ComponentProps) {
         <ul className="wrap grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4">
           {categories.map((c, i) => (
             <li key={c.slug}>
-              <CategoryTag category={c} count={loaderData.counts[c.slug]} index={i} className="h-full" />
+              <CategoryTag
+                category={c}
+                count={loaderData.counts[c.slug]}
+                index={i}
+                className="h-full"
+              />
             </li>
           ))}
         </ul>

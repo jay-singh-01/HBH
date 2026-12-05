@@ -83,7 +83,13 @@ export interface QuizItem {
 }
 
 /** Three suggestions for the answers. Pure function: runs offline in the browser. */
-export function suggest<T extends QuizItem>(items: T[], use: string, size: string, budget: string, count = 3): T[] {
+export function suggest<T extends QuizItem>(
+  items: T[],
+  use: string,
+  size: string,
+  budget: string,
+  count = 3,
+): T[] {
   const cats = useToCategories[use]?.[size] ?? [];
   const bias = budgetBrandBias[budget] ?? 0;
   const scored = items

@@ -41,14 +41,23 @@ export function SeasonEdit({ buildSeason }: { buildSeason: string }) {
           )}
         </div>
         {c && (
-          <Link to={`/bags/${c.slug}`} className="reveal relative mx-auto block w-full max-w-sm" aria-label={c.name}>
+          <Link
+            to={`/bags/${c.slug}`}
+            className="reveal relative mx-auto block w-full max-w-sm"
+            aria-label={c.name}
+          >
             <div className="tag-card -rotate-3 px-6 pt-12 pb-6">
               <span className="tag-hole" aria-hidden="true" />
               <p className="flex justify-between font-mono text-xs tracking-widest text-muted">
                 <span>HBX</span>
                 <span>{season.name.toUpperCase()}</span>
               </p>
-              <div className="relative mt-3 aspect-square rounded-2xl" style={{ background: "color-mix(in oklab, var(--season) 22%, var(--color-chalk-2))" }}>
+              <div
+                className="relative mt-3 aspect-square rounded-2xl"
+                style={{
+                  background: "color-mix(in oklab, var(--season) 22%, var(--color-chalk-2))",
+                }}
+              >
                 <BagArt kind={c.art} className="absolute inset-[8%] h-[84%] w-[84%]" />
               </div>
               <p className="mt-4 font-display text-2xl font-bold">{c.name}</p>

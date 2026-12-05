@@ -65,7 +65,9 @@ export function PullToRefresh() {
       }}
     >
       <div className="h-14 w-2 bg-[repeating-linear-gradient(180deg,var(--color-brass)_0_5px,transparent_5px_10px)]" />
-      <div className={`h-9 w-6 rounded-b-xl rounded-t-md bg-brass shadow-lg ${ready ? "scale-110" : ""}`} />
+      <div
+        className={`h-9 w-6 rounded-t-md rounded-b-xl bg-brass shadow-lg ${ready ? "scale-110" : ""}`}
+      />
       <span className="mt-2 rounded-full bg-ink px-2 py-1 text-[11px] whitespace-nowrap text-chalk">
         {ready ? t.ptr.release : t.ptr.pull}
       </span>

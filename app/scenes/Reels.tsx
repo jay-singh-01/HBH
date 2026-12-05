@@ -49,14 +49,23 @@ export function Reels() {
 export function ReelPoster({ reel, playing }: { reel: SlotMeta; playing?: boolean }) {
   const c = categoryBySlug(reel.ref ?? "");
   return (
-    <div className="reel-poster absolute inset-0 overflow-hidden bg-gradient-to-b from-leather-dark via-ink-2 to-ink" aria-hidden="true">
+    <div
+      className="reel-poster absolute inset-0 overflow-hidden bg-gradient-to-b from-leather-dark via-ink-2 to-ink"
+      aria-hidden="true"
+    >
       <div className="absolute inset-x-0 top-[18%] bottom-[26%] grid place-items-center">
-        <div className={`reel-anim reel-${reel.id} h-[70%] ${playing ? "" : "[animation-play-state:paused]"}`}>
+        <div
+          className={`reel-anim reel-${reel.id} h-[70%] ${playing ? "" : "[animation-play-state:paused]"}`}
+        >
           <BagArt kind={reel.art} className="h-full w-auto" flat />
         </div>
       </div>
       <div className="absolute inset-x-6 bottom-[24%] h-3 rounded-[50%] bg-black/40 blur-md" />
-      {c && <span className="absolute top-3 left-3 font-mono text-[10px] tracking-widest text-chalk/50">HBX · {c.code}</span>}
+      {c && (
+        <span className="absolute top-3 left-3 font-mono text-[10px] tracking-widest text-chalk/50">
+          HBX · {c.code}
+        </span>
+      )}
     </div>
   );
 }
@@ -72,7 +81,9 @@ export function ReelVideo({ reel, active }: { reel: SlotMeta; active?: boolean }
     if (!v) return;
     const tier = getTier();
     setTapToPlay(tier === "c");
-    const nearIO = new IntersectionObserver(([e]) => e!.isIntersecting && setNear(true), { rootMargin: "300px" });
+    const nearIO = new IntersectionObserver(([e]) => e!.isIntersecting && setNear(true), {
+      rootMargin: "300px",
+    });
     nearIO.observe(v);
     const playIO = new IntersectionObserver(
       ([e]) => {
@@ -116,10 +127,21 @@ function ReelCard({ reel, onOpen }: { reel: SlotMeta; onOpen: () => void }) {
     <article className="relative aspect-[9/16] overflow-hidden rounded-[22px] ring-1 ring-chalk/10">
       <ReelPoster reel={reel} playing />
       <ReelVideo reel={reel} />
-      <button type="button" onClick={onOpen} className="absolute inset-0" aria-label={`${t.actions.watchFull}: ${reel.title}`} />
+      <button
+        type="button"
+        onClick={onOpen}
+        className="absolute inset-0"
+        aria-label={`${t.actions.watchFull}: ${reel.title}`}
+      />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent p-3 pt-12">
-        {!hasVideo && <p className="mb-1 font-mono text-[10px] tracking-widest text-brass uppercase">{t.reels.clipSoon}</p>}
-        <h3 className="font-sans text-[1.05rem] leading-tight font-semibold tracking-normal">{reel.title}</h3>
+        {!hasVideo && (
+          <p className="mb-1 font-mono text-[10px] tracking-widest text-brass uppercase">
+            {t.reels.clipSoon}
+          </p>
+        )}
+        <h3 className="font-sans text-[1.05rem] leading-tight font-semibold tracking-normal">
+          {reel.title}
+        </h3>
         <div className="pointer-events-auto mt-2 flex flex-col gap-1.5">
           {c && (
             <PressButton

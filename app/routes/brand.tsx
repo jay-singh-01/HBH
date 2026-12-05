@@ -53,7 +53,12 @@ export default function BrandPage({ loaderData }: Route.ComponentProps) {
       >
         <div className="mt-6 flex flex-wrap gap-2">
           {authorised && <span className="chip bg-brass text-ink">{t.brands.authorised}</span>}
-          {s.brands.length > 1 && s.brands.map((b) => <span key={b} className="chip bg-chalk/10">{b}</span>)}
+          {s.brands.length > 1 &&
+            s.brands.map((b) => (
+              <span key={b} className="chip bg-chalk/10">
+                {b}
+              </span>
+            ))}
         </div>
       </PageHeader>
       {loaderData.cats.length > 0 && (
@@ -65,7 +70,10 @@ export default function BrandPage({ loaderData }: Route.ComponentProps) {
                 const c = categoryBySlug(slug)!;
                 return (
                   <li key={slug}>
-                    <Link to={`/bags/${slug}`} className="flex min-h-11 items-center gap-2 rounded-full bg-white py-1 pr-4 pl-1 font-medium ring-1 ring-ink/10">
+                    <Link
+                      to={`/bags/${slug}`}
+                      className="flex min-h-11 items-center gap-2 rounded-full bg-white py-1 pr-4 pl-1 font-medium ring-1 ring-ink/10"
+                    >
                       <BagArt kind={c.art} className="size-9" flat />
                       {c.name}
                     </Link>
@@ -79,7 +87,10 @@ export default function BrandPage({ loaderData }: Route.ComponentProps) {
       <section className="py-10">
         <div className="wrap">
           <h2 className="mb-6 text-3xl">{t.brands.catalogue}</h2>
-          <CatalogueGrid items={loaderData.items} facets={s.brands.length > 1 ? ["brand", "colour", "size"] : ["colour", "size"]} />
+          <CatalogueGrid
+            items={loaderData.items}
+            facets={s.brands.length > 1 ? ["brand", "colour", "size"] : ["colour", "size"]}
+          />
         </div>
       </section>
     </main>

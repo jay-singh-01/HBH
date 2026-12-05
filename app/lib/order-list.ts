@@ -56,7 +56,11 @@ export const orderList = {
     );
   },
   setQty(id: string, qty: number) {
-    commit(qty <= 0 ? load().filter((l) => l.id !== id) : load().map((l) => (l.id === id ? { ...l, qty } : l)));
+    commit(
+      qty <= 0
+        ? load().filter((l) => l.id !== id)
+        : load().map((l) => (l.id === id ? { ...l, qty } : l)),
+    );
   },
   setNote(id: string, note: string) {
     commit(load().map((l) => (l.id === id ? { ...l, note } : l)));
