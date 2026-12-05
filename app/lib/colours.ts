@@ -1,0 +1,28 @@
+/** Swatches for colour names used in the catalogue. Unknown names get a neutral swatch. */
+const MAP: Record<string, string> = {
+  black: "#111",
+  navy: "#1f2f52",
+  blue: "#2d5fb3",
+  "sky blue": "#79b8e8",
+  teal: "#1f8a8a",
+  red: "#c62a2a",
+  maroon: "#6e1b26",
+  wine: "#5a1630",
+  pink: "#ec7aa8",
+  purple: "#7048a8",
+  yellow: "#f2c230",
+  orange: "#ff7a2f",
+  green: "#3d8a4a",
+  olive: "#5b6b3a",
+  grey: "#8a8f98",
+  gray: "#8a8f98",
+  silver: "#c4c7cc",
+  gold: "#d4a537",
+  champagne: "#e5cfa5",
+  beige: "#dccaa8",
+  natural: "#e8dcc4",
+  tan: "#c68a4e",
+  brown: "#6b4224",
+  white: "#f6f6f2",
+};
+export const swatch = (name: string) => MAP[name.toLowerCase()] ?? "#b9b2a5";

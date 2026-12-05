@@ -1,0 +1,5 @@
+build
+.react-router
+public/img
+content/catalogue.csv
+package-lock.json

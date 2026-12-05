@@ -1,0 +1,64 @@
+import { categoryBySlug } from "@content/categories";
+import { t } from "@content/strings";
+import type { Item } from "~/lib/catalogue-types";
+import { swatch } from "~/lib/colours";
+import { itemMessage } from "~/lib/messages";
+import { AddToList } from "./AddToList";
+import { AskButton } from "./AskButton";
+import { Picture } from "./Picture";
+
+/** One catalogue item: picture, caption, chips, quantity + add, ask. */
+export function ItemCard({ item }: { item: Item }) {
+  const cat = categoryBySlug(item.category);
+  return (
+    <article className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_1px_0_rgb(16_17_20/.06),0_12px_30px_-18px_rgb(16_17_20/.35)] ring-1 ring-ink/5">
+      <div className="relative">
+        <Picture
+          img={item.img}
+          alt={item.alt}
+          art={cat?.art ?? "backpack"}
+          aspect="4 / 3"
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          slot={`item:${item.id}`}
+        />
+        <span
+          className={`chip absolute top-3 left-3 ${item.inStock ? "bg-olive text-chalk" : "bg-chalk/95 text-ink"}`}
+        >
+          {item.inStock ? t.item.inShop : t.item.toOrder}
+        </span>
+        {cat?.moq && <span className="chip absolute top-3 right-3 bg-brass text-ink">{t.carousel.moq(cat.moq)}</span>}
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <div>
+          <p className="font-mono text-[11px] tracking-widest text-muted uppercase">ref {item.id}</p>
+          <h3 className="mt-1 font-sans text-[1.15rem] leading-tight font-semibold tracking-normal">{item.name}</h3>
+          <p className="mt-1 text-sm text-muted">{t.item.caption(item.brand)}</p>
+        </div>
+        {(item.colours.length > 0 || item.sizes.length > 0) && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
+            {item.colours.length > 0 && (
+              <span className="flex items-center gap-1" aria-label={`Colours: ${item.colours.join(", ")}`}>
+                {item.colours.map((c) => (
+                  <span
+                    key={c}
+                    title={c}
+                    className="size-4 rounded-full ring-1 ring-ink/15"
+                    style={{ background: swatch(c) }}
+                  />
+                ))}
+              </span>
+            )}
+            {item.sizes.length > 0 && <span className="text-muted">{item.sizes.join(" · ")}</span>}
+          </div>
+        )}
+        <div className="mt-auto space-y-2 pt-1">
+          <AddToList item={{ id: item.id, name: item.name, brand: item.brand, category: item.category }} />
+          <AskButton
+            message={itemMessage(item)}
+            className="inline-flex min-h-11 items-center gap-2 text-[.95rem] font-semibold text-ink underline decoration-dashed underline-offset-4"
+          />
+        </div>
+      </div>
+    </article>
+  );
+}

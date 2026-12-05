@@ -1,0 +1,82 @@
+/**
+ * Catalogue access for loaders. Loaders run at build time (prerender), so the
+ * CSV is parsed once and never shipped to the browser.
+ */
+import csvText from "@content/catalogue.csv?raw";
+import { categories } from "@content/categories";
+import { suppliers, type Supplier } from "@content/suppliers";
+import itemImages from "../generated/item-images.json";
+import { parseCSV } from "./csv";
+import type { ImageInfo } from "./images";
+import type { Item, ItemLite } from "./catalogue-types";
+export type { Item, ItemLite };
+
+
+const list = (s: string) =>
+  s
+    .split("|")
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+const house = suppliers.find((s) => s.house)!;
+export function supplierForBrand(brand: string): Supplier {
+  const b = brand.trim().toLowerCase();
+  return suppliers.find((s) => s.brands.some((x) => x.toLowerCase() === b)) ?? house;
+}
+
+const images = itemImages as Record<string, ImageInfo>;
+
+let cache: Item[] | null = null;
+export function allItems(): Item[] {
+  if (cache) return cache;
+  const validCats = new Set(categories.map((c) => c.slug));
+  cache = parseCSV(csvText)
+    .filter((r) => r.id && r.name && validCats.has(r.category ?? ""))
+    .map((r) => {
+      // Unknown or empty brands are shown under the house label (truthfulness rule).
+      const supplier = supplierForBrand(r.brand || house.name);
+      const brand = supplier.house ? house.name : r.brand!;
+      return {
+        id: r.id!,
+        name: r.name!,
+        brand,
+        supplier: supplier.id,
+        category: r.category!,
+        colours: list(r.colours ?? ""),
+        sizes: list(r.sizes ?? ""),
+        inStock: (r.stock ?? "").toLowerCase() === "in-stock",
+        featured: (r.featured ?? "").toLowerCase() === "yes",
+        alt: r.alt || `${brand} ${r.name}`,
+        img: images[r.id!],
+      } satisfies Item;
+    });
+  return cache;
+}
+
+export const itemsInCategory = (slug: string) => allItems().filter((i) => i.category === slug);
+export const itemsForSupplier = (id: string) => allItems().filter((i) => i.supplier === id);
+
+export function categoryCounts() {
+  const counts: Record<string, number> = {};
+  for (const i of allItems()) counts[i.category] = (counts[i.category] ?? 0) + 1;
+  return counts;
+}
+
+export function itemsLite(perCategory = 12): ItemLite[] {
+  const byCat: Record<string, ItemLite[]> = {};
+  const sorted = [...allItems()].sort((a, b) => Number(b.featured) - Number(a.featured));
+  for (const i of sorted) {
+    const arr = (byCat[i.category] ??= []);
+    if (arr.length < perCategory)
+      arr.push({
+        id: i.id,
+        name: i.name,
+        brand: i.brand,
+        category: i.category,
+        house: i.supplier === house.id,
+        featured: i.featured,
+        img: i.img,
+      });
+  }
+  return Object.values(byCat).flat();
+}

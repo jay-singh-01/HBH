@@ -1,0 +1,56 @@
+id,name,brand,category,colours,sizes,stock,featured,image,alt,source_url,origin
+SCH-001,"Nursery backpack, cartoon print",Hinglaj Select,school-bags,Pink|Sky blue|Yellow,10 L,on-order,yes,,,,starter
+SCH-002,"Primary school bag, two compartments",Hinglaj Select,school-bags,Navy|Red|Black,18 L|22 L,on-order,yes,,,,starter
+SCH-003,"Middle school bag, padded back",Hinglaj Select,school-bags,Black|Navy|Maroon,26 L|30 L,on-order,,,,,starter
+SCH-004,Genie school backpack,Genie,school-bags,Pink|Purple|Teal,20 L|26 L,on-order,,,,,starter
+SCH-005,Genius school backpack,Genius,school-bags,Navy|Grey|Black,26 L|32 L,on-order,,,,,starter
+SCH-006,Skybags school backpack,Skybags,school-bags,Blue|Black|Red,22 L|30 L,on-order,yes,,,,starter
+CLG-001,College backpack with laptop sleeve,Hinglaj Select,college-backpacks,Black|Grey|Olive,28 L|32 L,on-order,yes,,,,starter
+CLG-002,Skybags college backpack,Skybags,college-backpacks,Black|Navy|Teal,28 L|32 L,on-order,yes,,,,starter
+CLG-003,Wildcraft daypack,Wildcraft,college-backpacks,Black|Olive|Blue,25 L|35 L,on-order,,,,,starter
+CLG-004,American Tourister laptop backpack,American Tourister,college-backpacks,Black|Grey,30 L|32 L,on-order,,,,,starter
+CLG-005,Safari casual backpack,Safari,college-backpacks,Black|Blue,26 L,on-order,,,,,starter
+OFC-001,Laptop messenger bag,Hinglaj Select,office-bags,Black|Brown,"15.6""",on-order,,,,,starter
+OFC-002,Executive laptop backpack,Hinglaj Select,office-bags,Black|Grey,"15.6""|17""",on-order,yes,,,,starter
+OFC-003,Slim laptop sleeve,Hinglaj Select,office-bags,Black|Grey|Navy,"14""|15.6""",on-order,,,,,starter
+OFC-004,American Tourister office backpack,American Tourister,office-bags,Black|Navy,"15.6""",on-order,,,,,starter
+TRL-001,"Hard-shell trolley, 4 wheels",Hinglaj Select,trolley-bags,Black|Maroon|Teal,Cabin|Medium|Large,on-order,yes,,,,starter
+TRL-002,"Soft trolley, expandable",Hinglaj Select,trolley-bags,Black|Navy|Brown,Medium|Large,on-order,,,,,starter
+TRL-003,Trolley set of 3,Hinglaj Select,trolley-bags,Maroon|Black|Champagne,Set of 3,on-order,yes,,,,starter
+TRL-004,VIP hard trolley,VIP,trolley-bags,Black|Blue|Red,Cabin|Medium|Large,on-order,,,,,starter
+TRL-005,Aristocrat trolley,Aristocrat,trolley-bags,Black|Red|Grey,Cabin|Medium|Large,on-order,,,,,starter
+TRL-006,Safari hard trolley,Safari,trolley-bags,Black|Blue|Teal,Cabin|Medium|Large,on-order,yes,,,,starter
+TRL-007,Kamiliant trolley,Kamiliant,trolley-bags,Black|Red|Blue,Cabin|Medium|Large,on-order,,,,,starter
+TRL-008,Skybags trolley,Skybags,trolley-bags,Teal|Red|Black,Cabin|Medium,on-order,,,,,starter
+DUF-001,"Travel duffel, shoulder strap",Hinglaj Select,duffel-bags,Black|Navy|Olive,40 L|55 L,on-order,yes,,,,starter
+DUF-002,Wheeled duffel,Hinglaj Select,duffel-bags,Black|Navy,65 L|75 L,on-order,,,,,starter
+DUF-003,Safari duffel,Safari,duffel-bags,Black|Blue,45 L|60 L,on-order,,,,,starter
+DUF-004,Wildcraft travel duffel,Wildcraft,duffel-bags,Black|Olive,45 L,on-order,,,,,starter
+LDS-001,Everyday handbag,Hinglaj Select,ladies-handbags,Tan|Black|Maroon,Medium,on-order,yes,,,,starter
+LDS-002,Sling bag,Hinglaj Select,ladies-handbags,Black|Beige|Red,Small,on-order,,,,,starter
+LDS-003,Party clutch,Hinglaj Select,ladies-handbags,Gold|Silver|Black,Small,on-order,,,,,starter
+LDS-004,Canvas tote,Hinglaj Select,ladies-handbags,Beige|Olive|Navy,Large,on-order,,,,,starter
+LDS-005,Lavie handbag,Lavie,ladies-handbags,Tan|Black|Wine,Medium|Large,on-order,yes,,,,starter
+LDS-006,Lavie sling,Lavie,ladies-handbags,Black|Beige|Pink,Small,on-order,,,,,starter
+LDS-007,Caprese handbag,Caprese,ladies-handbags,Tan|Black|Navy,Medium,on-order,,,,,starter
+WLT-001,Men's bi-fold wallet,Hinglaj Select,wallets,Black|Brown,Standard,on-order,yes,,,,starter
+WLT-002,Women's long wallet,Hinglaj Select,wallets,Black|Maroon|Tan,Standard,on-order,,,,,starter
+WLT-003,Card holder,Hinglaj Select,wallets,Black|Brown|Navy,Slim,on-order,,,,,starter
+WLT-004,Zip pouch,Hinglaj Select,wallets,Black|Grey|Olive,Small|Medium,on-order,,,,,starter
+WLT-005,Lavie wallet,Lavie,wallets,Black|Tan|Pink,Standard,on-order,,,,,starter
+KDS-001,"Toddler backpack, animal face",Hinglaj Select,kids-bags,Pink|Blue|Yellow,6 L,on-order,yes,,,,starter
+KDS-002,Insulated tiffin bag,Hinglaj Select,kids-bags,Blue|Pink|Green,Small,on-order,,,,,starter
+KDS-003,"Picnic backpack, printed",Hinglaj Select,kids-bags,Purple|Blue|Red,10 L,on-order,,,,,starter
+SPT-001,Gym bag with shoe pocket,Hinglaj Select,sports-bags,Black|Grey|Navy,30 L,on-order,yes,,,,starter
+SPT-002,Cricket kit bag,Hinglaj Select,sports-bags,Black|Navy,Full size,on-order,,,,,starter
+SPT-003,Wildcraft trekking rucksack,Wildcraft,sports-bags,Olive|Black|Blue,45 L|60 L,on-order,yes,,,,starter
+SPT-004,Wildcraft hydration day pack,Wildcraft,sports-bags,Black|Blue,20 L,on-order,,,,,starter
+ACC-001,3-digit number lock,Hinglaj Select,travel-accessories,Black|Silver,Standard,on-order,,,,,starter
+ACC-002,Luggage tag,Hinglaj Select,travel-accessories,Orange|Black|Blue,Standard,on-order,yes,,,,starter
+ACC-003,Backpack rain cover,Hinglaj Select,travel-accessories,Black|Orange|Olive,30 L|45 L,on-order,,,,,starter
+ACC-004,Travel neck pillow,Hinglaj Select,travel-accessories,Grey|Navy|Maroon,Standard,on-order,,,,,starter
+ACC-005,Packing organiser set,Hinglaj Select,travel-accessories,Grey|Navy,Set of 4,on-order,,,,,starter
+CRP-001,Conference messenger bag,Hinglaj Select,corporate-bags,Black|Navy,Standard,on-order,yes,,,,starter
+CRP-002,Corporate laptop backpack,Hinglaj Select,corporate-bags,Black|Grey,"15.6""",on-order,,,,,starter
+CRP-003,Event tote bag,Hinglaj Select,corporate-bags,Natural|Black|Navy,Standard,on-order,,,,,starter
+CRP-004,Drawstring bag,Hinglaj Select,corporate-bags,Black|Red|Blue,Standard,on-order,,,,,starter
