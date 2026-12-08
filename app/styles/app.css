@@ -1,0 +1,784 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/anek-latin/wght.css";
+
+/* Metric-matched fallbacks (size-adjust + ascent/descent from the real fonts,
+   measured against Arial/Liberation Sans), so the swap to the web fonts
+   barely moves anything: no layout shift in the hero. */
+@font-face {
+  font-family: "Bricolage Fallback";
+  font-weight: 400 600;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 100.92%;
+  ascent-override: 92.15%;
+  descent-override: 26.75%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bricolage Fallback";
+  font-weight: 700 800;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"),
+    local("Roboto-Bold");
+  size-adjust: 100.92%;
+  ascent-override: 92.15%;
+  descent-override: 26.75%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anek Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 92%;
+  ascent-override: 97.83%;
+  descent-override: 21.74%;
+  line-gap-override: 0%;
+}
+
+/* Script accents, subset at build time by scripts/fonts.mjs */
+@font-face {
+  font-family: "Anek Kannada";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url("./fonts/anek-kannada-subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Anek Devanagari";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url("./fonts/anek-devanagari-subset.woff2") format("woff2");
+}
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-ink: #101114;
+  --color-ink-2: #1a1b1f;
+  --color-ink-3: #26272d;
+  --color-chalk: #f4f1ea;
+  --color-chalk-2: #e9e4d8;
+  --color-leather: #8b5a2b;
+  --color-leather-dark: #3a2414;
+  --color-tan: #c68a4e;
+  --color-brass: #d4a537;
+  --color-brass-dark: #9c7520;
+  --color-tag: #ff5b24;
+  --color-tag-dark: #c63d0f; /* AA on chalk for small text */
+  --color-denim: #24406b;
+  --color-olive: #5b6b3a;
+  --color-muted: #5d5a53; /* AA on chalk */
+  --color-muted-dark: #a9a49a; /* AA on ink */
+  --color-whatsapp: #25d366;
+
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Fallback", system-ui, sans-serif;
+  --font-sans:
+    "Anek Latin Variable", "Anek Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-kn: "Anek Kannada", "Noto Sans Kannada", sans-serif;
+  --font-hi: "Anek Devanagari", "Noto Sans Devanagari", sans-serif;
+
+  /* Motion tokens (mirrored in app/motion/tokens.ts) */
+  --ease-zip: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-belt: linear;
+  --duration-micro: 150ms;
+  --duration-ui: 260ms;
+  --duration-reveal: 650ms;
+
+  --radius-tag: 14px;
+  --shadow-tag: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 10px 24px -12px rgb(16 17 20 / 0.45);
+  --shadow-lift: 0 18px 40px -18px rgb(16 17 20 / 0.55);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  /* Fieldsets default to min-width: min-content, so a scroll rail inside one
+     would widen the page and make phones zoom out. */
+  fieldset {
+    min-width: 0;
+  }
+  :root {
+    --accent: var(--color-tag);
+    --bar-h: 72px;
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    background: var(--color-ink);
+    scroll-padding-top: 16px;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    font-weight: 750;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brass);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  [lang="kn"] {
+    font-family: var(--font-kn);
+    letter-spacing: 0;
+  }
+  [lang="hi"] {
+    font-family: var(--font-hi);
+    letter-spacing: 0;
+  }
+  button {
+    cursor: pointer;
+  }
+  img,
+  svg,
+  video {
+    display: block;
+  }
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-ink);
+  }
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .kicker {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .kicker::before {
+    content: "";
+    width: 1.75rem;
+    height: 0;
+    border-top: 2px dashed currentColor;
+    opacity: 0.7;
+  }
+
+  /* Leather grain and canvas weave: noise + gradients, no images. */
+  .tex-leather {
+    background-color: var(--color-leather-dark);
+    background-image:
+      radial-gradient(120% 80% at 20% 0%, rgb(198 138 78 / 0.22), transparent 60%),
+      radial-gradient(90% 70% at 100% 100%, rgb(16 17 20 / 0.5), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  }
+  .tex-canvas {
+    background-color: var(--color-chalk);
+    background-image:
+      repeating-linear-gradient(0deg, rgb(16 17 20 / 0.025) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgb(16 17 20 / 0.025) 0 1px, transparent 1px 4px);
+  }
+  .tex-ink {
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(100% 60% at 50% 0%, rgb(36 64 107 / 0.35), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+  }
+
+  /* Stitch line: a dashed seam. */
+  .stitch-x {
+    height: 0;
+    border-top: 2px dashed currentColor;
+  }
+  .stitched {
+    position: relative;
+  }
+  .stitched::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1.5px dashed currentColor;
+    border-radius: inherit;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* Zipper teeth band: section divider. */
+  .zipper-band {
+    --tooth: 14px;
+    height: 22px;
+    background:
+      linear-gradient(var(--color-ink-2), var(--color-ink-2)) center / 100% 6px no-repeat,
+      repeating-linear-gradient(
+          90deg,
+          var(--color-brass) 0 calc(var(--tooth) * 0.5),
+          transparent calc(var(--tooth) * 0.5) var(--tooth)
+        )
+        top / 100% 50% no-repeat,
+      repeating-linear-gradient(
+          90deg,
+          transparent 0 calc(var(--tooth) * 0.5),
+          var(--color-brass-dark) calc(var(--tooth) * 0.5) var(--tooth)
+        )
+        bottom / 100% 50% no-repeat;
+  }
+
+  /* Luggage tag card. */
+  .tag-card {
+    --hole: 9px;
+    position: relative;
+    border-radius: var(--radius-tag);
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-tag);
+    clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px);
+  }
+  .tag-card .tag-hole {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: calc(var(--hole) * 2);
+    height: calc(var(--hole) * 2);
+    margin-left: calc(var(--hole) * -1);
+    border-radius: 999px;
+    background: var(--color-ink);
+    box-shadow:
+      0 0 0 3px var(--color-brass),
+      inset 0 2px 3px rgb(0 0 0 / 0.6);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 52px;
+    padding: 0.8rem 1.35rem;
+    border-radius: 999px;
+    font-weight: 650;
+    font-size: 1.0625rem;
+    line-height: 1.1;
+    text-align: center;
+    transition:
+      transform var(--duration-micro) var(--ease-snap),
+      background-color var(--duration-ui) var(--ease-snap),
+      box-shadow var(--duration-ui) var(--ease-snap);
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .btn:active {
+    transform: scale(0.96);
+  }
+  .btn-primary {
+    background: var(--color-tag);
+    color: var(--color-ink);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.35) inset,
+      0 10px 24px -10px rgb(255 91 36 / 0.7);
+  }
+  .btn-primary:hover {
+    background: #ff7244;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+  }
+  .btn-wa {
+    background: var(--color-whatsapp);
+    color: var(--color-ink);
+  }
+  .btn-sm {
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    font-size: 0.975rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .outline-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.8;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+
+  .scroller-x {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scroller-x::-webkit-scrollbar {
+    display: none;
+  }
+  .scroller-x > * {
+    scroll-snap-align: start;
+    flex: none;
+  }
+
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
+
+/* ───────────────────────── Motion ───────────────────────── */
+
+/* Hero entrance: CSS keyframes that start on first render, timed to the splash. */
+:root {
+  --intro-delay: 1.05s;
+}
+html.sp-return {
+  --intro-delay: 0.3s;
+}
+html.sp-off {
+  --intro-delay: 0s;
+}
+@keyframes rise-in {
+  from {
+    transform: translate3d(0, 28px, 0);
+  }
+}
+@keyframes bag-drop {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(-6deg) scale(0.92);
+  }
+  60% {
+    transform: translate3d(0, 6px, 0) rotate(1.5deg) scale(1.01);
+  }
+  100% {
+    transform: none;
+  }
+}
+.intro-rise {
+  animation: rise-in 0.8s var(--ease-snap) var(--intro-delay) both;
+}
+.intro-bag {
+  animation: bag-drop 1s var(--ease-snap) var(--intro-delay) both;
+}
+
+/* Cycling script word: ಚೀಲ → Bags → थैला */
+.cycle {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: hidden;
+}
+.cycle > span {
+  grid-area: 1 / 1;
+  animation: cycle 7.5s var(--ease-zip) infinite both;
+}
+.cycle > span:nth-child(2) {
+  animation-delay: 2.5s;
+}
+.cycle > span:nth-child(3) {
+  animation-delay: 5s;
+}
+@keyframes cycle {
+  0% {
+    transform: translateY(105%);
+  }
+  6%,
+  30% {
+    transform: translateY(0);
+  }
+  36%,
+  100% {
+    transform: translateY(-105%);
+  }
+}
+
+/* Marquee (brand wall): belt easing = linear. */
+@keyframes belt {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: belt 28s var(--ease-belt) infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Conveyor rollers: a belt of slats moving linearly. */
+@keyframes rollers {
+  to {
+    background-position: 36px 0;
+  }
+}
+.rollers {
+  background: repeating-linear-gradient(90deg, #2c2e35 0 26px, #1a1b1f 26px 36px);
+  animation: rollers 1.2s linear infinite;
+}
+
+/* Sewing stitch while a route loads. */
+@keyframes sew {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes sew-dash {
+  to {
+    background-position: 24px 0;
+  }
+}
+.nav-sewing {
+  background: repeating-linear-gradient(90deg, var(--color-brass) 0 12px, transparent 12px 20px);
+  animation:
+    sew 1.4s var(--ease-zip) both,
+    sew-dash 0.6s linear infinite;
+}
+
+/* Tag swing when an item is added. */
+@keyframes swing {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  45% {
+    transform: rotate(10deg);
+  }
+  65% {
+    transform: rotate(-6deg);
+  }
+  82% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+.swing {
+  transform-origin: 50% 0;
+  animation: swing 0.7s var(--ease-snap);
+}
+
+/* Scroll-driven reveals: off the main thread where supported, static otherwise. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-tier="c"]) .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    html:not([data-tier="c"]) .draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 45%;
+    }
+    html:not([data-tier="c"]) .parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    /* Page-wide stitch progress along the top */
+    .progress-stitch {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes parallax {
+  from {
+    transform: translate3d(0, 8%, 0);
+  }
+  to {
+    transform: translate3d(0, -8%, 0);
+  }
+}
+@keyframes progress {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.progress-stitch {
+  transform: translate3d(-100%, 0, 0);
+}
+
+/* Route transitions via React <ViewTransition>. */
+::view-transition-old(root) {
+  animation: 200ms var(--ease-snap) both vt-out;
+}
+::view-transition-new(root) {
+  animation: 340ms var(--ease-snap) 60ms both vt-in;
+}
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-zip);
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Reduced motion: calm, complete. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cycle > span:not(:first-child) {
+    display: none;
+  }
+  .cycle > span {
+    transform: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+html[data-tier="c"] .marquee-track,
+html[data-tier="c"] .rollers {
+  animation: none;
+}
+html[data-tier="c"] .marquee-track {
+  flex-wrap: wrap;
+  width: auto;
+}
+
+/* ───────────────────────── Sheet (native dialog) ───────────────────────── */
+.sheet {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  background: var(--color-chalk);
+  color: var(--color-ink);
+  box-shadow: 0 -20px 60px -20px rgb(0 0 0 / 0.5);
+  transition:
+    transform 420ms var(--ease-snap),
+    overlay 420ms allow-discrete,
+    display 420ms allow-discrete;
+}
+.sheet-bottom {
+  inset: auto 0 0 0;
+  width: 100%;
+  max-height: 88svh;
+  border-radius: 24px 24px 0 0;
+  transform: translateY(100%);
+}
+.sheet-right {
+  inset: 0 0 0 auto;
+  height: 100%;
+  max-height: none;
+  width: min(420px, 100%);
+  transform: translateX(100%);
+}
+.sheet[open] {
+  transform: none;
+}
+@starting-style {
+  .sheet-bottom[open] {
+    transform: translateY(100%);
+  }
+  .sheet-right[open] {
+    transform: translateX(100%);
+  }
+}
+.sheet::backdrop {
+  background: rgb(16 17 20 / 0);
+  transition:
+    background-color 300ms ease,
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+.sheet[open]::backdrop {
+  background: rgb(16 17 20 / 0.55);
+}
+@starting-style {
+  .sheet[open]::backdrop {
+    background: rgb(16 17 20 / 0);
+  }
+}
+@media (min-width: 768px) {
+  .sheet-bottom {
+    inset: 0 0 0 auto;
+    height: 100%;
+    max-height: none;
+    width: min(440px, 100%);
+    border-radius: 24px 0 0 24px;
+    transform: translateX(100%);
+  }
+  @starting-style {
+    .sheet-bottom[open] {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* ───────────────────────── Baggage carousel (enhanced) ───────────────────────── */
+.belt-on .belt {
+  display: block;
+}
+.belt-on .carousel-list {
+  display: block;
+  overflow: visible;
+  padding: 0;
+}
+.belt-on .belt-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  transform-origin: 50% 55%;
+}
+.belt-on .belt-all,
+.belt-on .hint-swipe {
+  display: none;
+}
+.belt-on .hint-scroll {
+  display: inline;
+}
+
+/* ─────────────── Reel stills: a slow camera move across a photo ─────────────── */
+/* Until a real clip exists, each reel pans, zooms and turns gently across its
+   photo (transform only, compositor-friendly). Three moves so neighbours differ. */
+.reel-still {
+  will-change: transform;
+  animation: 16s ease-in-out infinite alternate both;
+}
+.reel-move-0 {
+  animation-name: reel-move-0;
+}
+.reel-move-1 {
+  animation-name: reel-move-1;
+}
+.reel-move-2 {
+  animation-name: reel-move-2;
+}
+@keyframes reel-move-0 {
+  from {
+    transform: scale(1.02) translate3d(-3%, 2%, 0) rotateY(4deg);
+  }
+  to {
+    transform: scale(1.14) translate3d(3%, -2%, 0) rotateY(-3deg);
+  }
+}
+@keyframes reel-move-1 {
+  from {
+    transform: scale(1.14) translate3d(2%, 3%, 0) rotateY(-4deg);
+  }
+  to {
+    transform: scale(1.03) translate3d(-2%, -3%, 0) rotateY(3deg);
+  }
+}
+@keyframes reel-move-2 {
+  from {
+    transform: scale(1.04) translate3d(0, 4%, 0) rotateZ(-0.6deg);
+  }
+  to {
+    transform: scale(1.16) translate3d(0, -3%, 0) rotateZ(0.6deg);
+  }
+}
+html[data-tier="c"] .reel-still {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-still {
+    animation: none;
+  }
+}
+
+/* The continuous page stitch sews itself just ahead of the reader. */
+@property --sew {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-stitch {
+      clip-path: inset(0 0 calc((1 - var(--sew)) * (100% - 75svh)) 0);
+      animation: stitch-reveal linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes stitch-reveal {
+  from {
+    --sew: 0;
+  }
+  to {
+    --sew: 1;
+  }
+}

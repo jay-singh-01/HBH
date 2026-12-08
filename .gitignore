@@ -1,0 +1,12 @@
+node_modules
+/build
+/.react-router
+.DS_Store
+.env
+/test-results
+/playwright-report
+/screenshots
+/.cache
+*.bundle
+/public/img
+/public/media
