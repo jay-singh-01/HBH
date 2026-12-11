@@ -74,8 +74,9 @@ export const en = {
   },
   home: {
     kicker: "Bag shop · Durgad Bail, Hubballi",
-    title: "Every kind of bag, at wholesale and retail rates.",
-    sub: "School bags, trolleys, backpacks, office bags, handbags and wallets from VIP, Skybags, Safari, American Tourister, Wildcraft, Lavie and more. For shops, schools, companies and families across North Karnataka.",
+    title: "Every bag, under one roof.",
+    sub: "VIP, Skybags, Safari, American Tourister, Wildcraft, Lavie and more. Wholesale and retail in Durgad Bail, Hubballi.",
+    heroTag: (n: number, b: number) => `${n} products · ${b} brands`,
     browse: "Browse bags",
     heroPhotos: "A few of the bags we sell",
     brandsTitle: "Brands we sell",

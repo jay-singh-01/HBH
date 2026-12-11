@@ -16,14 +16,9 @@ import { Reels } from "~/scenes/Reels";
 
 /** Runs at build time (prerender): the catalogue never ships to the browser. */
 export function loader() {
-  const hero = popularItems(6, [
-    "trolley-bags",
-    "college-backpacks",
-    "ladies-handbags",
-    "school-bags",
-    "duffel-bags",
-    "office-bags",
-  ]).map((i) => ({ id: i.id, img: i.img!, alt: i.alt }));
+  const hero = popularItems(3, ["trolley-bags", "college-backpacks", "ladies-handbags"]).map(
+    (i) => ({ id: i.id, img: i.img!, alt: i.alt }),
+  );
   const heroIds = new Set(hero.map((h) => h.id));
   return {
     counts: categoryCounts(),
@@ -54,69 +49,112 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <JsonLd data={storeJsonLd()} />
 
       {/* Hero: what the shop is, where it is, and real bags. */}
-      <section className="border-b border-ink/[.07] bg-white">
-        <div className="wrap grid items-center gap-8 py-8 md:grid-cols-[1.05fr_1fr] md:gap-12 md:py-14">
+      <section className="bg-white">
+        <div className="wrap grid items-center gap-7 pt-7 pb-10 md:grid-cols-[1fr_1.05fr] md:gap-14 md:py-16">
           <div>
             <p className="kicker text-tag-dark">{t.home.kicker}</p>
-            <h1 className="mt-3 text-[clamp(2.1rem,8.5vw,3.6rem)]">{t.home.title}</h1>
-            <p className="mt-4 max-w-xl text-[1.05rem] text-muted">{t.home.sub}</p>
+            <h1 className="mt-3 text-[clamp(2.6rem,11vw,4.6rem)] leading-[.98] tracking-[-0.035em]">
+              {t.home.title}
+            </h1>
+            <p className="mt-4 max-w-md text-[1.08rem] text-muted">{t.home.sub}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/bags" className="btn btn-dark">
+              <Link to="/bags" className="btn btn-dark rounded-full px-6">
                 {t.home.browse}
                 <ArrowIcon size={18} />
               </Link>
-              <a href={directionsUrl} target="_blank" rel="noopener" className="btn btn-ghost">
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener"
+                className="btn btn-ghost rounded-full px-6"
+              >
                 <DirectionsIcon size={20} />
                 {t.actions.directions}
               </a>
             </div>
-            <div className="mt-6 flex flex-col gap-2 text-sm text-muted sm:flex-row sm:items-center sm:gap-3">
-              <OpenBadge tone="light" />
-              <span>{fullAddress}</span>
-            </div>
+            <p className="mt-5 hidden text-sm text-muted md:block">{fullAddress}</p>
           </div>
-          <ul className="grid grid-cols-3 gap-2 sm:gap-3" aria-label={t.home.heroPhotos}>
-            {hero.map((h, i) => (
-              <li key={h.id} className="overflow-hidden rounded-xl bg-white ring-1 ring-ink/[.08]">
-                <Picture
-                  img={h.img}
-                  alt={h.alt}
-                  art="backpack"
-                  fit="contain"
-                  aspect="1 / 1"
-                  eager={i < 3}
-                  className="p-2"
-                  sizes="(min-width: 768px) 170px, 31vw"
-                />
-              </li>
-            ))}
-          </ul>
+
+          {/* Three real bags arranged on a warm panel; the photos' white drops out. */}
+          <div
+            className="relative isolate aspect-[1/1] overflow-hidden rounded-[2rem] md:aspect-[5/6]"
+            style={{ background: "linear-gradient(160deg,#F1E7D8 0%,#E6D7C2 100%)" }}
+            role="img"
+            aria-label={t.home.heroPhotos}
+          >
+            <span
+              aria-hidden="true"
+              className="absolute -top-[18%] -right-[18%] size-[70%] rounded-full bg-white/35"
+            />
+            {hero[0] && (
+              <Picture
+                img={hero[0].img}
+                alt=""
+                art="trolley"
+                fit="contain"
+                eager
+                className="absolute bottom-[5%] left-[1%] h-[86%] w-[58%] mix-blend-multiply"
+                sizes="(min-width: 768px) 300px, 52vw"
+              />
+            )}
+            {hero[1] && (
+              <Picture
+                img={hero[1].img}
+                alt=""
+                art="backpack"
+                fit="contain"
+                eager
+                className="absolute top-[11%] right-[0%] h-[56%] w-[50%] mix-blend-multiply"
+                sizes="(min-width: 768px) 260px, 46vw"
+              />
+            )}
+            {hero[2] && (
+              <Picture
+                img={hero[2].img}
+                alt=""
+                art="handbag"
+                fit="contain"
+                eager
+                className="absolute right-[5%] bottom-[6%] h-[42%] w-[42%] mix-blend-multiply"
+                sizes="(min-width: 768px) 220px, 38vw"
+              />
+            )}
+            <div className="absolute top-4 left-4 rounded-full bg-white shadow-sm">
+              <OpenBadge tone="light" />
+            </div>
+            <span className="absolute bottom-4 left-4 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-white">
+              {t.home.heroTag(total, brandNames.length)}
+            </span>
+          </div>
         </div>
       </section>
 
       {/* Brands we stock, in plain type. */}
-      <section aria-labelledby="brands-title" className="border-b border-ink/[.07] bg-chalk">
-        <div className="wrap flex flex-col gap-3 py-5 md:flex-row md:items-center md:gap-8">
+      <section aria-labelledby="brands-title" className="bg-ink py-6 text-white">
+        <div className="wrap flex items-center justify-between gap-4">
           <h2
             id="brands-title"
-            className="shrink-0 font-sans text-xs font-semibold tracking-[.14em] text-muted uppercase"
+            className="font-sans text-xs font-semibold tracking-[.16em] text-white/60 uppercase"
           >
             {t.home.brandsTitle}
           </h2>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {brandNames.map((b) => (
-              <li key={b} className="font-display text-lg font-bold tracking-tight text-ink/75">
-                {b}
-              </li>
-            ))}
-          </ul>
           <Link
             to="/brands"
-            className="text-sm font-semibold whitespace-nowrap text-tag-dark underline-offset-4 hover:underline md:ml-auto"
+            className="text-sm font-semibold whitespace-nowrap text-white underline-offset-4 hover:underline"
           >
             {t.home.allBrands} →
           </Link>
         </div>
+        <ul className="scroller-x mt-3 gap-7 px-5 md:flex-wrap md:justify-center md:gap-x-10 md:gap-y-2 md:px-10">
+          {brandNames.map((b) => (
+            <li
+              key={b}
+              className="font-display text-[1.6rem] font-bold tracking-tight whitespace-nowrap text-white/90 md:text-3xl"
+            >
+              {b}
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Shop by category. */}
@@ -132,9 +170,11 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <li>
               <Link
                 to="/bags"
-                className="flex h-full min-h-40 flex-col justify-between rounded-2xl bg-ink p-4 text-white"
+                className="flex aspect-[4/5] h-full flex-col justify-between rounded-3xl bg-tag-dark p-4 text-white sm:p-5"
               >
-                <span className="font-display text-2xl font-bold">{t.home.allBags}</span>
+                <span className="font-display text-[1.7rem] leading-[1.05] font-bold sm:text-3xl">
+                  {t.home.allBags}
+                </span>
                 <span className="flex items-center gap-2 text-sm text-white/75">
                   {t.carousel.items(total)} <ArrowIcon size={16} />
                 </span>
