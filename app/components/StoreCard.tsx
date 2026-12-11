@@ -6,7 +6,6 @@ import { fullAddress } from "~/lib/seo";
 import { useOpenState } from "~/lib/useOpenState";
 import { AskButton } from "./AskButton";
 import { ClockIcon, DirectionsIcon, PhoneIcon, TruckIcon } from "./Icons";
-import { StreetArt } from "./StreetArt";
 import { Todo } from "./Todo";
 
 export function OpenBadge({ tone = "dark" }: { tone?: "dark" | "light" }) {
@@ -49,14 +48,14 @@ export function HoursTable() {
               <th scope="row" className="py-1.5 text-left font-medium">
                 {DAY_LABELS[d]}
                 {today === d && (
-                  <span className="ml-2 text-xs tracking-wider text-brass uppercase">Today</span>
+                  <span className="ml-2 text-xs tracking-wider text-tag-dark uppercase">Today</span>
                 )}
               </th>
               <td className="py-1.5 text-right tabular-nums">
                 {h ? (
                   `${formatTime(h.open)} – ${formatTime(h.close)}`
                 ) : (
-                  <span className="font-semibold text-tag">{t.visit.closed}</span>
+                  <span className="font-semibold text-tag-dark">{t.visit.closed}</span>
                 )}
               </td>
             </tr>
@@ -67,31 +66,22 @@ export function HoursTable() {
   );
 }
 
-/** "Find us in Durgad Bail": street art, address, hours, open-now, actions. */
+/** "Find us in Durgad Bail": address, hours, open-now, actions. */
 /** `level`: heading level for the card's small headings (2 when the card sits right under the page h1). */
 export function StoreCard({ level = 3 }: { level?: 2 | 3 }) {
   const H = level === 2 ? "h2" : "h3";
   return (
-    <div className="overflow-hidden rounded-[28px] bg-ink-2 text-chalk shadow-[var(--shadow-lift)] ring-1 ring-chalk/10">
-      <a
-        href={mapsPlaceUrl}
-        target="_blank"
-        rel="noopener"
-        className="block"
-        aria-label={t.visit.openInMaps}
-      >
-        <StreetArt className="h-auto w-full" decorative />
-      </a>
+    <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[.08]">
       <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-2">
         <div className="space-y-4">
-          <OpenBadge />
+          <OpenBadge tone="light" />
           <div>
-            <H className="text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
+            <H className="text-sm font-semibold tracking-[.14em] text-muted uppercase">
               {t.visit.address}
             </H>
             <address className="mt-1 text-lg leading-snug not-italic">{fullAddress}</address>
             {store.landmark ? (
-              <p className="mt-1 text-muted-dark">{store.landmark}</p>
+              <p className="mt-1 text-muted">{store.landmark}</p>
             ) : (
               <Todo>landmark tip in content/store.ts</Todo>
             )}
@@ -114,18 +104,18 @@ export function StoreCard({ level = 3 }: { level?: 2 | 3 }) {
           <div className="grid gap-3 text-[.95rem]">
             {store.services.delivery && (
               <p className="flex gap-3">
-                <TruckIcon className="mt-0.5 shrink-0 text-brass" size={22} />
+                <TruckIcon className="mt-0.5 shrink-0 text-tag-dark" size={22} />
                 <span>
                   <strong className="block">{t.visit.delivery}</strong>
-                  <span className="text-muted-dark">{store.deliveryNote}</span>
+                  <span className="text-muted">{store.deliveryNote}</span>
                 </span>
               </p>
             )}
             <p className="flex gap-3">
-              <ClockIcon className="mt-0.5 shrink-0 text-brass" size={22} />
+              <ClockIcon className="mt-0.5 shrink-0 text-tag-dark" size={22} />
               <span>
                 <strong className="block">{t.visit.quieter}</strong>
-                <span className="text-muted-dark">
+                <span className="text-muted">
                   {store.quieterTimes}. {t.visit.busiest}: {store.busiestTimes.toLowerCase()}.
                 </span>
               </span>
@@ -133,7 +123,7 @@ export function StoreCard({ level = 3 }: { level?: 2 | 3 }) {
           </div>
         </div>
         <div>
-          <H className="mb-2 text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
+          <H className="mb-2 text-sm font-semibold tracking-[.14em] text-muted uppercase">
             {t.visit.hours}
           </H>
           <HoursTable />
@@ -141,7 +131,7 @@ export function StoreCard({ level = 3 }: { level?: 2 | 3 }) {
             href={mapsPlaceUrl}
             target="_blank"
             rel="noopener"
-            className="mt-4 inline-block text-sm text-brass underline underline-offset-4"
+            className="mt-4 inline-block text-sm text-tag-dark underline underline-offset-4"
           >
             {t.actions.reviews}
           </a>

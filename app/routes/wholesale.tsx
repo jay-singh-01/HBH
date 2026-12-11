@@ -31,7 +31,7 @@ export default function Wholesale() {
             <p>
               For shopkeepers and resellers from Hubballi-Dharwad and every North Karnataka town.
             </p>
-            <p lang="hi" className="mt-2 text-xl text-brass">
+            <p lang="hi" className="mt-2 text-xl text-tag-dark">
               {t.script.traderLineHi}
             </p>
           </>
@@ -52,17 +52,20 @@ export default function Wholesale() {
           </Link>
         </div>
       </PageHeader>
-      <section className="tex-canvas py-12">
+      <section className="py-10 md:py-12">
         <ol className="wrap grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className="relative overflow-hidden rounded-[22px] bg-white p-6 ring-1 ring-ink/10"
+              className="relative overflow-hidden rounded-2xl bg-white p-5 ring-1 ring-ink/[.08]"
             >
-              <span className="outline-num block text-7xl text-tag" aria-hidden="true">
+              <span
+                className="grid size-9 place-items-center rounded-full bg-ink text-sm font-bold text-white"
+                aria-hidden="true"
+              >
                 {i + 1}
               </span>
-              <h2 className="mt-4 text-2xl">{s.title}</h2>
+              <h2 className="mt-4 text-xl">{s.title}</h2>
               <p className="mt-2 text-muted">{s.body}</p>
             </li>
           ))}

@@ -45,22 +45,25 @@ export function Reels({ category }: { category?: string } = {}) {
   return (
     <section
       aria-labelledby={`reels-title${category ? `-${category}` : ""}`}
-      className={`tex-ink cv-auto relative text-chalk ${category ? "py-14" : "py-20"}`}
+      className={`tex-ink cv-auto relative py-12 text-chalk md:py-16`}
     >
       <div className="wrap">
         <p className="kicker text-brass">{kicker}</p>
         {category ? (
-          <h2 id={`reels-title-${category}`} className="mt-3 text-[clamp(2rem,8vw,3.5rem)]">
+          <h2 id={`reels-title-${category}`} className="mt-2 text-[clamp(1.6rem,5.5vw,2.4rem)]">
             {t.reels.categoryTitle}
           </h2>
         ) : (
-          <h2 id="reels-title" className="mt-3 text-[clamp(2.4rem,9.5vw,5rem)]">
+          <h2 id="reels-title" className="mt-2 text-[clamp(1.6rem,5.5vw,2.4rem)]">
             {t.reels.title}
           </h2>
         )}
         <p className="mt-3 max-w-lg text-chalk/70">{sub}</p>
       </div>
-      <ul className="scroller-x mt-8 gap-3 px-5 pb-2 md:px-10" aria-label={t.reels.title}>
+      <ul
+        className="scroller-x mt-6 gap-3 px-5 pb-2 md:px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))]"
+        aria-label={t.reels.title}
+      >
         {list.map((r, i) => (
           <li key={r.id} className="w-[min(62vw,15rem)]">
             <ReelCard reel={r} index={i} onOpen={() => openAt(i)} />

@@ -1,7 +1,6 @@
-import { data, Link } from "react-router";
+import { data } from "react-router";
 import type { Route } from "./+types/brand";
 import { supplierById } from "@content/suppliers";
-import { categoryBySlug } from "@content/categories";
 import { site } from "@content/site";
 import { t } from "@content/strings";
 import { itemsForSupplier } from "~/lib/catalogue.server";
@@ -9,15 +8,13 @@ import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
 import { ShareButton } from "~/components/ShareButton";
 import { PageHeader } from "~/components/PageHeader";
 import { CatalogueGrid } from "~/components/CatalogueGrid";
-import { BagArt } from "~/components/BagArt";
 import { JsonLd } from "~/components/JsonLd";
 
 export function loader({ params }: Route.LoaderArgs) {
   const s = supplierById(params.brand);
   if (!s) throw data("Not found", { status: 404 });
   const items = itemsForSupplier(s.id);
-  const cats = [...new Set(items.map((i) => i.category))];
-  return { id: s.id, items, cats };
+  return { id: s.id, items };
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
@@ -50,13 +47,12 @@ export default function BrandPage({ loaderData }: Route.ComponentProps) {
           { name: "Brands", path: "/brands" },
           { name: s.name, path: `/brands/${s.id}` },
         ]}
-        tone={s.house ? "leather" : "ink"}
       >
         <div className="mt-6 flex flex-wrap gap-2">
           {authorised && <span className="chip bg-brass text-ink">{t.brands.authorised}</span>}
           {s.brands.length > 1 &&
             s.brands.map((b) => (
-              <span key={b} className="chip bg-chalk/10">
+              <span key={b} className="chip bg-ink/[.06]">
                 {b}
               </span>
             ))}
@@ -68,36 +64,14 @@ export default function BrandPage({ loaderData }: Route.ComponentProps) {
           />
         </div>
       </PageHeader>
-      {loaderData.cats.length > 0 && (
-        <section className="tex-canvas py-8">
-          <div className="wrap">
-            <h2 className="mb-4 text-2xl">{t.brands.covers}</h2>
-            <ul className="scroller-x -mx-5 gap-2 px-5">
-              {loaderData.cats.map((slug) => {
-                const c = categoryBySlug(slug)!;
-                return (
-                  <li key={slug}>
-                    <Link
-                      to={`/bags/${slug}`}
-                      className="flex min-h-11 items-center gap-2 rounded-full bg-white py-1 pr-4 pl-1 font-medium ring-1 ring-ink/10"
-                    >
-                      <BagArt kind={c.art} className="size-9" flat />
-                      {c.name}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-      )}
-      <section className="py-10">
+      <section className="py-6 md:py-8">
         <div className="wrap">
-          <h2 className="mb-6 text-3xl">{t.brands.catalogue}</h2>
+          <h2 className="sr-only">{t.brands.catalogue}</h2>
           <CatalogueGrid
             items={loaderData.items}
-            facets={s.brands.length > 1 ? ["brand", "colour", "size"] : ["colour", "size"]}
+            facets={s.brands.length > 1 ? ["category", "brand", "size"] : ["category", "size"]}
           />
+          <p className="mt-4 text-sm text-muted">{t.item.colourNote}</p>
         </div>
       </section>
     </main>
