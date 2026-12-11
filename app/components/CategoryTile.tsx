@@ -24,7 +24,7 @@ export function CategoryTile({
   return (
     <Link
       to={`/bags/${c.slug}`}
-      className="group relative isolate flex aspect-[4/5] flex-col overflow-hidden rounded-3xl"
+      className="lift group relative isolate flex aspect-[4/5] flex-col overflow-hidden rounded-3xl"
       style={{ background: cover ? tintFor(c.slug) : "var(--color-chalk-2)" }}
     >
       <div className="relative min-h-0 flex-1">

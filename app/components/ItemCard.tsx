@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { categoryBySlug } from "@content/categories";
 import { t } from "@content/strings";
 import type { Item } from "~/lib/catalogue-types";
@@ -6,6 +7,7 @@ import { tintFor } from "~/lib/tints";
 import { AddToList } from "./AddToList";
 import { Picture } from "./Picture";
 import { RepNote } from "./CategoryPhoto";
+import { QuickView } from "./QuickView";
 
 /**
  * One product: the bag on a soft colour panel (the photo's white background
@@ -14,10 +16,15 @@ import { RepNote } from "./CategoryPhoto";
 export function ItemCard({ item, eager }: { item: Item; eager?: boolean }) {
   const cat = categoryBySlug(item.category);
   const brandPhoto = item.img && !item.img.stock;
+  const [open, setOpen] = useState(false);
   return (
     <article className="group flex h-full flex-col">
-      <div
-        className="relative isolate overflow-hidden rounded-2xl bg-chalk-2"
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={`${t.item.quickView}: ${item.name}`}
+        aria-haspopup="dialog"
+        className="lift relative isolate block w-full overflow-hidden rounded-2xl bg-chalk-2 text-left"
         style={brandPhoto ? { background: tintFor(item.category) } : undefined}
       >
         {item.img ? (
@@ -57,7 +64,7 @@ export function ItemCard({ item, eager }: { item: Item; eager?: boolean }) {
             {t.item.inShop}
           </span>
         )}
-      </div>
+      </button>
       <div className="flex flex-1 flex-col px-0.5 pt-3">
         <h3 className="line-clamp-2 font-sans text-[.97rem] leading-snug font-semibold tracking-normal sm:text-base">
           {item.name}
@@ -89,6 +96,8 @@ export function ItemCard({ item, eager }: { item: Item; eager?: boolean }) {
           />
         </div>
       </div>
+      {/* Mounted only when opened: 30 hidden dialogs would slow every grid page. */}
+      {open && <QuickView item={item} open onClose={() => setOpen(false)} />}
     </article>
   );
 }

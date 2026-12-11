@@ -7,6 +7,9 @@ const executablePath = [
   "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
 ].find((p) => p && fs.existsSync(p));
 
+// PORT lets the tests run beside another local server on 4173.
+const port = Number(process.env.PORT ?? 4173);
+
 export default defineConfig({
   testDir: "tests",
   testMatch: /.*\.spec\.ts/,
@@ -14,7 +17,7 @@ export default defineConfig({
   fullyParallel: true,
   reporter: process.env.CI ? "github" : "list",
   use: {
-    baseURL: "http://localhost:4173",
+    baseURL: `http://localhost:${port}`,
     trace: "off",
     launchOptions: executablePath ? { executablePath, args: ["--no-sandbox"] } : {},
   },
@@ -28,8 +31,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "node scripts/serve.mjs 4173",
-    url: "http://localhost:4173",
+    command: `node scripts/serve.mjs ${port}`,
+    url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
   },
 });

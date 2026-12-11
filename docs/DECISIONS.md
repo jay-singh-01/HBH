@@ -140,3 +140,16 @@ What changed:
 - **Brand mixing**: within a category, products are dealt out brand by brand so a grid never opens with a run of one brand; the home page picks a different brand for each slot where it can.
 
 Lighthouse (mobile): 100 / 100 / 100 / 100 on `/`, `/bags/trolley-bags`, `/brands/lavie` and `/bulk-order`.
+
+## Warm storefront and motion (December 2026)
+
+Design skills used as the bar: tasteskill (design-taste-frontend), Anthropic's frontend-design, Emil Kowalski's animate/choreograph/review-animations, and ibelick's baseline-ui and fixing-motion-performance.
+
+- **Look:** brand photos sit on soft per-category colour panels (`app/lib/tints.ts`); `mix-blend-multiply` drops the photos' white backgrounds. Category tiles are tall colour tiles; product cards have no box, a brand label on the photo and a light pill "Add".
+- **Splash:** a pure-CSS "unzip" (mark, zipper line, two panels parting) of about one second, first view per session only; skipped for `?nosplash`, reduced motion and no-JS. It never blocks content.
+- **Hero entrance:** one wave timed to the splash (`--intro-delay`): headline (transform only, so it is never invisible and LCP is unaffected), then subtext and buttons, then the three bags with shrinking gaps, chips fading last. Repeat views start at 0 ms; reduced motion shows everything at once.
+- **One scroll moment:** "Every brand, one wall", a strip of products that glides sideways with a CSS view timeline (`animation-timeline: view()`). The section uses `overflow-x: clip`, not `hidden`: `hidden` makes it a scroll container and the timeline would track it instead of the page. Without timeline support (or on phones) it is a swipe rail.
+- **Micro-interactions:** linked cards lift 2px and photos zoom on pointer hover only; buttons press to 0.97; the Add icon pops on each add. The Add button no longer remounts per tap, so quick repeat taps all count.
+- **Quick view:** tapping a product photo opens a sheet with a large photo, colours and sizes by name, quantity + add and Ask. It mounts only when opened (30 hidden dialogs per grid cost ~400 ms of blocking time).
+- **Colours:** swatches match exact names, then the last colour word, and two-colour names render half and half.
+- **Windows:** `scripts/videos.mjs` now runs on Windows (its run-directly check used a POSIX-only `file://` URL), and `package.json` allows ffmpeg-static's install script for npm 11. `PORT` sets the test server port, for machines where 4173 is taken.
