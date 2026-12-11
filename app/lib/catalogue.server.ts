@@ -58,8 +58,68 @@ export function allItems(): Item[] {
   return cache;
 }
 
-export const itemsInCategory = (slug: string) => allItems().filter((i) => i.category === slug);
+/**
+ * Keep the photo tiers (brand photo, representative, none) in order, but
+ * deal brands out in turn within each tier, so a grid never opens with a
+ * run of one brand.
+ */
+function mixBrands(items: Item[]): Item[] {
+  const out: Item[] = [];
+  for (const tier of [...new Set(items.map(rank))]) {
+    const groups = new Map<string, Item[]>();
+    for (const i of items.filter((x) => rank(x) === tier))
+      groups.set(i.brand, [...(groups.get(i.brand) ?? []), i]);
+    const queues = [...groups.values()];
+    while (queues.some((q) => q.length))
+      for (const q of queues) {
+        const next = q.shift();
+        if (next) out.push(next);
+      }
+  }
+  return out;
+}
+
+export const itemsInCategory = (slug: string) =>
+  mixBrands(allItems().filter((i) => i.category === slug));
 export const itemsForSupplier = (id: string) => allItems().filter((i) => i.supplier === id);
+
+export type Photo = { img: ImageInfo; alt: string };
+const photoOf = (i: Item): Photo => ({ img: i.img!, alt: i.alt });
+const hasBrandPhoto = (i: Item) => !!i.img && !i.img.stock;
+
+/** A real product photo for each category (the brand's own shot), if there is one. */
+export function categoryCovers(): Record<string, Photo | null> {
+  return Object.fromEntries(
+    categories.map((c) => {
+      const pick = itemsInCategory(c.slug).find(hasBrandPhoto);
+      return [c.slug, pick ? photoOf(pick) : null];
+    }),
+  );
+}
+
+/**
+ * A spread of products for the home page: categories in turn, a different
+ * brand each time where possible, brand photos only.
+ */
+export function popularItems(n = 8, order = categories.map((c) => c.slug)): Item[] {
+  const pools = order.map((slug) => itemsInCategory(slug).filter(hasBrandPhoto));
+  const out: Item[] = [];
+  const used = new Set<string>();
+  for (let round = 0; out.length < n && pools.some((p) => p.length); round++)
+    for (const pool of pools) {
+      if (out.length >= n) break;
+      // Avoid any brand already shown, then at least the previous one.
+      const shown = new Set(out.map((i) => i.brand));
+      let idx = pool.findIndex((i) => !used.has(i.id) && !shown.has(i.brand));
+      if (idx < 0) idx = pool.findIndex((i) => !used.has(i.id) && i.brand !== out.at(-1)?.brand);
+      const pick = idx >= 0 ? pool.splice(idx, 1)[0] : pool.shift();
+      if (pick && !used.has(pick.id)) {
+        used.add(pick.id);
+        out.push(pick);
+      }
+    }
+  return out;
+}
 
 export function categoryCounts() {
   const counts: Record<string, number> = {};

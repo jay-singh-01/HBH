@@ -28,16 +28,35 @@ export function AddToList({
   tone = "light",
   withStepper = true,
   initialQty = 1,
+  compact = false,
 }: {
   item: ListableItem;
   tone?: "light" | "dark";
   withStepper?: boolean;
   initialQty?: number;
+  /** A small full-width "Add" for product cards: each tap adds one more. */
+  compact?: boolean;
 }) {
   const [qty, setQty] = useState(initialQty);
   const list = useOrderList();
   const inList = list.find((l) => l.id === item.id);
   const [pulse, setPulse] = useState(0);
+  if (compact)
+    return (
+      <PressButton
+        type="button"
+        key={pulse}
+        aria-label={`${t.actions.addToList}: ${item.name}`}
+        className={`btn btn-sm w-full ${inList ? "bg-olive/10 text-olive ring-1 ring-olive/30" : "btn-dark"} ${pulse ? "swing" : ""}`}
+        onClick={() => {
+          addToOrderList(item, 1);
+          setPulse((p) => p + 1);
+        }}
+      >
+        {inList ? <TagIcon size={16} /> : <PlusIcon size={16} />}
+        <span>{inList ? t.item.addedShort(inList.qty) : t.item.add}</span>
+      </PressButton>
+    );
   return (
     <div className="flex flex-wrap items-center gap-2">
       {withStepper && <QtyStepper value={qty} onChange={setQty} label={item.name} tone={tone} />}

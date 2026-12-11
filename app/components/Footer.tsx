@@ -15,46 +15,15 @@ const socialIcons = {
   youtube: YoutubeIcon,
 } as const;
 
-/** Footer: the page-long stitch ties off here. */
+/** Footer: address, open-now, links. */
 export function Footer() {
   const socials = (Object.entries(site.social) as [keyof typeof socialIcons, string][]).filter(
     ([, v]) => v,
   );
   return (
-    <footer className="tex-ink relative overflow-hidden pb-28 text-chalk lg:pb-10">
-      <div className="zipper-band" aria-hidden="true" />
-      {/* The tie-off: the stitch line ends in a knot. */}
-      <svg
-        width="44"
-        height="96"
-        viewBox="0 0 44 96"
-        aria-hidden="true"
-        className="absolute top-[22px] left-[-12px] text-brass/80 md:left-[-4px]"
-      >
-        <path
-          d="M22 0 V54"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeDasharray="6 6"
-          fill="none"
-        />
-        <path
-          d="M22 54 C 6 58, 6 78, 22 76 C 38 74, 36 56, 22 62 C 12 66, 16 86, 30 92"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          fill="none"
-          strokeLinecap="round"
-        />
-        <circle cx="30" cy="92" r="3" fill="currentColor" />
-      </svg>
-      <div className="wrap pt-14">
-        <div className="flex items-start gap-4 pl-4 md:pl-0">
-          <p className="max-w-xl pt-6 font-display text-[clamp(2rem,7vw,3.75rem)] leading-[.95] font-bold tracking-tight">
-            {t.footer.tieOff}
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-10 border-t border-dashed border-chalk/20 pt-10 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="relative bg-ink pb-28 text-chalk lg:pb-10">
+      <div className="wrap pt-12">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="space-y-3">
             <p className="font-display text-2xl font-bold">{site.brandName}</p>
             <p className="text-muted-dark">{t.footer.tagline}</p>
@@ -133,7 +102,7 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-dashed border-chalk/20 pt-6 text-sm text-muted-dark">
+        <div className="mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-chalk/15 pt-6 text-sm text-muted-dark">
           <p>
             © {site.brandName} · <span lang="kn">{t.script.hubballiKn}</span> · {t.footer.made} ·{" "}
             <Link to="/credits" className="underline underline-offset-4 hover:text-brass">
@@ -145,13 +114,6 @@ export function Footer() {
           </p>
         </div>
       </div>
-      <p
-        aria-hidden="true"
-        lang="kn"
-        className="pointer-events-none absolute -right-6 -bottom-10 text-[11rem] leading-none font-bold text-chalk/[.04] select-none"
-      >
-        {t.script.bagKn}
-      </p>
     </footer>
   );
 }

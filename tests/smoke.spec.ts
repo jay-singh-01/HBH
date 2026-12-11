@@ -88,9 +88,9 @@ test("shopkeeper journey: three items with quantities → order list → message
   const cards = page.locator("article");
   for (let i = 0; i < 3; i++) {
     const card = cards.nth(i);
-    for (let k = 0; k < i + 1; k++)
-      await card.getByRole("button", { name: /Increase quantity/ }).click();
-    await card.getByRole("button", { name: /Add to order list/ }).click();
+    // Each tap on a card's Add button adds one more.
+    for (let k = 0; k < i + 2; k++)
+      await card.getByRole("button", { name: /Add to order list/ }).click();
   }
   await expect(page.getByRole("button", { name: /Order list, 3 items/ })).toBeVisible();
   await page.reload();
@@ -126,31 +126,15 @@ test("bulk builder: preset → itemised message, draft survives reload", async (
   await expect(page.locator("form pre")).toContainText("Shop / organisation: Sri Gadag School");
 });
 
-test("quiz works offline and suggests three bags", async ({ page, context }) => {
-  await page.goto("/?nosplash&tier=c");
-  await page.waitForLoadState("networkidle");
-  // Scroll like a person would, so the lazy sections above mount before the quiz.
-  await page.locator("#bulk").scrollIntoViewIfNeeded();
-  await expect(page.locator("#bulk form")).toBeVisible();
-  const quiz = page.locator("section[aria-labelledby='quiz-title']");
-  await quiz.scrollIntoViewIfNeeded();
-  await expect(quiz).toBeVisible();
-  // Everything after this point runs without a network.
-  await context.setOffline(true);
-  await quiz.getByRole("button", { name: "Travel" }).click();
-  await quiz.getByRole("button", { name: /Large/ }).click();
-  await quiz.getByRole("button", { name: /4,000 and above/ }).click();
-  await expect(quiz.locator("li")).toHaveCount(3);
-  await context.setOffline(false);
-});
-
-test("reduced motion: no splash, content complete", async ({ browser }) => {
+test("reduced motion: content complete, every category shown", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
   await page.goto("/");
-  await expect(page.locator("#sp")).toBeHidden();
   await expect(page.locator("html")).toHaveAttribute("data-tier", "c");
-  await expect(page.locator(".belt-item")).toHaveCount(categories.length + 1);
+  // Every category tile plus "See all bags".
+  await expect(page.locator("section[aria-labelledby='cats-title'] li")).toHaveCount(
+    categories.length + 1,
+  );
   await ctx.close();
 });
 

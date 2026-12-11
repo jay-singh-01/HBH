@@ -125,3 +125,18 @@ Every choice made while building, newest last within each section. Defaults from
 - Representative photos carry a small "Representative photo" label on the image itself.
 - The green "Wholesale rates on WhatsApp" pill appears only once a WhatsApp number is set in `content/store.ts`; until then the line reads "Wholesale and retail · open 6 days a week" (computed from the hours).
 - Tags: `og:image` (absolute, from `SITE_URL`), `og:image:secure_url` on https, `og:image:type`, width, height and `og:image:alt`, plus the Twitter large-image card.
+
+## Redesign: a real shop, products first (December 2026)
+
+The owner's verdict on v1 was that it looked like a mock-up. They were right: the home page showed no products at all, only a cartoon bag, a "baggage carousel" of paper tags, five screens of illustrated buying tips, a quiz and a stock wedding photo. Category tiles used lifestyle stock photos, product cards were one per row with a small picture and repeated boilerplate, and a floating dark header sat over the content.
+
+What changed:
+
+- **Home page** is now a storefront: a short hero (what, where, open now, Directions, Browse) next to real product photos, the brands in plain type, categories with real product photos, popular products, the brands' product videos, a short wholesale block and the visit card.
+- **Product cards**: two per row on phones (three on tablets, four on laptops), the whole bag on white, brand, name, colours and sizes, one "Add" button (each tap adds one; quantities are changed in the order list).
+- **Category and brand pages** open with the products straight under a short title. Filters are brand and size (type and size on brand pages); the size guide moved below the grid.
+- **Header** is a solid white bar; the mobile bottom bar is a plain white tab bar.
+- **Removed**: splash screen, cartoon hero, carousel belt and paper tags, "Stitch by stitch" guide, quiz, season edit, stitch progress line, pull-to-refresh, zipper bands, textures, outlined numerals and the "HBX · code" labels. Pages with no shop photos yet (About) show no placeholder drawings.
+- **Brand mixing**: within a category, products are dealt out brand by brand so a grid never opens with a run of one brand; the home page picks a different brand for each slot where it can.
+
+Lighthouse (mobile): 100 / 100 / 100 / 100 on `/`, `/bags/trolley-bags`, `/brands/lavie` and `/bulk-order`.

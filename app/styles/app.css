@@ -55,8 +55,8 @@
   --color-ink: #101114;
   --color-ink-2: #1a1b1f;
   --color-ink-3: #26272d;
-  --color-chalk: #f4f1ea;
-  --color-chalk-2: #e9e4d8;
+  --color-chalk: #f7f6f3;
+  --color-chalk-2: #eeece7;
   --color-leather: #8b5a2b;
   --color-leather-dark: #3a2414;
   --color-tan: #c68a4e;
@@ -120,9 +120,9 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
-    line-height: 0.95;
-    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    font-weight: 700;
     text-wrap: balance;
   }
   p {
@@ -179,13 +179,6 @@
     align-items: center;
     gap: 0.6em;
   }
-  .kicker::before {
-    content: "";
-    width: 1.75rem;
-    height: 0;
-    border-top: 2px dashed currentColor;
-    opacity: 0.7;
-  }
 
   /* Leather grain and canvas weave: noise + gradients, no images. */
   .tex-leather {
@@ -197,15 +190,9 @@
   }
   .tex-canvas {
     background-color: var(--color-chalk);
-    background-image:
-      repeating-linear-gradient(0deg, rgb(16 17 20 / 0.025) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(90deg, rgb(16 17 20 / 0.025) 0 1px, transparent 1px 4px);
   }
   .tex-ink {
     background-color: var(--color-ink);
-    background-image:
-      radial-gradient(100% 60% at 50% 0%, rgb(36 64 107 / 0.35), transparent 70%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
   }
 
   /* Stitch line: a dashed seam. */
@@ -276,9 +263,9 @@
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    min-height: 52px;
-    padding: 0.8rem 1.35rem;
-    border-radius: 999px;
+    min-height: 50px;
+    padding: 0.75rem 1.3rem;
+    border-radius: 12px;
     font-weight: 650;
     font-size: 1.0625rem;
     line-height: 1.1;
@@ -294,19 +281,16 @@
     transform: scale(0.96);
   }
   .btn-primary {
-    background: var(--color-tag);
-    color: var(--color-ink);
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.35) inset,
-      0 10px 24px -10px rgb(255 91 36 / 0.7);
+    background: var(--color-tag-dark);
+    color: #fff;
   }
   .btn-primary:hover {
-    background: #ff7244;
+    background: #a8320a;
   }
   .btn-ghost {
     background: transparent;
     color: inherit;
-    box-shadow: inset 0 0 0 2px currentColor;
+    box-shadow: inset 0 0 0 1.5px rgb(from currentColor r g b / 0.35);
   }
   .btn-dark {
     background: var(--color-ink);
@@ -318,6 +302,7 @@
   }
   .btn-sm {
     min-height: 44px;
+    border-radius: 10px;
     padding: 0.55rem 1rem;
     font-size: 0.975rem;
   }
@@ -368,7 +353,7 @@
 
 /* Hero entrance: CSS keyframes that start on first render, timed to the splash. */
 :root {
-  --intro-delay: 1.05s;
+  --intro-delay: 0s;
 }
 html.sp-return {
   --intro-delay: 0.3s;

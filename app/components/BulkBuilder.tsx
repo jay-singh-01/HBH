@@ -131,13 +131,12 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
                 tick();
                 replace(p.lines.map((l) => ({ ref: l.ref, qty: l.qty, note: l.note ?? "" })));
               }}
-              className="tag-card w-56 px-4 pt-8 pb-4 text-left"
+              className="w-56 rounded-2xl bg-white p-4 text-left ring-1 ring-ink/[.08] hover:ring-ink/25"
             >
-              <span className="tag-hole" aria-hidden="true" />
-              <span className="block font-display text-xl leading-tight font-bold">{p.name}</span>
+              <span className="block text-lg leading-tight font-semibold">{p.name}</span>
               <span className="mt-1 block text-sm text-muted">{p.blurb}</span>
-              <span className="mt-3 block font-mono text-[11px] tracking-widest text-muted">
-                {p.lines.length} LINES · {p.lines.reduce((s, l) => s + l.qty, 0)} PCS
+              <span className="mt-3 block text-xs font-semibold text-muted">
+                {p.lines.length} lines · {p.lines.reduce((s, l) => s + l.qty, 0)} pcs
               </span>
             </PressButton>
           ))}
@@ -146,7 +145,7 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
 
       {/* Items */}
       <fieldset>
-        <legend className="mb-3 font-display text-3xl font-bold">{t.bulk.items}</legend>
+        <legend className="mb-3 font-display text-2xl font-bold">{t.bulk.items}</legend>
         {fields.length === 0 && (
           <p className="rounded-2xl border border-dashed border-ink/25 p-5 text-muted">
             {t.bulk.empty}.
@@ -240,7 +239,7 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
 
       {/* Details */}
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-3 font-display text-3xl font-bold">{t.bulk.yourDetails}</legend>
+        <legend className="mb-3 font-display text-2xl font-bold">{t.bulk.yourDetails}</legend>
         <label className="sm:col-span-2">
           <span className="mb-1 block text-sm font-semibold">{t.bulk.shopName}</span>
           <input

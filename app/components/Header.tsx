@@ -11,7 +11,7 @@ import { Sheet } from "./Sheet";
 import { AskButton } from "./AskButton";
 import { priceListMessage } from "~/lib/messages";
 
-/** Floating header: wordmark, the order-list button with a live count, menu. */
+/** Solid sticky header: shop name, main links, the order list with a live count, menu. */
 export function Header() {
   const lines = useOrderList();
   const count = lines.length;
@@ -31,47 +31,42 @@ export function Header() {
     setMenuOpen(false);
   }, [location.pathname]);
 
-  const pill =
-    "flex items-center rounded-full bg-ink/85 text-chalk shadow-lg ring-1 ring-chalk/10 backdrop-blur-md";
-
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 pt-[max(.75rem,env(safe-area-inset-top))]">
-        <div className="wrap flex items-center justify-between gap-3">
-          <Link
-            to="/"
-            className={`${pill} pointer-events-auto h-11 gap-2 pr-4 pl-1.5 font-display text-[1.05rem] font-bold tracking-tight`}
-            aria-label={`${site.brandName}, home`}
-          >
+      <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+        <div className="wrap flex h-16 items-center justify-between gap-3">
+          <Link to="/" className="flex items-center gap-2.5" aria-label={`${site.brandName}, home`}>
             <span
               aria-hidden="true"
-              className="grid size-8 place-items-center rounded-full bg-tag text-[.65rem] font-extrabold tracking-wider text-ink"
+              className="grid size-9 place-items-center rounded-lg bg-ink font-display text-[.8rem] font-bold tracking-wide text-white"
             >
               HB
             </span>
-            {site.brandName}
+            <span className="leading-tight">
+              <span className="block font-display text-[1.15rem] font-bold tracking-tight">
+                {site.brandName}
+              </span>
+              <span className="block text-[.72rem] font-medium text-muted">{t.header.tagline}</span>
+            </span>
           </Link>
-          <nav
-            aria-label="Main"
-            className={`${pill} pointer-events-auto hidden h-11 gap-1 px-2 lg:flex`}
-          >
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {NAV.map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
                 className={({ isActive }) =>
-                  `rounded-full px-3 py-1.5 text-[.95rem] font-medium transition-colors hover:bg-chalk/10 ${isActive ? "bg-chalk/15 text-brass" : ""}`
+                  `rounded-lg px-3 py-2 text-[.95rem] font-medium transition-colors hover:bg-ink/5 ${isActive ? "text-tag-dark" : "text-ink/80"}`
                 }
               >
                 {n.label}
               </NavLink>
             ))}
           </nav>
-          <div className="pointer-events-auto flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setListOpen(true)}
-              className={`${pill} relative h-11 gap-2 px-3.5`}
+              className="relative flex h-11 items-center gap-2 rounded-lg px-2.5 hover:bg-ink/5"
               aria-label={`${t.nav.orderList}, ${count} ${count === 1 ? "item" : "items"}`}
             >
               <span key={swing} className={swing ? "swing inline-block" : "inline-block"}>
@@ -80,8 +75,7 @@ export function Header() {
               <span className="hidden text-[.95rem] font-medium sm:inline">{t.nav.orderList}</span>
               <span
                 key={`c${count}`}
-                className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-sm font-bold tabular-nums ${count ? "bg-tag text-ink" : "bg-chalk/15"}`}
-                style={count ? { animation: "swing .5s var(--ease-snap)" } : undefined}
+                className={`grid h-5 min-w-5 place-items-center rounded-full px-1 text-xs font-bold tabular-nums ${count ? "bg-tag-dark text-white" : "bg-ink/10"}`}
               >
                 {count}
               </span>
@@ -89,7 +83,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className={`${pill} size-11 justify-center lg:hidden`}
+              className="grid size-11 place-items-center rounded-lg hover:bg-ink/5 lg:hidden"
               aria-label={t.nav.menu}
             >
               <MenuIcon />
@@ -104,7 +98,7 @@ export function Header() {
 
       <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} title={t.nav.menu}>
         <nav aria-label="Menu" className="pb-4">
-          <ul className="divide-y divide-dashed divide-ink/20">
+          <ul className="divide-y divide-ink/10">
             {[
               { to: "/", label: t.nav.home },
               ...NAV,
@@ -115,7 +109,7 @@ export function Header() {
                   to={n.to}
                   end
                   className={({ isActive }) =>
-                    `flex items-center justify-between py-3.5 font-display text-3xl font-bold tracking-tight ${isActive ? "text-tag-dark" : ""}`
+                    `flex items-center justify-between py-3.5 font-display text-2xl font-semibold tracking-tight ${isActive ? "text-tag-dark" : ""}`
                   }
                 >
                   {n.label}
