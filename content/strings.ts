@@ -6,9 +6,6 @@
  * Kannada or Hindi and must be checked by a native speaker before launch.
  */
 export const en = {
-  header: {
-    tagline: "Bags · wholesale & retail · Hubballi",
-  },
   nav: {
     home: "Home",
     bags: "Bags",
@@ -72,32 +69,10 @@ export const en = {
     scrollHint: "Scroll to unpack",
     unpacked: "Unpacked: the whole market",
   },
-  home: {
-    kicker: "Bag shop · Durgad Bail, Hubballi",
-    title: "Every bag, under one roof.",
-    sub: "VIP, Skybags, Safari, American Tourister, Wildcraft, Lavie and more. Wholesale and retail in Durgad Bail, Hubballi.",
-    heroTag: (n: number, b: number) => `${n} products · ${b} brands`,
-    browse: "Browse bags",
-    heroPhotos: "A few of the bags we sell",
-    brandsTitle: "Brands we sell",
-    allBrands: "All brands",
-    catsTitle: "Shop by category",
-    catsSub: (n: number) => `${n} products across eleven categories.`,
-    allBags: "See all bags",
-    wallTitle: "Every brand, one wall",
-    wallSub: "A few more of the bags you can order from us. Tap one to see its category.",
-    popularTitle: "Popular right now",
-    popularSub: "A few picks from each category. Add what you like to your order list.",
-    tradeTitle: "Buying for a shop, school or company?",
-    tradeSub:
-      "Send us your list with quantities and we'll reply with wholesale rates. Pick up from the shop, or ask about delivery.",
-    tradeBulk: "Build a bulk order",
-    tradeInfo: "How wholesale works",
-  },
   carousel: {
     kicker: "Baggage carousel",
     title: "Pick a category off the belt",
-    items: (n: number) => (n === 1 ? "1 product" : `${n} products`),
+    items: (n: number) => (n === 1 ? "1 item" : `${n} items`),
     moq: (n: number) => `Min ${n}`,
     swipe: "Swipe the belt",
     scroll: "Keep scrolling to ride the belt. Tap a tag to open it.",
@@ -109,8 +84,8 @@ export const en = {
   },
   brands: {
     kicker: "Brand wall",
-    title: "Brands we sell",
-    sub: "Branded bags alongside our own Hinglaj Select range. Open a brand to see its products.",
+    title: "Brands under one roof",
+    sub: "Branded stock alongside our own Hinglaj Select range.",
     authorised: "Authorised dealer",
     house: "House label",
     covers: "Categories",
@@ -203,10 +178,6 @@ export const en = {
     photoSoon: "Photo coming soon",
     repPhotos: "Representative photos until our own shop photos arrive.",
     caption: (brand: string) => `${brand} · colours may vary, see it in store`,
-    add: "Add",
-    quickView: "Quick view",
-    addedShort: (n: number) => `Added · ${n}`,
-    colourNote: "Colours and stock vary. Ask us what's in the shop today.",
     filters: "Filter",
     brand: "Brand",
     colour: "Colour",

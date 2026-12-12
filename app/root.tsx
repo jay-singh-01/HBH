@@ -14,9 +14,12 @@ import "./styles/app.css";
 import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import { bootScript } from "./motion/tier";
 import { MotionProvider } from "./motion/MotionProvider";
+import { splashCss, splashHtml } from "./components/splash";
 import { Header } from "./components/Header";
 import { BottomBar } from "./components/BottomBar";
 import { Footer } from "./components/Footer";
+import { StitchProgress } from "./components/StitchProgress";
+import { PullToRefresh } from "./components/PullToRefresh";
 import { ServiceWorker } from "./components/ServiceWorker";
 import { t } from "@content/strings";
 import { meta as seoMeta } from "./lib/seo";
@@ -48,11 +51,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#101114" />
         <meta name="color-scheme" content="light" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Hinglaj Bags" />
         {startup.map(([w, h, r]) => (
           <link
@@ -63,20 +66,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
           />
         ))}
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <style dangerouslySetInnerHTML={{ __html: splashCss }} />
         <Meta />
         <Links />
       </head>
       <body>
-        {/* One-time "unzip" splash, pure CSS; hidden on repeat views and reduced motion. */}
-        <div id="sp" aria-hidden="true" suppressHydrationWarning>
-          <div className="sp-half sp-top" />
-          <div className="sp-half sp-bot" />
-          <div className="sp-zip" />
-          <div className="sp-mark">
-            <b>HB</b>
-            <span>Hinglaj Bags</span>
-          </div>
-        </div>
+        <div
+          id="sp"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: splashHtml }}
+          suppressHydrationWarning
+        />
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -95,6 +95,7 @@ export default function App() {
       >
         {t.nav.skip}
       </a>
+      <StitchProgress />
       <Header />
       {/* Keyed by page and update="none": only navigations (exit + enter) animate.
           In-page updates (lazy sections mounting, filters) never start a
@@ -104,6 +105,7 @@ export default function App() {
       </ViewTransition>
       <Footer />
       <BottomBar />
+      <PullToRefresh />
       <ServiceWorker />
     </MotionProvider>
   );
@@ -125,9 +127,9 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
 export function NotFoundBody({ title, body }: { title: string; body: string }) {
   return (
-    <main id="main" className="min-h-[70svh] pt-12 pb-20">
+    <main id="main" className="tex-canvas min-h-[80svh] pt-32 pb-20">
       <div className="wrap">
-        <p className="font-display text-7xl font-bold text-ink/25">404</p>
+        <p className="outline-num text-[9rem] text-ink/70">404</p>
         <h1 className="mt-4 text-5xl">{title}</h1>
         <p className="mt-4 max-w-md text-lg text-muted">{body}</p>
         <Link to="/" className="btn btn-primary mt-8">

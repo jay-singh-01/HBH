@@ -1,103 +1,98 @@
-import { useState } from "react";
 import { categoryBySlug } from "@content/categories";
 import { t } from "@content/strings";
 import type { Item } from "~/lib/catalogue-types";
 import { swatch } from "~/lib/colours";
-import { tintFor } from "~/lib/tints";
+import { itemMessage } from "~/lib/messages";
 import { AddToList } from "./AddToList";
+import { AskButton } from "./AskButton";
 import { Picture } from "./Picture";
 import { RepNote } from "./CategoryPhoto";
-import { QuickView } from "./QuickView";
 
-/**
- * One product: the bag on a soft colour panel (the photo's white background
- * blends away), brand, name, sizes and colours, one Add button.
- */
-export function ItemCard({ item, eager }: { item: Item; eager?: boolean }) {
+/** One catalogue item: picture, caption, chips, quantity + add, ask. */
+export function ItemCard({ item }: { item: Item }) {
   const cat = categoryBySlug(item.category);
-  const brandPhoto = item.img && !item.img.stock;
-  const [open, setOpen] = useState(false);
   return (
-    <article className="group flex h-full flex-col">
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={`${t.item.quickView}: ${item.name}`}
-        aria-haspopup="dialog"
-        className="lift relative isolate block w-full overflow-hidden rounded-2xl bg-chalk-2 text-left"
-        style={brandPhoto ? { background: tintFor(item.category) } : undefined}
-      >
+    <article className="grid grid-cols-[minmax(0,36%)_minmax(0,1fr)] overflow-hidden rounded-[22px] bg-white shadow-[0_1px_0_rgb(16_17_20/.06),0_12px_30px_-18px_rgb(16_17_20/.35)] ring-1 ring-ink/5 sm:flex sm:flex-col">
+      <div className="relative min-w-0">
         {item.img ? (
           <>
             <Picture
-              className={
-                brandPhoto
-                  ? "p-[11%] mix-blend-multiply transition-transform duration-500 ease-[var(--ease-snap)] group-hover:scale-[1.06]"
-                  : ""
-              }
+              className={`h-full w-full sm:h-auto ${item.img.stock ? "" : "bg-white p-1.5 sm:p-0"}`}
               // Brand catalogue photos are product shots on white: show the whole bag.
-              fit={brandPhoto ? "contain" : "cover"}
+              fit={item.img.stock ? "cover" : "contain"}
               img={item.img}
               alt={item.alt}
               art={cat?.art ?? "backpack"}
-              aspect="4 / 5"
-              eager={eager}
-              sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 50vw"
+              aspect="4 / 3"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 40vw"
             />
             {item.img.stock && <RepNote />}
           </>
         ) : (
+          // No photo yet (e.g. a brand row awaiting its catalogue images): a clean
+          // type tile, never another product's photo.
           <div
-            className="flex aspect-[4/5] w-full flex-col items-center justify-center p-3 text-center"
+            className="tex-canvas flex h-full min-h-32 w-full flex-col justify-end bg-chalk-2 p-3 sm:aspect-[4/3] sm:p-4"
             role="img"
             aria-label={`${item.brand} ${item.name}: ${t.item.photoSoon}`}
           >
-            <span className="font-display text-lg font-bold text-ink/70">{item.brand}</span>
-            <span className="mt-1 text-xs text-muted">{t.item.photoSoon}</span>
+            <span className="font-display text-lg leading-none font-bold tracking-tight text-ink/80 sm:text-2xl">
+              {item.brand}
+            </span>
+            <span className="mt-1 text-[11px] text-muted sm:text-xs">{t.item.photoSoon}</span>
           </div>
         )}
-        <span className="absolute top-2.5 left-2.5 rounded-full bg-white/85 px-2 py-0.5 text-[10.5px] font-bold tracking-wider text-ink uppercase backdrop-blur-sm">
-          {item.brand}
+        <span
+          className={`chip absolute top-2 left-2 text-[11px] sm:top-3 sm:left-3 sm:text-[13px] ${item.inStock ? "bg-olive text-chalk" : "bg-chalk/95 text-ink"}`}
+        >
+          {item.inStock ? t.item.inShop : t.item.toOrder}
         </span>
-        {item.inStock && (
-          <span className="chip absolute top-2.5 right-2.5 bg-olive text-[11px] text-white">
-            {t.item.inShop}
+        {cat?.moq && (
+          <span className="chip absolute top-3 right-3 bg-brass text-ink">
+            {t.carousel.moq(cat.moq)}
           </span>
         )}
-      </button>
-      <div className="flex flex-1 flex-col px-0.5 pt-3">
-        <h3 className="line-clamp-2 font-sans text-[.97rem] leading-snug font-semibold tracking-normal sm:text-base">
-          {item.name}
-        </h3>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3.5 sm:gap-3 sm:p-4">
+        <div>
+          <p className="font-mono text-[11px] tracking-widest text-muted uppercase">
+            ref {item.id}
+          </p>
+          <h3 className="mt-1 font-sans text-[1.15rem] leading-tight font-semibold tracking-normal">
+            {item.name}
+          </h3>
+          <p className="mt-1 text-sm text-muted">{t.item.caption(item.brand)}</p>
+        </div>
         {(item.colours.length > 0 || item.sizes.length > 0) && (
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
             {item.colours.length > 0 && (
               <span
                 className="flex items-center gap-1"
                 aria-label={`Colours: ${item.colours.join(", ")}`}
               >
-                {item.colours.slice(0, 5).map((c) => (
+                {item.colours.map((c) => (
                   <span
                     key={c}
                     title={c}
-                    className="size-3 rounded-full ring-1 ring-ink/15"
+                    className="size-4 rounded-full ring-1 ring-ink/15"
                     style={{ background: swatch(c) }}
                   />
                 ))}
               </span>
             )}
-            {item.sizes.length > 0 && <span>{item.sizes.join(" · ")}</span>}
+            {item.sizes.length > 0 && <span className="text-muted">{item.sizes.join(" · ")}</span>}
           </div>
         )}
-        <div className="mt-auto pt-3">
+        <div className="mt-auto space-y-2 pt-1">
           <AddToList
-            compact
             item={{ id: item.id, name: item.name, brand: item.brand, category: item.category }}
+          />
+          <AskButton
+            message={itemMessage(item)}
+            className="inline-flex min-h-11 items-center gap-2 text-[.95rem] font-semibold text-ink underline decoration-dashed underline-offset-4"
           />
         </div>
       </div>
-      {/* Mounted only when opened: 30 hidden dialogs would slow every grid page. */}
-      {open && <QuickView item={item} open onClose={() => setOpen(false)} />}
     </article>
   );
 }

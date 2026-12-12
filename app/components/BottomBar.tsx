@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { t } from "@content/strings";
 import { directionsUrl, telUrl, whatsappUrl } from "~/lib/links";
 import { priceListMessage } from "~/lib/messages";
@@ -78,7 +78,25 @@ export function bottomActions(): Action[] {
 }
 
 export function BottomBar() {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  const [pastHero, setPastHero] = useState(!isHome);
   const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    if (!isHome) {
+      setPastHero(true);
+      return;
+    }
+    setPastHero(false);
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setPastHero(!e!.isIntersecting), {
+      rootMargin: "-40% 0px 0px 0px",
+    });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, [isHome]);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -99,18 +117,18 @@ export function BottomBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const show = !hidden;
+  const show = pastHero && !hidden;
   const actions = bottomActions();
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-transform duration-[320ms] ease-[var(--ease-snap)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(.6rem,env(safe-area-inset-bottom))] transition-transform duration-[320ms] ease-[var(--ease-snap)] lg:hidden"
       style={{ transform: show ? "translateY(0)" : "translateY(130%)" }}
       inert={!show}
     >
-      <ul className="mx-auto grid max-w-md grid-cols-4 gap-1 px-2 py-1.5 text-ink">
+      <ul className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-[22px] bg-ink/92 p-1.5 text-chalk shadow-2xl ring-1 ring-chalk/10 backdrop-blur-md">
         {actions.map((a) => {
-          const cls = `flex h-[54px] flex-col items-center justify-center gap-1 rounded-xl text-[.75rem] leading-none font-semibold transition-transform active:scale-95 ${a.primary ? "text-tag-dark" : "text-ink/75 hover:bg-ink/5"}`;
+          const cls = `flex h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[.78rem] leading-none font-semibold transition-transform active:scale-95 ${a.primary ? "bg-tag text-ink" : "hover:bg-chalk/10"}`;
           const inner = (
             <>
               {a.icon}

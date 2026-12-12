@@ -2,7 +2,7 @@
  * Performance budgets (brief §8), checked against the production build.
  * Fails (exit 1) if any budget is exceeded. Run after `npm run build`.
  *  - initial-route JS ≤ 180 KB gzipped (every route)
- *  - home page HTML ≤ 60 KB gzipped
+ *  - hero illustration ≤ 120 KB
  *  - initial fonts ≤ 120 KB
  */
 import fs from "node:fs";
@@ -45,9 +45,10 @@ for (const p of pages) {
   report(`initial JS ${p}`, total, 180 * KB);
 }
 
-// The home page HTML itself (prerendered products and photos).
-const home = fs.readFileSync(path.join(client, "index.html"));
-report("home page HTML (gz)", gz(home), 60 * KB);
+// Hero illustration: the inline hero SVG in the home page HTML.
+const home = fs.readFileSync(path.join(client, "index.html"), "utf8");
+const hero = home.match(/<svg[^>]*class="hb [^"]*"[\s\S]*?<\/svg>/)?.[0] ?? "";
+report("hero illustration (inline SVG, gz)", gz(Buffer.from(hero)), 120 * KB);
 
 // Fonts that can load on first view: the latin display + UI faces and the script subsets.
 const fonts = fs

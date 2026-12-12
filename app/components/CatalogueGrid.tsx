@@ -2,21 +2,19 @@ import { useMemo, useState } from "react";
 import { t } from "@content/strings";
 import type { Item } from "~/lib/catalogue-types";
 import { swatch } from "~/lib/colours";
-import { categoryBySlug } from "@content/categories";
 import { ItemCard } from "./ItemCard";
 
-type Facet = "category" | "brand" | "colour" | "size";
+type Facet = "brand" | "colour" | "size";
 
 /** Catalogue grid filterable by brand, colour and size. */
 export function CatalogueGrid({
   items,
-  facets = ["brand", "size"],
+  facets = ["brand", "colour", "size"],
 }: {
   items: Item[];
   facets?: Facet[];
 }) {
   const [sel, setSel] = useState<Record<Facet, string | null>>({
-    category: null,
     brand: null,
     colour: null,
     size: null,
@@ -24,7 +22,6 @@ export function CatalogueGrid({
   const options = useMemo(() => {
     const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
     return {
-      category: [...new Set(items.map((i) => i.category))],
       brand: uniq(items.map((i) => i.brand)),
       colour: uniq(items.flatMap((i) => i.colours)),
       size: uniq(items.flatMap((i) => i.sizes)),
@@ -32,13 +29,11 @@ export function CatalogueGrid({
   }, [items]);
   const shown = items.filter(
     (i) =>
-      (!sel.category || i.category === sel.category) &&
       (!sel.brand || i.brand === sel.brand) &&
       (!sel.colour || i.colours.includes(sel.colour)) &&
       (!sel.size || i.sizes.includes(sel.size)),
   );
   const label: Record<Facet, string> = {
-    category: "Type",
     brand: t.item.brand,
     colour: t.item.colour,
     size: t.item.size,
@@ -52,7 +47,7 @@ export function CatalogueGrid({
           .filter((f) => options[f].length > 1)
           .map((f) => (
             <div key={f} className="flex items-center gap-3">
-              <span className="w-14 shrink-0 text-sm font-semibold text-muted">{label[f]}</span>
+              <span className="w-16 shrink-0 text-sm font-semibold text-muted">{label[f]}</span>
               <div className="scroller-x -mr-5 gap-2 pr-5">
                 {[null, ...options[f]].map((o) => {
                   const on = sel[f] === o;
@@ -62,7 +57,7 @@ export function CatalogueGrid({
                       type="button"
                       aria-pressed={on}
                       onClick={() => setSel((s) => ({ ...s, [f]: o }))}
-                      className={`flex min-h-11 items-center gap-2 rounded-lg px-3.5 text-[.95rem] font-medium whitespace-nowrap ring-1 transition-colors ${on ? "bg-ink text-white ring-ink" : "bg-white ring-ink/15 hover:ring-ink/40"}`}
+                      className={`flex min-h-11 items-center gap-2 rounded-full px-4 text-[.95rem] font-medium whitespace-nowrap ring-1 transition-colors ${on ? "bg-ink text-chalk ring-ink" : "bg-white ring-ink/15 hover:ring-ink/40"}`}
                     >
                       {f === "colour" && o && (
                         <span
@@ -70,11 +65,7 @@ export function CatalogueGrid({
                           style={{ background: swatch(o) }}
                         />
                       )}
-                      {o === null
-                        ? t.item.all
-                        : f === "category"
-                          ? (categoryBySlug(o)?.name ?? o)
-                          : o}
+                      {o ?? t.item.all}
                     </button>
                   );
                 })}
@@ -82,24 +73,25 @@ export function CatalogueGrid({
             </div>
           ))}
       </div>
-      <p className="mt-4 text-sm text-muted" aria-live="polite">
-        {shown.length} {shown.length === 1 ? "product" : "products"}
-        {active ? ` of ${items.length}` : ""}
+      <p className="mt-5 text-sm text-muted" aria-live="polite">
+        {shown.length} of {items.length}
         {active && (
           <button
             type="button"
             className="ml-3 underline underline-offset-4"
-            onClick={() => setSel({ category: null, brand: null, colour: null, size: null })}
+            onClick={() => setSel({ brand: null, colour: null, size: null })}
           >
             {t.item.reset}
           </button>
         )}
       </p>
       {shown.length ? (
-        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-          {shown.map((i, n) => (
-            <li key={i.id}>
-              <ItemCard item={i} eager={n < 2} />
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((i) => (
+            <li key={i.id} className="flex">
+              <div className="w-full">
+                <ItemCard item={i} />
+              </div>
             </li>
           ))}
         </ul>

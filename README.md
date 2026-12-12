@@ -27,14 +27,14 @@ Open the address it prints (usually http://localhost:5173). Pages reload as you 
 | `npm run preview`                                       | Serves the production build at http://localhost:4173                                                        |
 | `npm run typecheck` / `npm run lint` / `npm run format` | Checks and formatting                                                                                       |
 | `npm test`                                              | Unit tests + Playwright smoke tests on a phone viewport (run `npm run build` first)                         |
-| `npm run budgets`                                       | Checks JS, font and home-page sizes against the performance budgets (after a build)                         |
+| `npm run budgets`                                       | Checks JS, font and hero sizes against the performance budgets (after a build)                              |
 | `npm run screenshots`                                   | Phone screenshots of every page into `screenshots/` (with `npm run preview` running)                        |
 | `npm run images`                                        | Re-processes photos in `content/photos/`                                                                    |
 | `npm run import:catalogue`                              | Turns catalogue files into catalogue rows (see below)                                                       |
 | `npm run catalogue:brands`                              | Refreshes branded items, photos and videos from the brands' own online catalogues (see below)               |
 | `npm run icons`                                         | Regenerates app icons and splash screens                                                                    |
 
-**Test switches** (add them to any URL): `?tier=a`, `?tier=b` or `?tier=c` forces the full, lighter or static motion level.
+**Test switches** (add them to any URL): `?nosplash` skips the opening zip; `?tier=a`, `?tier=b` or `?tier=c` forces the full, lighter or static motion level.
 
 ---
 
@@ -50,6 +50,7 @@ Everything a shop owner would change lives in **`content/`**. You never need to 
 | `content/catalogue.csv` | Every item shown on the site (open it in Excel or Google Sheets)                    |
 | `content/bulk.ts`       | The bulk-order presets ("School order", etc.)                                       |
 | `content/seasons.ts`    | Seasonal themes and their dates                                                     |
+| `content/quiz.ts`       | The "Find your bag" questions and budget bands                                      |
 | `content/wholesale.ts`  | How wholesale works, and trade terms (payment modes etc.)                           |
 | `content/strings.ts`    | Every sentence on the site, including the Kannada and Hindi lines                   |
 | `content/images.json`   | Photo slots: alt text and credits                                                   |
@@ -117,8 +118,8 @@ Files under `assets/`, `fonts/` and `img/` have content hashes in their names an
 ```
 app/
   routes/       one file per page (+ og images, sitemap, robots)
-  scenes/       product videos (reels) and the full-screen video feed
-  components/   shared UI (header, bottom bar, product and category cards, order list, bulk builder, …)
+  scenes/       the home page scenes (hero, carousel, reels, quiz, …) and their GSAP timelines
+  components/   shared UI (header, bottom bar, order list, bulk builder, bag illustrations, …)
   motion/       device tiers, motion tokens, lazy GSAP loader
   lib/          links, hours, order list store, messages, SEO, catalogue loading
   styles/       app.css (Tailwind theme, textures, scroll-driven animations)

@@ -4,7 +4,7 @@ import { t } from "@content/strings";
 import { allItems, brandShowcase } from "~/lib/catalogue.server";
 import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
 import { PageHeader } from "~/components/PageHeader";
-import { BrandCard } from "~/components/Brands";
+import { BrandMarquee, BrandCard } from "~/components/Brands";
 import { JsonLd } from "~/components/JsonLd";
 
 export function loader() {
@@ -27,11 +27,13 @@ export default function Brands({ loaderData }: Route.ComponentProps) {
     <main id="main">
       <JsonLd data={breadcrumbJsonLd([{ name: "Brands", path: "/brands" }])} />
       <PageHeader
+        kicker={t.brands.kicker}
         title={t.brands.title}
         sub={t.brands.sub}
         crumbs={[{ name: "Brands", path: "/brands" }]}
       />
-      <section className="py-8 md:py-12">
+      <BrandMarquee />
+      <section className="tex-canvas py-12">
         <ul className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {suppliers.map((s) => (
             <li key={s.id}>
