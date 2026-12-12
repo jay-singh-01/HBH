@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { site } from "@content/site";
 import { store } from "@content/store";
-import { fullAddress, hoursSummary } from "~/lib/seo";
+import { fullAddress, closedNote } from "~/lib/seo";
 import { directionsUrl, telUrl } from "~/lib/links";
 import { NAV } from "./Header";
 
@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <p className="font-bold">{site.brandName}</p>
           <p className="mt-1 text-muted">{fullAddress}</p>
-          <p className="mt-1 text-muted">{hoursSummary}.</p>
+          <p className="mt-1 text-muted">9 AM to 9 PM. {closedNote}.</p>
           {store.phone && (
             <p className="mt-1">
               <a href={telUrl!} className="link">

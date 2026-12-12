@@ -1,6 +1,6 @@
 import { site } from "@content/site";
 import { store } from "@content/store";
-import { closedDays, formatTime, WEEK } from "./hours";
+import { closedDays, WEEK } from "./hours";
 import { mapsPlaceUrl } from "./links";
 
 export const SITE_URL: string = import.meta.env.SITE_URL ?? "http://localhost:5173";
@@ -109,14 +109,3 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
 }
 
 export const closedNote = closedDays.length ? `Closed ${closedDays.join(", ")}` : "";
-
-/** "9 AM to 9 PM, closed on Wednesday", from the hours in content/store.ts. */
-export const hoursSummary = (() => {
-  const open = WEEK.map((d) => store.hours[d]).filter(Boolean);
-  const first = open[0];
-  const same = first && open.every((h) => h!.open === first.open && h!.close === first.close);
-  const span = same ? `${formatTime(first.open)} to ${formatTime(first.close)}` : "See the hours";
-  return closedDays.length
-    ? `${span}, closed on ${closedDays.join(" and ")}`
-    : `${span}, every day`;
-})();
