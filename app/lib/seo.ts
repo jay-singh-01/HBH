@@ -18,7 +18,7 @@ interface MetaInput {
 }
 
 /** Per-route title, description, canonical, Open Graph and Twitter tags. */
-export function meta({ title, description, path, image = "/og/default.jpg", noindex }: MetaInput) {
+export function meta({ title, description, path, image = "/og.jpg", noindex }: MetaInput) {
   const url = absolute(path);
   const img = absolute(image);
   return [
@@ -71,7 +71,7 @@ export function storeJsonLd() {
     "@id": absolute("/#store"),
     name: store.name,
     url: absolute("/"),
-    image: [absolute("/og/default.jpg")],
+    image: [absolute("/og.jpg")],
     address: {
       "@type": "PostalAddress",
       streetAddress: store.address.street,

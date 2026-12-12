@@ -1,79 +1,58 @@
 import { data } from "react-router";
 import type { Route } from "./+types/brand";
-import { supplierById } from "@content/suppliers";
-import { site } from "@content/site";
-import { t } from "@content/strings";
+import { suppliers } from "@content/suppliers";
+import { categories } from "@content/categories";
 import { itemsForSupplier } from "~/lib/catalogue.server";
 import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
-import { ShareButton } from "~/components/ShareButton";
-import { PageHeader } from "~/components/PageHeader";
-import { CatalogueGrid } from "~/components/CatalogueGrid";
 import { JsonLd } from "~/components/JsonLd";
+import { PageTitle } from "~/components/PageTitle";
+import { ItemGrid } from "~/components/ItemCard";
+import { ContactButtons } from "~/components/ContactButtons";
 
 export function loader({ params }: Route.LoaderArgs) {
-  const s = supplierById(params.brand);
+  const s = suppliers.find((x) => x.id === params.brand && !x.house);
   if (!s) throw data("Not found", { status: 404 });
-  const items = itemsForSupplier(s.id);
-  return { id: s.id, items };
+  return { id: s.id, items: itemsForSupplier(s.id) };
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
-  const s = loaderData && supplierById(loaderData.id);
-  if (!s) return [{ title: "Not found | Hinglaj Bags" }];
+  const s = loaderData && suppliers.find((x) => x.id === loaderData.id);
+  if (!s) return [{ title: "Page not found | Hinglaj Bags" }];
   return seo({
     title: `${s.name} bags in Hubballi | Hinglaj Bags`,
-    description: `${s.knownFor}. ${s.house ? "Our own range" : `${s.brands.join(", ")}`} at Hinglaj Bags, Durgad Bail, Hubballi. Rates on WhatsApp.`,
+    description: `${s.brands.join(", ")} bags at Hinglaj Bags, Durgad Bail, Hubballi. ${s.story}`,
     path: `/brands/${s.id}`,
-    image: `/og/brands-${s.id}.jpg`,
   });
 };
 
-export default function BrandPage({ loaderData }: Route.ComponentProps) {
-  const s = supplierById(loaderData.id)!;
-  const authorised = site.authorisedDealerFor.includes(s.id);
+export default function Brand({ loaderData }: Route.ComponentProps) {
+  const s = suppliers.find((x) => x.id === loaderData.id)!;
+  const groups = categories
+    .map((c) => ({ c, items: loaderData.items.filter((i) => i.category === c.slug) }))
+    .filter((g) => g.items.length);
   return (
-    <main id="main">
+    <main id="main" className="wrap">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Brands", path: "/brands" },
           { name: s.name, path: `/brands/${s.id}` },
         ])}
       />
-      <PageHeader
-        kicker={s.house ? t.brands.house : s.company}
-        title={s.name}
-        sub={<p>{s.story}</p>}
-        crumbs={[
-          { name: "Brands", path: "/brands" },
-          { name: s.name, path: `/brands/${s.id}` },
-        ]}
-      >
-        <div className="mt-6 flex flex-wrap gap-2">
-          {authorised && <span className="chip bg-brass text-ink">{t.brands.authorised}</span>}
-          {s.brands.length > 1 &&
-            s.brands.map((b) => (
-              <span key={b} className="chip bg-ink/[.06]">
-                {b}
-              </span>
-            ))}
-        </div>
-        <div className="mt-5">
-          <ShareButton
-            title={`${s.name} at Hinglaj Bags, Hubballi`}
-            className="btn btn-sm btn-ghost"
-          />
-        </div>
-      </PageHeader>
-      <section className="py-6 md:py-8">
-        <div className="wrap">
-          <h2 className="sr-only">{t.brands.catalogue}</h2>
-          <CatalogueGrid
-            items={loaderData.items}
-            facets={s.brands.length > 1 ? ["category", "brand", "size"] : ["category", "size"]}
-          />
-          <p className="mt-4 text-sm text-muted">{t.item.colourNote}</p>
-        </div>
-      </section>
+      <PageTitle crumbs={[{ to: "/brands", label: "Brands" }]} title={s.brands.join(", ")}>
+        {s.story}
+      </PageTitle>
+      {groups.map((g, n) => (
+        <section key={g.c.slug} className="mb-10">
+          <h2 className="mb-4 text-xl">{g.c.name}</h2>
+          <ItemGrid items={g.items} eagerFirst={n === 0 ? 2 : 0} />
+        </section>
+      ))}
+      <p className="text-sm text-muted">
+        Photos and product names from the {s.name} catalogue. Ask us which models are at the shop.
+      </p>
+      <div className="mt-6">
+        <ContactButtons />
+      </div>
     </main>
   );
 }

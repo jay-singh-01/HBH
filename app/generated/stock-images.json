@@ -1,408 +1,335 @@
 {
   "college-1": {
     "base": "/img/stock/college-1",
-    "width": 1440,
-    "height": 960,
+    "width": 800,
+    "height": 534,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAsAA4BaJQBOgCHXTkQAAP736l5mh50U/rbCZ+NrrRTs0pCUF7AIDGcypfTyAAA="
+      400,
+      800
+    ]
   },
   "college-2": {
     "base": "/img/stock/college-2",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoQABgAPu1kqU2ppaQiMAgBMB2JYwCw7BjSOyXRAgRtVEUAAP6gv3t4hejfxyZ3VAUqG00CGmoQ4ZITse4/m9f4yMbQbXkOdXj6zsgAAAA="
+      400,
+      800
+    ]
   },
   "college-3": {
     "base": "/img/stock/college-3",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoQABgAPu1Ct1apoqakGAEwHYlpAABc2m2aHIOraTVgAP7vuJacf4G3Lnp7/DKmt5w2VYIboIu6UmNcbmCQDS9Jo1TpZgAA"
+      400,
+      800
+    ]
   },
   "college-4": {
     "base": "/img/stock/college-4",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQBACdASoQABgAPu1kqk2ppaQiMAgBMB2JZwDLLCHgDENcgEWOipWYAAD+9BvnU8pPQjtjPr19YQKKjeAAAA=="
+      400,
+      800
+    ]
   },
   "college-5": {
     "base": "/img/stock/college-5",
-    "width": 768,
-    "height": 1151,
+    "width": 800,
+    "height": 1199,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoQABgAPu1krU6ppaSiMAgBMB2JQAALffqmpv4VRQuRcoUAAP7tTo6PkK60SG6+irC41L4Uy7uREoW9j+V0OZTVX3xmnPiVVWSX6Rjt+PuI4cJXAAA="
+      400,
+      800
+    ]
   },
   "corporate-1": {
     "base": "/img/stock/corporate-1",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoQABgAPu1mqk2ppaQiMAgBMB2JQBOgDSvhJEsn9iOHTmuMAP737yAX7TPsclLVfi/CMoK6Fmo7ZTj0S8QSWqKmcBhflTTla2ng2ZtQ/HgAAA=="
+      400,
+      800
+    ]
   },
   "corporate-2": {
     "base": "/img/stock/corporate-2",
-    "width": 768,
-    "height": 1367,
+    "width": 800,
+    "height": 1424,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwBACdASoQAB0APu1kq04ppaQiMAgBMB2JQBOl6jcABRzg+kSA73XzNi/MAAD+5B7BbqMdSokgR8qImsunky2pncXkGquVPvVuyEmIzR8OZMtcyNQQBSH2vYRe3rz8qAA="
+      400,
+      800
+    ]
   },
   "duffel-1": {
     "base": "/img/stock/duffel-1",
-    "width": 1440,
-    "height": 960,
+    "width": 800,
+    "height": 534,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAsAA4BaJYgCdADwSJ/MAAD+TBdka+tIRvEFL4lp7ITScyVZph5p72GRkUE12oAAAA=="
+      400,
+      800
+    ]
   },
   "handbag-1": {
     "base": "/img/stock/handbag-1",
-    "width": 1080,
-    "height": 1373,
+    "width": 800,
+    "height": 1017,
     "widths": [
-      480,
-      768,
-      1080
-    ],
-    "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JaAC7ACBjuc9Kvl3HCOAA/qXsGgR82SQzqUieuujZ0I5M2FLE3PP6UVu70XcOyx9cHhEigvYPN48ozjeqwiDprf89qawA"
+      400,
+      800
+    ]
   },
   "handbag-10": {
     "base": "/img/stock/handbag-10",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoQABgAPu1iqk2ppaQiMAgBMB2JaACdL1AB0aUx0iPc6M7ITkcAAP60xCVScGQzEjBDytvYl+8g5J68dSWnE3mK8yKb24ZId2yKanTwxzMtVrOdZXsc/hxOWrQAAA=="
+      400,
+      800
+    ]
   },
   "handbag-2": {
     "base": "/img/stock/handbag-2",
-    "width": 1440,
-    "height": 960,
+    "width": 800,
+    "height": 534,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAsAA4BaJZQAAudGQYzAAP7zfbRFAD0020VUGDDcYW5FAAA="
+      400,
+      800
+    ]
   },
   "handbag-3": {
     "base": "/img/stock/handbag-3",
-    "width": 1080,
-    "height": 1259,
+    "width": 800,
+    "height": 933,
     "widths": [
-      480,
-      768,
-      1080
-    ],
-    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoQABMAPu1kqk2ppaQiMAgBMB2JZAABHus7ATst9RsgAP79KnCt6A54aFPIi5gKuCLtxfZK/JOHsv9WXbG6aB8NjKPISws/AjAAAA=="
+      400,
+      800
+    ]
   },
   "handbag-4": {
     "base": "/img/stock/handbag-4",
-    "width": 1080,
-    "height": 1440,
+    "width": 800,
+    "height": 1067,
     "widths": [
-      480,
-      768,
-      1080
-    ],
-    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoQABUAPu1iqk2ppaQiMAgBMB2JZACdMoADZnyUlxuM5TAA/dpDdS16cBkS7LbZbF1e8ztoP5I+2FLUofCyEQumIa+XfIWoYyOs+0TCjCJsDOPBSDmgAA=="
+      400,
+      800
+    ]
   },
   "handbag-5": {
     "base": "/img/stock/handbag-5",
-    "width": 1080,
-    "height": 1353,
+    "width": 800,
+    "height": 1002,
     "widths": [
-      480,
-      768,
-      1080
-    ],
-    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoQABQALrV2u12jqampiYC0S1AF2AId8TfDEzonvAETAAD+5ygjvpDzy1kRBKFIPWds7DBT5N0UD1LWEpiWvxbhUxTDp8/AKIAAAA=="
+      400,
+      800
+    ]
   },
   "handbag-6": {
     "base": "/img/stock/handbag-6",
-    "width": 1080,
-    "height": 1433,
+    "width": 800,
+    "height": 1061,
     "widths": [
-      480,
-      768,
-      1080
-    ],
-    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoQABUAPu1krU6ppaSiMAgBMB2JbACdACHYOMeosNovcsQA/vEvgNGuGVSf0tYn+R8iXwvJ39kqCz3i0GbWLfpndYmk0hKuZcbFjVW5lBXT2jUHlMLOUi+AAAA="
+      400,
+      800
+    ]
   },
   "handbag-7": {
     "base": "/img/stock/handbag-7",
-    "width": 1440,
-    "height": 960,
+    "width": 800,
+    "height": 534,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAsAA4BaJYwC7ACimqAA/pjkGMVp9mnO1lrdJYgTi3nBcdIidhPlgAA="
+      400,
+      800
+    ]
   },
   "handbag-8": {
     "base": "/img/stock/handbag-8",
-    "width": 1080,
-    "height": 1440,
+    "width": 800,
+    "height": 1067,
     "widths": [
-      480,
-      768,
-      1080
-    ],
-    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYwDCgCHYfBp/EzXgAP70IB823FLXt6ZhfBV56dZMvG9vR7xk9GzGyMdPuok+q3DU74AA"
+      400,
+      800
+    ]
   },
   "handbag-9": {
     "base": "/img/stock/handbag-9",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoQABgAPu1orU2ppqSiMAgBMB2JZQCsACHfu0mLp46I6sAA/sN3uuSovRCEZxALzQTpKP4MUWURLdg6bZpL754AAAA="
+      400,
+      800
+    ]
   },
   "kids-1": {
     "base": "/img/stock/kids-1",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAwCdASoQABgAPu1orU6ppiSiMAgBMB2JYwCdACICimR83Ey9hAxgAP4nrrqI/k30trik3jLsXHACPR6a2eRkEhZn+Zt6rJRlLhIAAAA="
+      400,
+      800
+    ]
   },
   "kids-2": {
     "base": "/img/stock/kids-2",
-    "width": 768,
-    "height": 1151,
+    "width": 800,
+    "height": 1199,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoQABgAPu1Ct1apoqakGAEwHYlAF+cEO/H+xd1sKKASQ7AAAP7nFuE3jpoIR+kr+10ijQH9I50FsUQSR46/rVAcJX9XYywycemgAA=="
+      400,
+      800
+    ]
   },
   "office-1": {
     "base": "/img/stock/office-1",
-    "width": 768,
-    "height": 1155,
+    "width": 800,
+    "height": 1203,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQBACdASoQABgAPu1iqk4ppaQiMAgBMB2JQBOmUABp1+X+r4WWzKLBQAD+FAkDpErJivSSeIesM2Uy33RJjMTfbpJmM7tvOMT4+enwAAA="
+      400,
+      800
+    ]
   },
   "office-2": {
     "base": "/img/stock/office-2",
-    "width": 1440,
-    "height": 858,
+    "width": 800,
+    "height": 476,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAQCdASoQAAoAA4BaJYwCdADrWIAA/tYj56+X/H/3UnNJ0jOgCFZBvgp1ItK5Sc5+R4yFXK3sAAAA"
+      400,
+      800
+    ]
   },
   "office-3": {
     "base": "/img/stock/office-3",
-    "width": 768,
-    "height": 1151,
+    "width": 800,
+    "height": 1199,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAgCdASoQABgAA4BaJZwAAud/80kzSi2WPuwA/vaKRwU2ot3W4hRIKsKDwLGRs2FKj66D7LCF4IiYAAA="
+      400,
+      800
+    ]
   },
   "office-4": {
     "base": "/img/stock/office-4",
-    "width": 1440,
-    "height": 900,
+    "width": 800,
+    "height": 500,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACwAQCdASoQAAoAA4BaJZQAAo2McgegAP7hP9c0sMHY6WKBHOgEP6fGvoZhvsqD9F/DyAAA"
+      400,
+      800
+    ]
   },
   "office-5": {
     "base": "/img/stock/office-5",
-    "width": 1440,
-    "height": 961,
+    "width": 800,
+    "height": 534,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAAAQAgCdASoQAAsAA4BaJZQC7AD0kGkx42oAAP7zJTklrNpHjJgXQIVzOmn/5iAA"
+      400,
+      800
+    ]
   },
   "school-1": {
     "base": "/img/stock/school-1",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAwCdASoQABgAPu1mq04ppaQiMAgBMB2JZwAAW9plj/B3WnmAH/IAAP7TGsG0Woo5SoKkaQA/qom3yitQ9Tshs8VMAb3ftAAAAA=="
+      400,
+      800
+    ]
   },
   "school-2": {
     "base": "/img/stock/school-2",
-    "width": 1440,
-    "height": 1440,
+    "width": 800,
+    "height": 800,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQABAAA4BaJaQAAekq+EUAAP7v8y2vkrMubxdkDCvFswM37QAcuG5RXVRLWRAWwAA="
+      400,
+      800
+    ]
   },
   "school-3": {
     "base": "/img/stock/school-3",
-    "width": 1080,
-    "height": 1350,
+    "width": 800,
+    "height": 1000,
     "widths": [
-      480,
-      768,
-      1080
-    ],
-    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoQABQAPu1mq04ppaQiMAgBMB2JaQAANhMXSLji6xgAAADIwASYofInuspUIoAsB5QFgizK6kPCkagg1yGObtBYBQAAAA=="
+      400,
+      800
+    ]
   },
   "sports-1": {
     "base": "/img/stock/sports-1",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoQABgAPu1Ct1apoqakGAEwHYlkAJ0AX3LKTZWguR/xnlAA/vWhV4qlEDub1Ed+/DT6iDSk6RPsnG1VHJvd2PlyKNdztuCOGxvPhlDqajiBTp4B4XXQAA=="
+      400,
+      800
+    ]
   },
   "sports-2": {
     "base": "/img/stock/sports-2",
-    "width": 1440,
-    "height": 957,
+    "width": 800,
+    "height": 532,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAgCdASoQAAsAA4BaJagC7H8AGCa/MOwgAP7I/g7VPNMj7iJs/Qq9Wl/Cvdto3mx7L693hMgAAA=="
+      400,
+      800
+    ]
   },
   "sports-3": {
     "base": "/img/stock/sports-3",
-    "width": 1440,
-    "height": 961,
+    "width": 800,
+    "height": 534,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAgCdASoQAAsAA4BaJZgC7AEO9EG48tIAAP3juKKMZBxbfv6CQu+ushsQ8ENViHR2Ba+jRgAAAA=="
+      400,
+      800
+    ]
   },
   "sports-4": {
     "base": "/img/stock/sports-4",
-    "width": 1080,
-    "height": 1464,
+    "width": 800,
+    "height": 1085,
     "widths": [
-      480,
-      768,
-      1080
-    ],
-    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAwCdASoQABYAPu1iqU2ppaOiMAgBMB2JQBUeg9jMfYttPw/RgAD9zy41AJM/ks3ngk5VInLbUcSCCGfnQ3nlO96WbZuAAAA="
+      400,
+      800
+    ]
   },
   "sports-5": {
     "base": "/img/stock/sports-5",
-    "width": 1440,
-    "height": 960,
+    "width": 800,
+    "height": 534,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoQAAsAA4BaJZQC7ADuOLxYgAD+5THuBqvGudUi2J9fveWNrh5oAA=="
+      400,
+      800
+    ]
   },
   "travel-1": {
     "base": "/img/stock/travel-1",
-    "width": 1440,
-    "height": 960,
+    "width": 800,
+    "height": 534,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoQAAsAA4BaJZQAAtjH+OhAAP6x9sXTQldgh/xCepB6r5E3DwP6eV7hD0IAAA=="
+      400,
+      800
+    ]
   },
   "trolley-1": {
     "base": "/img/stock/trolley-1",
-    "width": 1440,
-    "height": 960,
+    "width": 800,
+    "height": 534,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAsAA4BaJYgCsADFc5ft5YAA/mww8ODF/aqAA7KoNM5HReorSsYvdFQ0b2sxOOlZ6zmW8AA="
+      400,
+      800
+    ]
   },
   "wallet-1": {
     "base": "/img/stock/wallet-1",
-    "width": 1440,
-    "height": 1152,
+    "width": 800,
+    "height": 640,
     "widths": [
-      480,
-      768,
-      1080,
-      1440
-    ],
-    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoQAA0AA4BaJZwAAueDptyfgAD+9XLVx0OzEkg+pRlPlkRaMBAAAA=="
+      400,
+      800
+    ]
   },
   "wallet-2": {
     "base": "/img/stock/wallet-2",
-    "width": 768,
-    "height": 1152,
+    "width": 800,
+    "height": 1200,
     "widths": [
-      480,
-      768
-    ],
-    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoQABgAPu1Ct1apoqakGAEwHYlnAMiYId+Pg79FF7vlBST4AP7w0TfA0IXkiK/XRzwcKdSzfr1fYocUSON4GR5IAAA="
+      400,
+      800
+    ]
   }
 }

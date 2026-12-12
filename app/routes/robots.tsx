@@ -4,8 +4,6 @@ import { absolute } from "~/lib/seo";
 export function loader() {
   const body = `User-agent: *
 Allow: /
-Disallow: /order-list
-Disallow: /offline
 
 Sitemap: ${absolute("/sitemap.xml")}
 `;

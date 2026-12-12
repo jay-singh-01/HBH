@@ -1,133 +1,165 @@
 /**
- * Image pipeline (sharp). For every image it finds, writes AVIF + WebP + JPEG
- * at 480/768/1080/1440 widths (never upscaling) plus a tiny blur placeholder,
- * into public/img/, and records the results in app/generated/*.json for the
- * <Picture> component.
+ * Image pipeline (sharp). Resizes every source photo to WebP at 400 and 800 px
+ * wide (never upscaling) into public/img/<group>/<name>-<w>.webp and records
+ * the results in app/generated/*.json.
  *
  * Sources:
  *  - content/photos/<slot>.(jpg|jpeg|png|webp) for the slots in content/images.json
- *  - content/photos/stock/*.jpg (representative stock photos, see sources.json)
+ *  - content/photos/stock/*.(jpg|jpeg|png|webp)
  *  - the `image` column of content/catalogue.csv (paths relative to content/);
- *    rows pointing at photos/stock/… reuse the stock output instead of
- *    re-encoding the same photo per item
+ *    rows pointing at photos/stock/... reuse the stock output
  *
- * Incremental: unchanged sources are skipped. Run: npm run images
+ * Unchanged sources are skipped. Files in public/img that no source produces
+ * any more are deleted. Run: npm run images
  */
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import sharp from "sharp";
-import { parseCSV } from "../app/lib/csv.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
-const WIDTHS = [480, 768, 1080, 1440];
+const WIDTHS = [400, 800];
+const QUALITY = 72;
+const CONCURRENCY = 4;
+const CACHE_VERSION = 2;
 const quiet = process.argv.includes("--quiet");
 const log = (...a) => !quiet && console.log(...a);
 
 const outImg = path.join(root, "public/img");
 const genDir = path.join(root, "app/generated");
-fs.mkdirSync(genDir, { recursive: true });
-
 const cachePath = path.join(root, ".cache/images.json");
-const cache = fs.existsSync(cachePath) ? JSON.parse(fs.readFileSync(cachePath, "utf8")) : {};
-const hashFile = (f) => crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex");
 
-/** Process one image into public/img/<group>/<name>-<w>.<ext>. */
+let cache = {};
+if (fs.existsSync(cachePath)) {
+  const saved = JSON.parse(fs.readFileSync(cachePath, "utf8"));
+  if (saved.version === CACHE_VERSION) cache = saved.entries;
+}
+const hashFile = (f) => crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex");
+const expected = new Set();
+
+/** Resize one image into public/img/<group>/<name>-<w>.webp. */
 async function processImage(src, group, name) {
-  const base = `/img/${group}/${name}`;
+  const key = `${group}/${name}`;
   const dir = path.join(outImg, group);
   const hash = hashFile(src);
-  const key = `${group}/${name}`;
   const cached = cache[key];
   if (
-    cached &&
-    cached.hash === hash &&
-    fs.existsSync(path.join(dir, `${name}-${cached.info.widths[0]}.jpg`))
+    cached?.hash === hash &&
+    cached.info.widths.every((w) => fs.existsSync(path.join(dir, `${name}-${w}.webp`)))
   ) {
+    cached.info.widths.forEach((w) => expected.add(path.join(dir, `${name}-${w}.webp`)));
     return cached.info;
   }
+
   fs.mkdirSync(dir, { recursive: true });
-  const img = sharp(src, { failOn: "none" }).rotate();
-  const meta = await img.metadata();
-  const srcW = meta.autoOrient?.width ?? meta.width ?? 1440;
-  const srcH = meta.autoOrient?.height ?? meta.height ?? 1080;
+  const meta = await sharp(src, { failOn: "none" }).metadata();
+  const srcW = meta.autoOrient?.width ?? meta.width;
+  const srcH = meta.autoOrient?.height ?? meta.height;
   const widths = WIDTHS.filter((w) => w <= srcW);
   if (!widths.length) widths.push(srcW);
+
   for (const w of widths) {
-    const resized = sharp(src, { failOn: "none" })
+    const file = path.join(dir, `${name}-${w}.webp`);
+    await sharp(src, { failOn: "none" })
       .rotate()
-      .resize({ width: w, withoutEnlargement: true });
-    await Promise.all([
-      resized
-        .clone()
-        .avif({ quality: 50, effort: 4 })
-        .toFile(path.join(dir, `${name}-${w}.avif`)),
-      resized
-        .clone()
-        .webp({ quality: 72 })
-        .toFile(path.join(dir, `${name}-${w}.webp`)),
-      resized
-        .clone()
-        .jpeg({ quality: 76, mozjpeg: true })
-        .toFile(path.join(dir, `${name}-${w}.jpg`)),
-    ]);
+      .resize({ width: w, withoutEnlargement: true })
+      .webp({ quality: QUALITY })
+      .toFile(file);
+    expected.add(file);
   }
-  const blurBuf = await sharp(src, { failOn: "none" })
-    .rotate()
-    .resize(16)
-    .blur(1.2)
-    .webp({ quality: 40 })
-    .toBuffer();
-  const maxW = widths.at(-1);
+
+  const width = widths.at(-1);
   const info = {
-    base,
-    width: maxW,
-    height: Math.round((srcH / srcW) * maxW),
+    base: `/img/${group}/${name}`,
+    width,
+    height: Math.round((srcH / srcW) * width),
     widths,
-    blur: `data:image/webp;base64,${blurBuf.toString("base64")}`,
   };
   cache[key] = { hash, info };
   log(`images: ${key} (${widths.join(", ")})`);
   return info;
 }
 
-const findSource = (dir, name, exts) => {
-  for (const e of exts) {
-    const p = path.join(dir, `${name}.${e}`);
-    if (fs.existsSync(p)) return p;
+/** Run async jobs with at most `limit` in flight. */
+async function pool(jobs, limit) {
+  let next = 0;
+  const worker = async () => {
+    while (next < jobs.length) await jobs[next++]();
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, jobs.length) }, worker));
+}
+
+/** Minimal CSV parser (quoted fields, commas and newlines inside quotes). */
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(field);
+      field = "";
+      if (row.some((f) => f !== "")) rows.push(row);
+      row = [];
+    } else field += ch;
   }
-  return null;
-};
+  row.push(field);
+  if (row.some((f) => f !== "")) rows.push(row);
+  const [header = [], ...body] = rows;
+  return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? "").trim()])));
+}
+
+const IMAGE = /\.(jpe?g|png|webp)$/i;
+const photos = path.join(root, "content/photos");
+const jobs = [];
+const slotOut = {};
+const stockOut = {};
+const itemOut = {};
 
 // 1. Slots (our own photos)
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "content/images.json"), "utf8"));
-const photos = path.join(root, "content/photos");
-const slotOut = {};
+const photoFiles = fs.existsSync(photos) ? fs.readdirSync(photos) : [];
 for (const s of manifest.slots) {
-  const img = findSource(photos, s.id, ["jpg", "jpeg", "png", "webp", "JPG", "JPEG"]);
-  if (img) slotOut[s.id] = await processImage(img, "slots", s.id);
-}
-
-// 2. Stock photos (category covers + representative item photos)
-const stockDir = path.join(photos, "stock");
-const stockOut = {};
-if (fs.existsSync(stockDir)) {
-  for (const f of fs.readdirSync(stockDir).sort()) {
-    if (!/\.(jpe?g|png|webp)$/i.test(f)) continue;
-    const name = f.replace(/\.[^.]+$/, "");
-    stockOut[name] = await processImage(path.join(stockDir, f), "stock", name);
+  const file = photoFiles.find((f) => IMAGE.test(f) && f.replace(/\.[^.]+$/, "") === s.id);
+  if (file) {
+    jobs.push(async () => {
+      slotOut[s.id] = await processImage(path.join(photos, file), "slots", s.id);
+    });
   }
 }
 
-// 3. Catalogue item images
+// 2. Stock photos
+const stockDir = path.join(photos, "stock");
+if (fs.existsSync(stockDir)) {
+  for (const f of fs.readdirSync(stockDir).sort()) {
+    if (!IMAGE.test(f)) continue;
+    const name = f.replace(/\.[^.]+$/, "");
+    jobs.push(async () => {
+      stockOut[name] = await processImage(path.join(stockDir, f), "stock", name);
+    });
+  }
+}
+
+// 3. Catalogue item images (stock references are resolved after the pool runs)
 const rows = parseCSV(fs.readFileSync(path.join(root, "content/catalogue.csv"), "utf8"));
-const itemOut = {};
+const stockRefs = [];
 for (const r of rows) {
   if (!r.image) continue;
   const stock = /^photos\/stock\/([^/]+)\.[a-z]+$/i.exec(r.image);
   if (stock) {
-    if (stockOut[stock[1]]) itemOut[r.id] = { ...stockOut[stock[1]], stock: stock[1] };
-    else console.warn(`images: missing ${r.image} for ${r.id}`);
+    stockRefs.push([r, stock[1]]);
     continue;
   }
   const src = path.join(root, "content", r.image);
@@ -135,19 +167,55 @@ for (const r of rows) {
     console.warn(`images: missing ${r.image} for ${r.id}`);
     continue;
   }
-  itemOut[r.id] = await processImage(src, "items", r.id.toLowerCase());
+  jobs.push(async () => {
+    itemOut[r.id] = await processImage(src, "items", r.id.toLowerCase());
+  });
 }
 
+const started = Date.now();
+await pool(jobs, CONCURRENCY);
+
+for (const [r, name] of stockRefs) {
+  if (stockOut[name]) itemOut[r.id] = { ...stockOut[name], stock: name };
+  else console.warn(`images: missing ${r.image} for ${r.id}`);
+}
+
+// Delete outputs that no source produces any more.
+const walk = (dir) =>
+  fs.existsSync(dir)
+    ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+        const p = path.join(dir, e.name);
+        return e.isDirectory() ? walk(p) : [p];
+      })
+    : [];
+let removed = 0;
+for (const f of walk(outImg)) {
+  if (!expected.has(f)) {
+    fs.rmSync(f);
+    removed++;
+  }
+}
+
+// Stable key order: catalogue order for items, sorted names for the rest.
+const sortKeys = (o) =>
+  Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
+const items = Object.fromEntries(
+  rows.filter((r) => itemOut[r.id]).map((r) => [r.id, itemOut[r.id]]),
+);
+
+fs.mkdirSync(genDir, { recursive: true });
 const write = (file, data) => {
   const p = path.join(genDir, file);
   const json = JSON.stringify(data, null, 2) + "\n";
   if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== json) fs.writeFileSync(p, json);
 };
-write("slot-images.json", slotOut);
-write("item-images.json", itemOut);
-write("stock-images.json", stockOut);
+write("slot-images.json", sortKeys(slotOut));
+write("item-images.json", items);
+write("stock-images.json", sortKeys(stockOut));
 fs.mkdirSync(path.dirname(cachePath), { recursive: true });
-fs.writeFileSync(cachePath, JSON.stringify(cache));
+fs.writeFileSync(cachePath, JSON.stringify({ version: CACHE_VERSION, entries: cache }));
 log(
-  `images: ${Object.keys(slotOut).length} slots, ${Object.keys(stockOut).length} stock photos, ${Object.keys(itemOut).length} catalogue images`,
+  `images: ${Object.keys(slotOut).length} slots, ${Object.keys(stockOut).length} stock, ` +
+    `${Object.keys(itemOut).length} catalogue items, ${removed} old files removed ` +
+    `(${((Date.now() - started) / 1000).toFixed(1)}s)`,
 );

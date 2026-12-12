@@ -1,6 +1,6 @@
 /**
- * Static server for build/client that behaves like Netlify: real files first,
- * then /path/index.html, then the SPA fallback. Used by `npm run preview` and tests.
+ * Static server for build/client that behaves like Vercel: real files first,
+ * then /path/index.html, then the SPA fallback. Used by `npm run preview`.
  */
 import http from "node:http";
 import fs from "node:fs";
@@ -13,14 +13,9 @@ const types = {
   ".js": "text/javascript",
   ".css": "text/css",
   ".json": "application/json",
-  ".webmanifest": "application/manifest+json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
-  ".jpg": "image/jpeg",
   ".webp": "image/webp",
-  ".avif": "image/avif",
-  ".woff2": "font/woff2",
-  ".mp4": "video/mp4",
   ".xml": "application/xml",
   ".txt": "text/plain",
   ".data": "text/x-script",
@@ -48,8 +43,7 @@ http
     const ext = path.extname(file);
     res.writeHead(status, {
       "content-type": types[ext] ?? "application/octet-stream",
-      "cache-control":
-        ext === ".html" || file.endsWith("sw.js") ? "no-cache" : "public, max-age=3600",
+      "cache-control": ext === ".html" ? "no-cache" : "public, max-age=3600",
     });
     fs.createReadStream(file).pipe(res);
   })

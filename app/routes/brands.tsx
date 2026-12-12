@@ -1,49 +1,57 @@
+import { Link } from "react-router";
 import type { Route } from "./+types/brands";
 import { suppliers } from "@content/suppliers";
-import { t } from "@content/strings";
-import { allItems, brandShowcase } from "~/lib/catalogue.server";
-import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
-import { PageHeader } from "~/components/PageHeader";
-import { BrandCard } from "~/components/Brands";
-import { JsonLd } from "~/components/JsonLd";
+import { categories } from "@content/categories";
+import { allItems } from "~/lib/catalogue.server";
+import { meta as seo } from "~/lib/seo";
+import { PageTitle } from "~/components/PageTitle";
 
 export function loader() {
-  const counts: Record<string, number> = {};
-  for (const i of allItems()) counts[i.supplier] = (counts[i.supplier] ?? 0) + 1;
-  const photos = Object.fromEntries(suppliers.map((s) => [s.id, brandShowcase(s.id)]));
-  return { counts, photos };
+  const items = allItems();
+  return {
+    brands: suppliers
+      .filter((s) => !s.house)
+      .map((s) => {
+        const mine = items.filter((i) => i.supplier === s.id);
+        const cats = categories
+          .filter((c) => mine.some((i) => i.category === c.slug))
+          .map((c) => c.name);
+        return { id: s.id, count: mine.length, cats };
+      }),
+  };
 }
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Bag brands we stock | Hinglaj Bags, Hubballi",
-    description:
-      "VIP, Skybags, Safari, American Tourister, Wildcraft, Lavie and our own Hinglaj Select range, under one roof in Durgad Bail, Hubballi.",
+    title: "Brands | Hinglaj Bags, Hubballi",
+    description: "Bag brands at Hinglaj Bags in Durgad Bail, Hubballi, alongside unbranded bags.",
     path: "/brands",
   });
 
 export default function Brands({ loaderData }: Route.ComponentProps) {
   return (
-    <main id="main">
-      <JsonLd data={breadcrumbJsonLd([{ name: "Brands", path: "/brands" }])} />
-      <PageHeader
-        title={t.brands.title}
-        sub={t.brands.sub}
-        crumbs={[{ name: "Brands", path: "/brands" }]}
-      />
-      <section className="py-8 md:py-12">
-        <ul className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {suppliers.map((s) => (
-            <li key={s.id}>
-              <BrandCard
-                supplier={s}
-                count={loaderData.counts[s.id] ?? 0}
-                photos={loaderData.photos[s.id]}
-              />
+    <main id="main" className="wrap">
+      <PageTitle title="Brands">
+        Branded bags we sell, alongside unbranded and local-make bags at lower prices.
+      </PageTitle>
+      <ul className="divide-y divide-line border-y border-line">
+        {loaderData.brands.map((b) => {
+          const s = suppliers.find((x) => x.id === b.id)!;
+          return (
+            <li key={b.id} className="py-4">
+              <Link to={`/brands/${b.id}`} className="text-lg font-semibold hover:underline">
+                {s.brands.join(", ")}
+              </Link>
+              <p className="mt-0.5 text-sm text-muted">{s.story}</p>
+              {b.count > 0 && (
+                <p className="mt-1 text-sm">
+                  {b.count} items on the site: {b.cats.join(", ").toLowerCase()}
+                </p>
+              )}
             </li>
-          ))}
-        </ul>
-      </section>
+          );
+        })}
+      </ul>
     </main>
   );
 }

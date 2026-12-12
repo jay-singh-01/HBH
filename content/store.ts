@@ -1,5 +1,6 @@
 /**
- * The shop. Hours, coordinates and services come from the shop's Google listing.
+ * The shop. Hours, coordinates, services and the quieter/busiest times come
+ * from the shop's Google listing.
  * Leave phone / whatsapp empty until the numbers are confirmed: buttons that need
  * them are hidden (WhatsApp buttons fall back to Call, then Directions).
  */
@@ -35,9 +36,10 @@ export const store = {
   quieterTimes: "Weekday mornings and Monday evenings",
   busiestTimes: "Thursday to Saturday afternoons",
   deliveryNote:
-    "We deliver too. Send your list on WhatsApp or call, and we'll confirm the area, charges and timing.",
+    "Delivery is available. Call or WhatsApp us to ask about your area and the charges.",
   /** TODO: a well-known nearby shop or junction that helps people find us. */
   landmark: "",
+  /** TODO: confirm with the owner which towns customers actually come from. */
   areaServed: [
     "Hubballi",
     "Dharwad",

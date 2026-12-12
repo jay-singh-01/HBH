@@ -5,20 +5,20 @@
  */
 export const steps = [
   {
-    title: "Visit or browse",
-    body: "Come to the shop in Durgad Bail, or browse the categories here and build an order list.",
+    title: "Look through the bags",
+    body: "See the items on this site, or come to the shop in Durgad Bail, New Hubli. Each item on the site has a code, such as SCH-002.",
   },
   {
-    title: "WhatsApp the list",
-    body: "Send your items and quantities in one message. Add your shop name, town and need-by date.",
+    title: "Send your list",
+    body: "Send the item codes and quantities on WhatsApp or by phone. Add your shop name and town. You can also bring the list to the shop.",
   },
   {
     title: "Get today's rates",
-    body: "We reply with today's wholesale rates and what's in the shop or available to order.",
+    body: "We tell you today's rates and which items are available.",
   },
   {
-    title: "Pay and collect, or get it delivered",
-    body: "Confirm the order, then pick it up at the counter or have it delivered.",
+    title: "Collect or arrange delivery",
+    body: "Once you confirm, collect the order from the shop or ask us about delivery.",
   },
 ];
 

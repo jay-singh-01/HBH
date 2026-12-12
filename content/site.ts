@@ -4,7 +4,10 @@
  */
 export const site = {
   brandName: "Hinglaj Bags",
-  /** Unbranded and private-label stock is shown under this name. */
+  /**
+   * Unbranded and private-label stock is shown under this name.
+   * TODO: confirm the owner is happy with this name (it is used by scripts too).
+   */
   houseLabel: "Hinglaj Select",
   /** TODO: the real domain once bought, e.g. "hinglajbags.in". SITE_URL (env) is used for links. */
   domain: "",

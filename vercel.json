@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build/client",
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ],
+  "redirects": [
+    { "source": "/bulk-order", "destination": "/wholesale", "permanent": true },
+    { "source": "/order-list", "destination": "/wholesale", "permanent": true },
+    { "source": "/about", "destination": "/visit", "permanent": true },
+    { "source": "/credits", "destination": "/visit", "permanent": true },
+    { "source": "/offline", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/__spa-fallback.html" }]
+}

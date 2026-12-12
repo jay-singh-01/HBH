@@ -7,7 +7,12 @@ export default defineConfig({
   plugins: [tailwindcss(), reactRouter()],
   define: {
     "import.meta.env.SITE_URL": JSON.stringify(
-      (process.env.SITE_URL || process.env.URL || "http://localhost:5173").replace(/\/$/, ""),
+      (
+        process.env.SITE_URL ||
+        (process.env.VERCEL_PROJECT_PRODUCTION_URL
+          ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+          : "http://localhost:5173")
+      ).replace(/\/$/, ""),
     ),
   },
   resolve: {
