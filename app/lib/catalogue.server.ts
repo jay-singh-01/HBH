@@ -8,8 +8,8 @@ import { suppliers, type Supplier } from "@content/suppliers";
 import itemImages from "../generated/item-images.json";
 import { parseCSV } from "./csv";
 import type { ImageInfo } from "./images";
-import type { Item } from "./catalogue-types";
-export type { Item };
+import type { Item, ItemLite } from "./catalogue-types";
+export type { Item, ItemLite };
 
 const list = (s: string) =>
   s
@@ -32,8 +32,7 @@ export function allItems(): Item[] {
   if (cache) return cache;
   const validCats = new Set(categories.map((c) => c.slug));
   cache = parseCSV(csvText)
-    // Rows marked origin "starter" were placeholder item types, not real stock: never shown.
-    .filter((r) => r.id && r.name && validCats.has(r.category ?? "") && r.origin !== "starter")
+    .filter((r) => r.id && r.name && validCats.has(r.category ?? ""))
     .map((r) => {
       // Unknown or empty brands are shown under the house label (truthfulness rule).
       const supplier = supplierForBrand(r.brand || house.name);
@@ -126,4 +125,46 @@ export function categoryCounts() {
   const counts: Record<string, number> = {};
   for (const i of allItems()) counts[i.category] = (counts[i.category] ?? 0) + 1;
   return counts;
+}
+
+export function itemsLite(perCategory = 12): ItemLite[] {
+  const byCat: Record<string, ItemLite[]> = {};
+  const sorted = [...allItems()].sort((a, b) => Number(b.featured) - Number(a.featured));
+  for (const i of sorted) {
+    const arr = (byCat[i.category] ??= []);
+    if (arr.length < perCategory)
+      arr.push({
+        id: i.id,
+        name: i.name,
+        brand: i.brand,
+        category: i.category,
+        house: i.supplier === house.id,
+        featured: i.featured,
+        img: i.img,
+      });
+  }
+  return Object.values(byCat).flat();
+}
+
+/**
+ * A few of a brand's own catalogue photos, from different categories (featured
+ * first), for brand cards. Stock (representative) photos are never used here.
+ */
+export function brandShowcase(id: string, n = 3): { img: ImageInfo; alt: string }[] {
+  const items = itemsForSupplier(id)
+    .filter((i) => i.img && !i.img.stock)
+    .sort((a, b) => Number(b.featured) - Number(a.featured));
+  const out: Item[] = [];
+  const cats = new Set<string>();
+  for (const i of items)
+    if (!cats.has(i.category)) {
+      cats.add(i.category);
+      out.push(i);
+      if (out.length === n) break;
+    }
+  for (const i of items) {
+    if (out.length >= n) break;
+    if (!out.includes(i)) out.push(i);
+  }
+  return out.map((i) => ({ img: i.img!, alt: i.alt }));
 }

@@ -1,69 +1,96 @@
+import { Link } from "react-router";
 import type { Route } from "./+types/wholesale";
 import { steps, tradeTerms } from "@content/wholesale";
-import { store } from "@content/store";
-import { meta as seo } from "~/lib/seo";
-import { PageTitle } from "~/components/PageTitle";
-import { ContactButtons } from "~/components/ContactButtons";
+import { t } from "@content/strings";
+import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
+import { priceListMessage } from "~/lib/messages";
+import { PageHeader } from "~/components/PageHeader";
+import { AskButton } from "~/components/AskButton";
+import { JsonLd } from "~/components/JsonLd";
+import { Todo } from "~/components/Todo";
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "Buying wholesale | Hinglaj Bags, Hubballi",
+    title: "Bag wholesale in Hubli: how buying works | Hinglaj Bags",
     description:
-      "How shopkeepers, schools and companies buy bags in bulk from Hinglaj Bags, Durgad Bail, Hubballi.",
+      "Visit, WhatsApp your list, get today's wholesale rates, then pay and collect or get it delivered. Bag wholesale for shops across North Karnataka.",
     path: "/wholesale",
   });
 
 export default function Wholesale() {
-  const terms = tradeTerms.filter((t) => t.body.trim());
+  const terms = tradeTerms.filter((x) => x.body);
+  const todo = tradeTerms.filter((x) => !x.body);
   return (
-    <main id="main" className="wrap">
-      <PageTitle title="Buying wholesale">
-        Shopkeepers, schools, coaching centres and companies buy bags from us in bulk. There is no
-        online cart: you send us your list, and we give you today&apos;s rates.
-      </PageTitle>
-
-      <ol className="max-w-2xl space-y-5">
-        {steps.map((s, i) => (
-          <li key={s.title} className="flex gap-4">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full border border-ink font-semibold">
-              {i + 1}
-            </span>
-            <div>
-              <h2 className="text-lg">{s.title}</h2>
-              <p className="mt-0.5 text-muted">{s.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <section className="mt-10 max-w-2xl">
-        <h2 className="text-xl">What to put in your message</h2>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-muted">
-          <li>The item codes from this site, or a photo of the bag you want</li>
-          <li>How many of each, and any colours or sizes</li>
-          <li>Your name, shop or school, and town</li>
-          <li>When you need it, and whether you will collect or need delivery</li>
-        </ul>
-        <p className="mt-4 text-muted">{store.deliveryNote}</p>
+    <main id="main">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Wholesale", path: "/wholesale" }])} />
+      <PageHeader
+        kicker="Wholesale"
+        title="How buying wholesale works"
+        sub={
+          <>
+            <p>
+              For shopkeepers and resellers from Hubballi-Dharwad and every North Karnataka town.
+            </p>
+            <p lang="hi" className="mt-2 text-xl text-tag-dark">
+              {t.script.traderLineHi}
+            </p>
+          </>
+        }
+        crumbs={[{ name: "Wholesale", path: "/wholesale" }]}
+        script={t.script.traderLineHi.split(" ")[0]}
+        scriptLang="hi"
+      >
+        <div className="mt-7 flex flex-wrap gap-3">
+          <AskButton
+            message={priceListMessage()}
+            className="btn btn-primary"
+            labels={{ whatsapp: t.actions.getPriceList }}
+            hint
+          />
+          <Link to="/bulk-order" className="btn btn-ghost">
+            {t.nav.bulkOrder}
+          </Link>
+        </div>
+      </PageHeader>
+      <section className="py-10 md:py-12">
+        <ol className="wrap grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <li
+              key={s.title}
+              className="relative overflow-hidden rounded-2xl bg-white p-5 ring-1 ring-ink/[.08]"
+            >
+              <span
+                className="grid size-9 place-items-center rounded-full bg-ink text-sm font-bold text-white"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <h2 className="mt-4 text-xl">{s.title}</h2>
+              <p className="mt-2 text-muted">{s.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
-
-      {terms.length > 0 && (
-        <section className="mt-10 max-w-2xl">
-          <h2 className="text-xl">Terms</h2>
-          <dl className="mt-3 divide-y divide-line border-y border-line">
-            {terms.map((t) => (
-              <div key={t.id} className="py-3">
-                <dt className="font-semibold">{t.title}</dt>
-                <dd className="mt-0.5 text-muted">{t.body}</dd>
+      {(terms.length > 0 || import.meta.env.DEV) && (
+        <section className="py-12">
+          <div className="wrap max-w-3xl">
+            <h2 className="text-4xl">Trade terms</h2>
+            <dl className="mt-6 divide-y divide-dashed divide-ink/20">
+              {terms.map((x) => (
+                <div key={x.id} className="py-4">
+                  <dt className="text-lg font-semibold">{x.title}</dt>
+                  <dd className="mt-1 text-muted">{x.body}</dd>
+                </div>
+              ))}
+            </dl>
+            {todo.map((x) => (
+              <div key={x.id}>
+                <Todo>{x.title} (content/wholesale.ts)</Todo>
               </div>
             ))}
-          </dl>
+          </div>
         </section>
       )}
-
-      <div className="mt-10">
-        <ContactButtons />
-      </div>
     </main>
   );
 }

@@ -30,12 +30,12 @@ export const categories: Category[] = [
   {
     slug: "school-bags",
     name: "School bags",
-    short: "Nursery to Class 12",
+    short: "LKG to Class 12, every size and print",
     code: "SCH",
     art: "school",
     photo: "school-1",
     story:
-      "School bags from nursery to Class 12, in small and large sizes. Parents buy them for their children, and shops and schools buy them in bulk before the school year.",
+      "School bags for every class, from first-day nursery packs to roomy high-school backpacks with padded straps. Come before the June reopening rush, or send your list on WhatsApp and we'll keep it ready.",
     sizeGuideTitle: "Pick the size by class",
     sizeGuide: [
       { label: "Nursery – UKG", value: "10–15 L, light, small frame" },
@@ -47,12 +47,12 @@ export const categories: Category[] = [
   {
     slug: "college-backpacks",
     name: "College & laptop backpacks",
-    short: "Backpacks for college and coaching",
+    short: "Daily carry for college and coaching",
     code: "CLG",
     art: "backpack",
     photo: "college-1",
     story:
-      "Backpacks for college and coaching classes, many with a laptop sleeve and a bottle pocket. Students buy them for daily use.",
+      "Backpacks for college, coaching classes and the daily bus ride, with laptop sleeves, bottle pockets and straps that hold up to a full semester.",
     sizeGuideTitle: "Match the laptop and the load",
     sizeGuide: [
       { label: "Light day use", value: "20–25 L" },
@@ -69,7 +69,7 @@ export const categories: Category[] = [
     art: "laptop",
     photo: "office-1",
     story:
-      "Laptop sleeves, messenger bags, briefcases and office backpacks. Bought for daily office use and by companies for staff gifts.",
+      "Office bags for every desk: slim laptop sleeves, messengers, briefcases and executive backpacks. A good choice for corporate gifting too.",
     sizeGuideTitle: "Measure the laptop, not the screen",
     sizeGuide: [
       { label: '13–14" laptop', value: "Sleeve or slim messenger" },
@@ -80,12 +80,12 @@ export const categories: Category[] = [
   {
     slug: "trolley-bags",
     name: "Trolley bags & luggage sets",
-    short: "Cabin, medium, large and sets of 3",
+    short: "Cabin, medium, large and sets of three",
     code: "TRL",
     art: "trolley",
     photo: "trolley-1",
     story:
-      "Hard and soft trolley bags in cabin, medium and large sizes, and sets of three. Families buy them for trips, weddings and gifts.",
+      "Hard and soft trolleys in cabin, medium and large sizes, and matching sets of three. Popular for weddings, family trips and gifting.",
     sizeGuideTitle: "Trolley sizes (height including wheels)",
     sizeGuide: [
       { label: "Cabin", value: "about 55 cm, check your airline's limit" },
@@ -97,12 +97,12 @@ export const categories: Category[] = [
   {
     slug: "duffel-bags",
     name: "Duffel & travel bags",
-    short: "Duffels and travel bags",
+    short: "Weekenders, rolling duffels, travel kits",
     code: "DUF",
     art: "duffel",
     photo: "duffel-1",
     story:
-      "Duffel bags and soft travel bags, with or without wheels. Used for bus and train journeys, short trips and pilgrimages.",
+      "Duffels and travel bags for bus and train journeys, weekend trips and pilgrimages. Easy to carry, easy to stack on a rack.",
     sizeGuideTitle: "How much will you carry?",
     sizeGuide: [
       { label: "Overnight", value: "30–40 L" },
@@ -113,11 +113,12 @@ export const categories: Category[] = [
   {
     slug: "ladies-handbags",
     name: "Ladies' handbags, slings & clutches",
-    short: "Handbags, slings, totes, clutches",
+    short: "Totes, slings, clutches, everyday handbags",
     code: "LDS",
     art: "handbag",
     photo: "handbag-4",
-    story: "Handbags, totes, sling bags and clutches for daily use, office and functions.",
+    story:
+      "Handbags, totes, sling bags and clutches for daily use, office and functions. New styles come in through the year.",
     sizeGuideTitle: "Choose by what goes inside",
     sizeGuide: [
       { label: "Clutch", value: "Phone, cards, keys" },
@@ -129,12 +130,12 @@ export const categories: Category[] = [
   {
     slug: "wallets",
     name: "Wallets & pouches",
-    short: "Wallets, card holders, pouches",
+    short: "Wallets, card holders, utility pouches",
     code: "WLT",
     art: "wallet",
     photo: "wallet-1",
     story:
-      "Wallets for men and women, card holders, coin purses and zip pouches. Shops buy them in bulk to keep at the counter.",
+      "Wallets for men and women, card holders, coin purses and zip pouches. Small items that sell all year at a shop counter.",
     sizeGuideTitle: "Wallet types",
     sizeGuide: [
       { label: "Bi-fold", value: "Classic, fits a back pocket" },
@@ -146,12 +147,13 @@ export const categories: Category[] = [
   {
     slug: "kids-bags",
     name: "Kids' bags",
-    short: "Small backpacks and tiffin bags",
+    short: "Character prints, tiny backpacks, tiffin bags",
     code: "KDS",
     art: "kids",
     photo: "kids-1",
-    story: "Small backpacks, tiffin bags and picnic bags for young children.",
-    sizeGuideTitle: "Size by age",
+    story:
+      "Small, light bags for little ones: picnic packs, tiffin bags and bright printed backpacks that fit small shoulders.",
+    sizeGuideTitle: "Fit for small shoulders",
     sizeGuide: [
       { label: "Age 2–4", value: "5–8 L, very light" },
       { label: "Age 4–6", value: "8–12 L" },
@@ -161,11 +163,12 @@ export const categories: Category[] = [
   {
     slug: "sports-bags",
     name: "Gym, sports & trekking bags",
-    short: "Gym bags, kit bags, rucksacks",
+    short: "Gym duffels, kit bags, rucksacks",
     code: "SPT",
     art: "duffel",
     photo: "sports-1",
-    story: "Gym bags, kit bags for cricket and other sports, and rucksacks for trekking.",
+    story:
+      "Gym bags with shoe compartments, kit bags for cricket and football, and rucksacks for treks in the Western Ghats.",
     sizeGuideTitle: "From gym to trek",
     sizeGuide: [
       { label: "Gym bag", value: "25–35 L with shoe pocket" },
@@ -181,7 +184,8 @@ export const categories: Category[] = [
     code: "ACC",
     art: "sling",
     photo: "travel-1",
-    story: "Number locks, luggage tags, rain covers, neck pillows and organiser pouches.",
+    story:
+      "The small things every traveller forgets: number locks, luggage tags, rain covers, neck pillows and organiser pouches.",
     sizeGuideTitle: "Good to have",
     sizeGuide: [
       { label: "Number lock", value: "3-digit for trolleys" },
@@ -192,12 +196,12 @@ export const categories: Category[] = [
   {
     slug: "corporate-bags",
     name: "Corporate & promotional bags",
-    short: "Bulk bags for companies and events",
+    short: "Bulk bags for companies, events and NGOs",
     code: "CRP",
     art: "laptop",
     photo: "corporate-1",
     story:
-      "Bags in bulk for companies, conferences, schools and events. Tell us the quantity and when you need them, and we will tell you what we can offer.",
+      "Bulk bags for companies, conferences, schools, NGOs and events. Tell us the quantity and the need-by date on WhatsApp and we'll suggest options.",
     sizeGuideTitle: "Plan a bulk order",
     sizeGuide: [
       { label: "Conference kit", value: "Slim messenger or tote" },

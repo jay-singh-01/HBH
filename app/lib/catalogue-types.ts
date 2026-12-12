@@ -13,3 +13,14 @@ export interface Item {
   alt: string;
   img?: ImageInfo;
 }
+
+/** A compact list for pickers (bulk builder, quiz): no images, no filters. */
+export interface ItemLite {
+  id: string;
+  name: string;
+  brand: string;
+  category: string;
+  house: boolean;
+  featured: boolean;
+  img?: ImageInfo;
+}

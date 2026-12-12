@@ -1,34 +1,47 @@
 import type { Route } from "./+types/bags";
 import { categories } from "@content/categories";
-import { categoryEntries } from "~/lib/covers.server";
-import { meta as seo } from "~/lib/seo";
-import { PageTitle } from "~/components/PageTitle";
-import { CategoryList } from "~/components/CategoryList";
+import { categoryCounts, categoryCovers } from "~/lib/catalogue.server";
+import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
+import { PageHeader } from "~/components/PageHeader";
+import { CategoryTile } from "~/components/CategoryTile";
+import { JsonLd } from "~/components/JsonLd";
 
 export function loader() {
-  return { cats: categoryEntries() };
+  return { counts: categoryCounts(), covers: categoryCovers() };
 }
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title: "All bags | Hinglaj Bags, Hubballi",
+    title: "All bag categories | Hinglaj Bags, Hubballi",
     description:
-      "School bags, backpacks, office bags, trolley bags, duffels, handbags, wallets, kids' bags, sports bags and travel accessories at Hinglaj Bags, Durgad Bail, Hubballi.",
+      "School bags, college backpacks, office bags, trolleys, duffels, handbags, wallets, kids' and sports bags. Bag wholesale in Durgad Bail, Hubballi.",
     path: "/bags",
   });
 
 export default function Bags({ loaderData }: Route.ComponentProps) {
-  const entries = loaderData.cats.map((e) => ({
-    ...e,
-    category: categories.find((c) => c.slug === e.slug)!,
-  }));
   return (
-    <main id="main" className="wrap">
-      <PageTitle title="All bags">
-        Pick a category to see the items, their sizes and colours. The shop carries more than what
-        is shown here, including unbranded bags, so ask if you don&apos;t see what you need.
-      </PageTitle>
-      <CategoryList entries={entries} />
+    <main id="main">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Bags", path: "/bags" }])} />
+      <PageHeader
+        title="All bags"
+        sub="Eleven categories of branded bags and our own Hinglaj Select range. Open one to see the products, then add what you need to your order list."
+        crumbs={[{ name: "Bags", path: "/bags" }]}
+      />
+      <section className="py-8 md:py-12">
+        <ul className="wrap grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          {categories.map((c, i) => (
+            <li key={c.slug}>
+              <CategoryTile
+                level={2}
+                category={c}
+                count={loaderData.counts[c.slug]}
+                cover={loaderData.covers[c.slug]}
+                eager={i < 4}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

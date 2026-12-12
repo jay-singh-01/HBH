@@ -1,9 +1,12 @@
 node_modules
 /build
 /.react-router
-/.cache
-/.vercel
 .DS_Store
 .env
+/test-results
+/playwright-report
+/screenshots
+/.cache
 *.bundle
+/public/img
 /public/media

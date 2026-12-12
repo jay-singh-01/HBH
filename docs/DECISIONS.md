@@ -140,14 +140,3 @@ What changed:
 - **Brand mixing**: within a category, products are dealt out brand by brand so a grid never opens with a run of one brand; the home page picks a different brand for each slot where it can.
 
 Lighthouse (mobile): 100 / 100 / 100 / 100 on `/`, `/bags/trolley-bags`, `/brands/lavie` and `/bulk-order`.
-
-## Plain rebuild (12 Dec 2026)
-
-The owner found the first version too much like a generic AI-made site. This rebuild replaces most of the decisions above:
-
-- **Look:** white page, dark text, one red for actions, system fonts (nothing to download). No splash, animation libraries, reels, quiz, Kannada supergraphics, luggage-tag codes, bottom bar or menu sheet.
-- **Pages:** Home, All bags, one page per category, Brands, one page per brand, Buying wholesale, Visit the shop. Removed: order-list builder, bulk-order form, About (no real story yet), Credits (a footer line covers photo ownership), offline page and service worker. Old addresses redirect in `vercel.json`.
-- **Catalogue:** rows with `origin` "starter" were placeholder item types, not real stock, so they are no longer shown. Items show their code (e.g. SCH-002) so traders can list codes in a WhatsApp message.
-- **Contact buttons:** Call and WhatsApp appear only once `store.phone` / `store.whatsapp` are set; until then only Directions shows.
-- **Images:** WebP only, 400 and 800 px, committed in `public/img` (6 MB). The build no longer processes images, so it takes seconds instead of about 13 minutes.
-- **Hosting:** Vercel (`vercel.json`), replacing Netlify.
