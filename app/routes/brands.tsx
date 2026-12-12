@@ -32,7 +32,7 @@ export default function Brands({ loaderData }: Route.ComponentProps) {
   return (
     <main id="main" className="wrap">
       <PageTitle title="Brands">
-        Branded bags we sell, alongside unbranded and local-make bags at lower prices.
+        Branded bags we sell, alongside unbranded bags. Ask us which models are in the shop.
       </PageTitle>
       <ul className="divide-y divide-line border-y border-line">
         {loaderData.brands.map((b) => {

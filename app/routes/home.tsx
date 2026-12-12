@@ -5,7 +5,7 @@ import { steps } from "@content/wholesale";
 import { popularItems } from "~/lib/catalogue.server";
 import { categoryEntries } from "~/lib/covers.server";
 import { slotImage } from "~/lib/images";
-import { meta as seo, storeJsonLd, fullAddress, closedNote } from "~/lib/seo";
+import { meta as seo, storeJsonLd, fullAddress, hoursSummary } from "~/lib/seo";
 import { JsonLd } from "~/components/JsonLd";
 import { ContactButtons } from "~/components/ContactButtons";
 import { OpenNow } from "~/components/OpenNow";
@@ -52,7 +52,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </p>
             <p className="mt-5 text-[.95rem]">
               {fullAddress}
-              <br />9 AM to 9 PM, {closedNote.toLowerCase()}. <OpenNow />
+              <br />
+              {hoursSummary}. <OpenNow />
             </p>
             <div className="mt-5">
               <ContactButtons />

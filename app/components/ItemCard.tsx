@@ -3,6 +3,12 @@ import { whatsappUrl } from "~/lib/links";
 import { itemMessage } from "~/lib/messages";
 import { Picture } from "./Picture";
 
+/** "Caprese Zoe School Backpack" under the brand line reads as "Zoe School Backpack". */
+const shortName = (i: Item) =>
+  i.name.toLowerCase().startsWith(`${i.brand.toLowerCase()} `)
+    ? i.name.slice(i.brand.length + 1)
+    : i.name;
+
 /** One product: photo, brand, name, colours and sizes, and its code for ordering. */
 export function ItemCard({ item, eager }: { item: Item; eager?: boolean }) {
   const ask = whatsappUrl(itemMessage(item));
@@ -16,7 +22,7 @@ export function ItemCard({ item, eager }: { item: Item; eager?: boolean }) {
         )}
       </div>
       <p className="mt-2 text-xs font-semibold tracking-wide text-muted uppercase">{item.brand}</p>
-      <h3 className="mt-0.5 text-[.95rem] leading-snug font-semibold">{item.name}</h3>
+      <h3 className="mt-0.5 text-[.95rem] leading-snug font-semibold">{shortName(item)}</h3>
       {(item.colours.length > 0 || item.sizes.length > 0) && (
         <p className="mt-1 text-sm text-muted">
           {[item.colours.join(", "), item.sizes.join(", ")].filter(Boolean).join(" · ")}
