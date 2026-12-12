@@ -2,10 +2,11 @@ import { Link } from "react-router";
 import type { Category } from "@content/categories";
 import { t } from "@content/strings";
 import type { ImageInfo } from "~/lib/images";
+import { tintFor } from "~/lib/tints";
 import { CategoryPhoto } from "./CategoryPhoto";
 import { Picture } from "./Picture";
 
-/** A category: a real product photo on white, the name and how many products. */
+/** A category: its name and count over a real product photo on a soft colour panel. */
 export function CategoryTile({
   category: c,
   count,
@@ -23,9 +24,10 @@ export function CategoryTile({
   return (
     <Link
       to={`/bags/${c.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[.08] transition-shadow hover:shadow-[0_12px_30px_-18px_rgb(16_17_20/.35)]"
+      className="lift group relative isolate flex aspect-[4/5] flex-col overflow-hidden rounded-3xl"
+      style={{ background: cover ? tintFor(c.slug) : "var(--color-chalk-2)" }}
     >
-      <div className="relative aspect-[4/3] bg-white">
+      <div className="relative min-h-0 flex-1">
         {cover ? (
           <Picture
             img={cover.img}
@@ -33,25 +35,27 @@ export function CategoryTile({
             art={c.art}
             fit="contain"
             eager={eager}
-            className="absolute inset-0 h-full w-full p-4 transition-transform duration-300 group-hover:scale-[1.04]"
+            className="absolute inset-0 h-full w-full px-[12%] pt-[14%] pb-[4%] mix-blend-multiply transition-transform duration-500 ease-[var(--ease-snap)] group-hover:scale-[1.06]"
             sizes="(min-width: 1024px) 270px, 50vw"
           />
         ) : (
           <CategoryPhoto category={c} sizes="(min-width: 1024px) 270px, 50vw" />
         )}
       </div>
-      <div className="flex flex-1 items-end justify-between gap-2 border-t border-ink/[.06] px-3 py-3 sm:px-4">
-        <span>
-          <H className="font-sans text-[.98rem] leading-snug font-semibold tracking-normal sm:text-[1.05rem]">
+      <div className="flex items-end justify-between gap-2 px-3.5 pt-1 pb-3.5 sm:px-5 sm:pb-5">
+        <span className="min-w-0">
+          <H className="font-display text-[1.05rem] leading-[1.1] font-bold tracking-tight sm:text-[1.3rem]">
             {c.name}
           </H>
           {count !== undefined && (
-            <span className="text-xs text-muted">{t.carousel.items(count)}</span>
+            <span className="mt-1 block text-xs font-medium text-ink/60">
+              {t.carousel.items(count)}
+            </span>
           )}
         </span>
         <span
           aria-hidden="true"
-          className="text-muted transition-transform group-hover:translate-x-0.5"
+          className="grid size-8 shrink-0 place-items-center rounded-full bg-white/80 text-sm transition-transform group-hover:translate-x-0.5"
         >
           →
         </span>

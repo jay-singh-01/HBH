@@ -67,6 +67,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
+        {/* One-time "unzip" splash, pure CSS; hidden on repeat views and reduced motion. */}
+        <div id="sp" aria-hidden="true" suppressHydrationWarning>
+          <div className="sp-half sp-top" />
+          <div className="sp-half sp-bot" />
+          <div className="sp-zip" />
+          <div className="sp-mark">
+            <b>HB</b>
+            <span>Hinglaj Bags</span>
+          </div>
+        </div>
         {children}
         <ScrollRestoration />
         <Scripts />

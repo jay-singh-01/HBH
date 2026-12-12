@@ -43,17 +43,21 @@ export function AddToList({
   const [pulse, setPulse] = useState(0);
   if (compact)
     return (
+      // A stable button (no remount per tap) so quick repeat taps all count;
+      // the icon pops on each add instead.
       <PressButton
         type="button"
-        key={pulse}
         aria-label={`${t.actions.addToList}: ${item.name}`}
-        className={`btn btn-sm w-full ${inList ? "bg-olive/10 text-olive ring-1 ring-olive/30" : "btn-dark"} ${pulse ? "swing" : ""}`}
-        onClick={() => {
-          addToOrderList(item, 1);
-          setPulse((p) => p + 1);
-        }}
+        className={`press flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full text-[.92rem] font-semibold ring-1 transition-colors ${inList ? "bg-olive text-white ring-olive" : "bg-white text-ink ring-ink/15 hover:bg-ink hover:text-white"}`}
+        onClick={() => addToOrderList(item, 1)}
       >
-        {inList ? <TagIcon size={16} /> : <PlusIcon size={16} />}
+        {inList ? (
+          <span key={inList.qty} className="pop inline-flex">
+            <TagIcon size={16} />
+          </span>
+        ) : (
+          <PlusIcon size={16} />
+        )}
         <span>{inList ? t.item.addedShort(inList.qty) : t.item.add}</span>
       </PressButton>
     );
