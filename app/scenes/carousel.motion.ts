@@ -22,6 +22,9 @@ export const setup: SceneSetup = (root, { gsap, MotionPathPlugin }) => {
   let cy = 0;
   let ry = 1;
   let len = 1;
+  // Tag sizes, measured once per build: reading offsetWidth inside render()
+  // after writing transforms forced a layout per tag on every scroll frame.
+  let sizes: { w: number; h: number }[] = [];
   const state = { p: 0 };
   const TURNS = 0.82;
 
@@ -49,6 +52,7 @@ export const setup: SceneSetup = (root, { gsap, MotionPathPlugin }) => {
     raw = MotionPathPlugin.getRawPath(belt);
     MotionPathPlugin.cacheRawPathMeasurements(raw);
     len = belt.getTotalLength();
+    sizes = items.map((el) => ({ w: el.offsetWidth, h: el.offsetHeight }));
     render();
   }
 
@@ -66,7 +70,8 @@ export const setup: SceneSetup = (root, { gsap, MotionPathPlugin }) => {
       const depth = (pt.y - (cy - ry)) / (2 * ry); // 0 far … 1 near
       const s = 0.56 + 0.42 * depth;
       const tilt = Math.sin(t * Math.PI * 2) * -5;
-      el.style.transform = `translate3d(${pt.x - el.offsetWidth / 2}px, ${pt.y - el.offsetHeight * 0.55}px, 0) scale(${s.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+      const { w, h } = sizes[i]!;
+      el.style.transform = `translate3d(${pt.x - w / 2}px, ${pt.y - h * 0.55}px, 0) scale(${s.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
       el.style.zIndex = String(Math.round(depth * 100));
       el.style.filter = depth < 0.35 ? "brightness(.72)" : "";
     }

@@ -96,11 +96,13 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
   const lines: OrderLine[] = (values.lines ?? [])
     .filter((l) => l?.ref)
     .map((l) => ({ ...resolve(l.ref), qty: l.qty, note: l.note }));
+  // A past "need by" date is a slip: leave it out of the message and say so.
+  const pastDate = !!(values.needBy && today && values.needBy < today);
   const message = orderMessage(lines, {
     shop: values.shop,
     town: values.town,
     name: values.name,
-    needBy: values.needBy,
+    needBy: pastDate ? undefined : values.needBy,
     fulfilment: values.fulfilment,
   });
   const ask = askLink(message);
@@ -283,7 +285,19 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
         </label>
         <label>
           <span className="mb-1 block text-sm font-semibold">{t.bulk.needBy}</span>
-          <input type="date" {...register("needBy")} min={today} className={field} />
+          <input
+            type="date"
+            {...register("needBy")}
+            min={today}
+            aria-invalid={pastDate || undefined}
+            aria-describedby={pastDate ? "need-by-error" : undefined}
+            className={field}
+          />
+          {pastDate && (
+            <span id="need-by-error" className="mt-1 block text-sm font-semibold text-tag-dark">
+              {t.bulk.pastDate}
+            </span>
+          )}
         </label>
         <fieldset>
           <legend className="mb-1 block text-sm font-semibold">{t.bulk.fulfilment}</legend>
@@ -353,7 +367,7 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
         )}
         <button
           type="button"
-          className="mt-4 text-sm text-muted-dark underline underline-offset-4"
+          className="mt-2 min-h-11 text-sm text-muted-dark underline underline-offset-4"
           onClick={() => {
             reset(EMPTY);
             writeJSON(DRAFT_KEY, null);

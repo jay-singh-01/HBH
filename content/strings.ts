@@ -119,6 +119,7 @@ export const en = {
     town: "Town",
     yourName: "Your name",
     needBy: "Need it by",
+    pastDate: "That date has passed. Pick today or a later date.",
     fulfilment: "Delivery or pickup",
     delivery: "Delivery",
     pickup: "Pickup at the shop",
@@ -171,11 +172,19 @@ export const en = {
   category: {
     logoPrinting: "Logo printing available",
   },
+  search: {
+    label: "Find a bag",
+    placeholder: (n: number) => `Search ${n} bags by name, brand or colour`,
+    count: (n: number) => (n === 1 ? "1 bag" : `${n} bags`),
+    more: "Showing the first 12. Add another word to narrow it down.",
+    none: (q: string) => `No bags match "${q}". Ask us: we may have it in the shop.`,
+  },
   item: {
     inShop: "In the shop now",
     toOrder: "Available to order",
     repPhoto: "Representative photo",
     photoSoon: "Photo coming soon",
+    quickView: "Quick view",
     repPhotos: "Representative photos until our own shop photos arrive.",
     caption: (brand: string) => `${brand} · colours may vary, see it in store`,
     filters: "Filter",

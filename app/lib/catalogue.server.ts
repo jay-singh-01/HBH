@@ -7,7 +7,7 @@ import { categories } from "@content/categories";
 import { suppliers, type Supplier } from "@content/suppliers";
 import itemImages from "../generated/item-images.json";
 import { parseCSV } from "./csv";
-import type { ImageInfo } from "./images";
+import { stockPhoto, type ImageInfo } from "./images";
 import type { Item, ItemLite } from "./catalogue-types";
 export type { Item, ItemLite };
 
@@ -31,7 +31,9 @@ let cache: Item[] | null = null;
 export function allItems(): Item[] {
   if (cache) return cache;
   const validCats = new Set(categories.map((c) => c.slug));
-  cache = parseCSV(csvText)
+  const rows = parseCSV(csvText);
+  const photographed = new Set(rows.filter((r) => images[r.id ?? ""]).map((r) => r.category));
+  cache = rows
     .filter((r) => r.id && r.name && validCats.has(r.category ?? ""))
     .map((r) => {
       // Unknown or empty brands are shown under the house label (truthfulness rule).
@@ -50,6 +52,15 @@ export function allItems(): Item[] {
         alt: r.alt || `${brand} ${r.name}`,
         img: images[r.id!],
       } satisfies Item;
+    })
+    // A product without its own photo is left out where its category has
+    // photographed products; in a category with none, it borrows the
+    // category photo, which is labelled as representative. No empty tiles.
+    .flatMap((i) => {
+      if (i.img) return [i];
+      if (photographed.has(i.category)) return [];
+      const cover = stockPhoto(categories.find((c) => c.slug === i.category)?.photo);
+      return [cover ? { ...i, img: cover.img } : i];
     })
     // Real photos first (the brand's own, then representative), then the rest;
     // featured items lead within each group. The sort is stable, so the CSV

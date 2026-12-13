@@ -12,7 +12,7 @@ import { CategoryTag } from "~/components/CategoryTag";
  */
 export function Carousel({ counts }: { counts: Record<string, number> }) {
   const ref = useRef<HTMLElement>(null);
-  useScene(ref, () => import("./carousel.motion"));
+  useScene(ref, () => import("./carousel.motion"), { near: true });
   return (
     <section
       ref={ref}

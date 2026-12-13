@@ -64,6 +64,7 @@
   --color-brass-dark: #9c7520;
   --color-tag: #ff5b24;
   --color-tag-dark: #c63d0f; /* AA on chalk for small text */
+  --color-tag-deep: #a5340b; /* AA on chalk-2 (the darker beige) */
   --color-denim: #24406b;
   --color-olive: #5b6b3a;
   --color-muted: #5d5a53; /* AA on chalk */
@@ -780,5 +781,31 @@ html[data-tier="c"] .reel-still {
   }
   to {
     --sew: 1;
+  }
+}
+
+/* Bigger tap area for small inline links (breadcrumbs, footer text links)
+   without changing the layout: an invisible box around the link. */
+.tap {
+  position: relative;
+}
+.tap::after {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+
+/* A product opened from search (/bags/<category>#<ref>): clear of the header,
+   with a short brass ring so the eye finds it. */
+.item-card {
+  scroll-margin-top: 6rem;
+}
+.item-card:target {
+  animation: found 2.4s var(--ease-snap) both;
+}
+@keyframes found {
+  0%,
+  60% {
+    box-shadow: 0 0 0 4px var(--color-brass);
   }
 }

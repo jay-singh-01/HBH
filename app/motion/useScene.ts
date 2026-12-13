@@ -10,7 +10,10 @@ import { getTier } from "./tier";
 export function useScene(
   ref: RefObject<HTMLElement | null>,
   loader: () => Promise<{ setup: SceneSetup }>,
-  opts: { allowTierC?: boolean } = {},
+  opts: {
+    allowTierC?: boolean;
+    /** Start only when within a screen of view. */ near?: boolean;
+  } = {},
 ) {
   useEffect(() => {
     const el = ref.current;
@@ -18,24 +21,41 @@ export function useScene(
     if (!el || (tier === "c" && !opts.allowTierC)) return;
     let cancelled = false;
     let revert: (() => void) | undefined;
-    Promise.all([loadGsap(), loader()])
-      .then(([g, mod]) => {
-        if (cancelled) return;
-        let cleanup: void | (() => void);
-        const ctx = g.gsap.context(() => {
-          cleanup = mod.setup(el, g, tier);
-        }, el);
-        revert = () => {
-          cleanup?.();
-          ctx.revert();
-        };
-        el.dataset.motion = "ready";
-      })
-      .catch(() => {
-        /* motion is an enhancement: the content is already there */
-      });
+    const start = () =>
+      Promise.all([loadGsap(), loader()])
+        .then(([g, mod]) => {
+          if (cancelled) return;
+          let cleanup: void | (() => void);
+          const ctx = g.gsap.context(() => {
+            cleanup = mod.setup(el, g, tier);
+          }, el);
+          revert = () => {
+            cleanup?.();
+            ctx.revert();
+          };
+          el.dataset.motion = "ready";
+        })
+        .catch(() => {
+          /* motion is an enhancement: the content is already there */
+        });
+    // Scenes further down the page start when they come within a screen of
+    // view, so the first load does only the hero's work.
+    let io: IntersectionObserver | undefined;
+    if (opts.near && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io?.disconnect();
+            void start();
+          }
+        },
+        { rootMargin: "100% 0px" },
+      );
+      io.observe(el);
+    } else void start();
     return () => {
       cancelled = true;
+      io?.disconnect();
       revert?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

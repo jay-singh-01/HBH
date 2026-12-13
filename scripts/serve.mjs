@@ -1,6 +1,7 @@
 /**
  * Static server for build/client that behaves like Netlify: real files first,
- * then /path/index.html, then the SPA fallback. Used by `npm run preview` and tests.
+ * then /path/index.html, then 404.html with a 404 status (or the SPA fallback
+ * before a build has made one). Used by `npm run preview` and tests.
  */
 import http from "node:http";
 import fs from "node:fs";
@@ -40,7 +41,13 @@ http
     const url = new URL(req.url, "http://x");
     let file = resolve(url.pathname);
     let status = 200;
-    if (!file) file = path.join(root, "__spa-fallback.html");
+    // Like Vercel and Netlify: an address with no file gets 404.html (the app
+    // shell) with a 404 status, so the app shows its not-found page.
+    if (!file) {
+      const notFound = path.join(root, "404.html");
+      file = fs.existsSync(notFound) ? notFound : path.join(root, "__spa-fallback.html");
+      status = fs.existsSync(notFound) ? 404 : 200;
+    }
     if (!fs.existsSync(file)) {
       res.writeHead(404).end("Not found");
       return;

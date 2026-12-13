@@ -33,8 +33,7 @@ export function loader() {
 
 export const meta: Route.MetaFunction = () =>
   seo({
-    title:
-      "Hinglaj Bags | Bag wholesaler in Durgad Bail, Hubballi: school bags, trolleys, handbags",
+    title: "Hinglaj Bags | Bag wholesale and retail in Durgad Bail, Hubballi",
     description:
       "Bag wholesale and retail in Durgad Bail, Hubballi (Hubli). School bags, college backpacks, trolley bags, handbags, wallets and more for shops, schools and families across North Karnataka. Rates on WhatsApp.",
     path: "/",
@@ -57,7 +56,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <StitchByStitch />
       <section aria-labelledby="brands-title" className="cv-auto bg-chalk-2 pt-20">
         <div className="wrap">
-          <p className="kicker text-tag-dark">{t.brands.kicker}</p>
+          <p className="kicker text-tag-deep">{t.brands.kicker}</p>
           <h2 id="brands-title" className="mt-3 text-[clamp(2.4rem,9.5vw,5rem)]">
             {t.brands.title}
           </h2>

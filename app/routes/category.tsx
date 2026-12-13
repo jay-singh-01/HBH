@@ -25,7 +25,8 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
   const c = loaderData && categoryBySlug(loaderData.slug);
   if (!c) return [{ title: "Not found | Hinglaj Bags" }];
   return seo({
-    title: `${c.name} wholesale in Hubballi | Hinglaj Bags`,
+    // Long names use the short form, so Google shows the whole title.
+    title: `${c.name.length > 30 ? c.name.split(",")[0] : c.name} wholesale in Hubballi | Hinglaj Bags`,
     description: `${c.story.split(". ")[0]}. Bulk and retail at Hinglaj Bags, Durgad Bail, Hubballi.`,
     path: `/bags/${c.slug}`,
     image: `/og/bags-${c.slug}.jpg`,
@@ -48,11 +49,11 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
         <div className="wrap grid items-end gap-8 md:grid-cols-[1.2fr_1fr]">
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-dark">
-              <Link to="/" className="hover:underline">
+              <Link to="/" className="tap hover:underline">
                 Home
               </Link>{" "}
               <span className="text-brass">⟶</span>{" "}
-              <Link to="/bags" className="hover:underline">
+              <Link to="/bags" className="tap hover:underline">
                 Bags
               </Link>{" "}
               <span className="text-brass">⟶</span>{" "}

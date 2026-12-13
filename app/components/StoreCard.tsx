@@ -141,7 +141,7 @@ export function StoreCard({ level = 3 }: { level?: 2 | 3 }) {
             href={mapsPlaceUrl}
             target="_blank"
             rel="noopener"
-            className="mt-4 inline-block text-sm text-brass underline underline-offset-4"
+            className="tap mt-4 inline-block text-sm text-brass underline underline-offset-4"
           >
             {t.actions.reviews}
           </a>

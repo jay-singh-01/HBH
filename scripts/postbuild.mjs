@@ -145,3 +145,12 @@ fs.writeFileSync(path.join(client, "sw.js"), sw);
 console.log(
   `postbuild: sw.js (${precache.length} precached files + ${shellPages.length} pages, version ${version})`,
 );
+
+// 404.html: hosts (Vercel, Netlify) serve it with a 404 status for any address
+// that has no file. It is the app shell, so the app then shows its own
+// "not found" page with the header and footer.
+const fallback = path.join(client, "__spa-fallback.html");
+if (fs.existsSync(fallback)) {
+  fs.copyFileSync(fallback, path.join(client, "404.html"));
+  console.log("postbuild: 404.html");
+}

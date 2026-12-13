@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { categoryBySlug } from "@content/categories";
 import { t } from "@content/strings";
 import type { Item } from "~/lib/catalogue-types";
@@ -7,12 +8,17 @@ import { AddToList } from "./AddToList";
 import { AskButton } from "./AskButton";
 import { Picture } from "./Picture";
 import { RepNote } from "./CategoryPhoto";
+import { QuickView } from "./QuickView";
 
 /** One catalogue item: picture, caption, chips, quantity + add, ask. */
 export function ItemCard({ item }: { item: Item }) {
   const cat = categoryBySlug(item.category);
+  const [open, setOpen] = useState(false);
   return (
-    <article className="grid grid-cols-[minmax(0,36%)_minmax(0,1fr)] overflow-hidden rounded-[22px] bg-white shadow-[0_1px_0_rgb(16_17_20/.06),0_12px_30px_-18px_rgb(16_17_20/.35)] ring-1 ring-ink/5 sm:flex sm:flex-col">
+    <article
+      id={item.id}
+      className="item-card grid grid-cols-[minmax(0,36%)_minmax(0,1fr)] overflow-hidden rounded-[22px] bg-white shadow-[0_1px_0_rgb(16_17_20/.06),0_12px_30px_-18px_rgb(16_17_20/.35)] ring-1 ring-ink/5 sm:flex sm:flex-col"
+    >
       <div className="relative min-w-0">
         {item.img ? (
           <>
@@ -51,6 +57,19 @@ export function ItemCard({ item }: { item: Item }) {
           <span className="chip absolute top-3 right-3 bg-brass text-ink">
             {t.carousel.moq(cat.moq)}
           </span>
+        )}
+        {item.img && (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-haspopup="dialog"
+            aria-label={`${t.item.quickView}: ${item.name}`}
+            className="group/qv absolute inset-0 flex items-end justify-end p-2 sm:p-3"
+          >
+            <span className="chip bg-ink/80 text-[11px] text-chalk backdrop-blur-sm transition-transform group-hover/qv:scale-105 sm:text-[12px]">
+              {t.item.quickView}
+            </span>
+          </button>
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3.5 sm:gap-3 sm:p-4">
@@ -93,6 +112,8 @@ export function ItemCard({ item }: { item: Item }) {
           />
         </div>
       </div>
+      {/* Mounted only when opened, so a grid of 30 cards stays light. */}
+      {open && <QuickView item={item} onClose={() => setOpen(false)} />}
     </article>
   );
 }

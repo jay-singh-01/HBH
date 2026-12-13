@@ -1,10 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { t } from "@content/strings";
 import type { Item } from "~/lib/catalogue-types";
 import { swatch } from "~/lib/colours";
 import { ItemCard } from "./ItemCard";
 
 type Facet = "brand" | "colour" | "size";
+const FACETS: Facet[] = ["brand", "colour", "size"];
+const NONE: Record<Facet, string | null> = { brand: null, colour: null, size: null };
 
 /** Catalogue grid filterable by brand, colour and size. */
 export function CatalogueGrid({
@@ -14,11 +16,7 @@ export function CatalogueGrid({
   items: Item[];
   facets?: Facet[];
 }) {
-  const [sel, setSel] = useState<Record<Facet, string | null>>({
-    brand: null,
-    colour: null,
-    size: null,
-  });
+  const [sel, setSel] = useState<Record<Facet, string | null>>(NONE);
   const options = useMemo(() => {
     const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
     return {
@@ -27,6 +25,28 @@ export function CatalogueGrid({
       size: uniq(items.flatMap((i) => i.sizes)),
     } satisfies Record<Facet, string[]>;
   }, [items]);
+  // Filters live in the address (?brand=VIP&size=Large), so Back restores them
+  // and a filtered link can be shared. Read after mount: the prerendered HTML
+  // is the unfiltered list, and hydration must match it.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const next = { ...NONE };
+    for (const f of FACETS) {
+      const v = q.get(f);
+      if (v && options[f].includes(v)) next[f] = v;
+    }
+    if (FACETS.some((f) => next[f])) setSel(next);
+  }, [options]);
+  const choose = (next: Record<Facet, string | null>) => {
+    setSel(next);
+    const url = new URL(window.location.href);
+    for (const f of FACETS) {
+      if (next[f]) url.searchParams.set(f, next[f]!);
+      else url.searchParams.delete(f);
+    }
+    // replaceState keeps the router's history state: no navigation, no refetch.
+    window.history.replaceState(window.history.state, "", url);
+  };
   const shown = items.filter(
     (i) =>
       (!sel.brand || i.brand === sel.brand) &&
@@ -56,7 +76,7 @@ export function CatalogueGrid({
                       key={o ?? "all"}
                       type="button"
                       aria-pressed={on}
-                      onClick={() => setSel((s) => ({ ...s, [f]: o }))}
+                      onClick={() => choose({ ...sel, [f]: o })}
                       className={`flex min-h-11 items-center gap-2 rounded-full px-4 text-[.95rem] font-medium whitespace-nowrap ring-1 transition-colors ${on ? "bg-ink text-chalk ring-ink" : "bg-white ring-ink/15 hover:ring-ink/40"}`}
                     >
                       {f === "colour" && o && (
@@ -79,7 +99,7 @@ export function CatalogueGrid({
           <button
             type="button"
             className="ml-3 underline underline-offset-4"
-            onClick={() => setSel({ brand: null, colour: null, size: null })}
+            onClick={() => choose(NONE)}
           >
             {t.item.reset}
           </button>

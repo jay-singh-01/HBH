@@ -125,3 +125,15 @@ Every choice made while building, newest last within each section. Defaults from
 - Representative photos carry a small "Representative photo" label on the image itself.
 - The green "Wholesale rates on WhatsApp" pill appears only once a WhatsApp number is set in `content/store.ts`; until then the line reads "Wholesale and retail · open 6 days a week" (computed from the hours).
 - Tags: `og:image` (absolute, from `SITE_URL`), `og:image:secure_url` on https, `og:image:type`, width, height and `og:image:alt`, plus the Twitter large-image card.
+
+## QA fixes on the restored v1 (December 2026)
+
+From the live audit of hbh-kappa.vercel.app:
+
+- **Canonical address:** `SITE_URL`, else Netlify's `URL`, else Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Without it every canonical, `og:image`, sitemap entry and JSON-LD URL said `http://localhost:5173`, and WhatsApp previews had no picture.
+- **`vercel.json`:** static output from `build/client`; `404.html` (the app shell, copied in postbuild) gives unknown addresses a real 404 status; long caching for `/assets`, a week for `/img` and `/media`, a day for `/og`; security headers (CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy). `netlify.toml` stays for Netlify.
+- **Catalogue:** fixed four bad colour values. Products without their own photo are hidden where their category has photographed ones; a category with none (Kids' bags) uses its category photo, labelled "Representative photo". No more "Photo coming soon" tiles.
+- **Filters** live in the address (`?brand=VIP&size=Large`), read after hydration, written with `history.replaceState`, so Back keeps them and links can be shared.
+- **Small fixes:** "Brand wall" label contrast (5.35:1), shorter titles, past "need by" dates flagged and left out of the message, bigger tap areas for breadcrumbs and footer links (`.tap`).
+- **Performance:** the carousel measured each tag's size inside its scroll render loop (a forced layout per tag per frame); sizes are now measured once per build. The carousel scene starts when it comes within a screen of view. The service worker registers when the page is idle and never with Data Saver on.
+- **Added:** a quick view sheet on every product (mounted only when opened), "Find a bag" search on /bags (every word must match name, brand, category or colour; results jump to the product, which gets a brief brass ring), and smarter colour swatches.

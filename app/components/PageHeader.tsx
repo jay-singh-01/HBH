@@ -44,7 +44,7 @@ export function PageHeader({
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-dark">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
-                <Link to="/" className="underline-offset-4 hover:underline">
+                <Link to="/" className="tap underline-offset-4 hover:underline">
                   Home
                 </Link>
               </li>
@@ -58,7 +58,7 @@ export function PageHeader({
                       {c.name}
                     </span>
                   ) : (
-                    <Link to={c.path} className="underline-offset-4 hover:underline">
+                    <Link to={c.path} className="tap underline-offset-4 hover:underline">
                       {c.name}
                     </Link>
                   )}

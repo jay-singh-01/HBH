@@ -62,7 +62,7 @@ export function Footer() {
             <OpenBadge />
             <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-[.95rem]">
               <a
-                className="underline underline-offset-4"
+                className="tap underline underline-offset-4"
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener"
@@ -70,12 +70,12 @@ export function Footer() {
                 {t.actions.directions}
               </a>
               {telUrl && (
-                <a className="underline underline-offset-4" href={telUrl}>
+                <a className="tap underline underline-offset-4" href={telUrl}>
                   {store.phone}
                 </a>
               )}
               <a
-                className="underline underline-offset-4"
+                className="tap underline underline-offset-4"
                 href={mapsPlaceUrl}
                 target="_blank"
                 rel="noopener"
@@ -111,7 +111,7 @@ export function Footer() {
             <ul className="space-y-1">
               {NAV.map((n) => (
                 <li key={n.to}>
-                  <Link to={n.to} className="inline-block py-1.5 hover:text-brass">
+                  <Link to={n.to} className="inline-flex min-h-11 items-center hover:text-brass">
                     {n.label}
                   </Link>
                 </li>
@@ -125,7 +125,10 @@ export function Footer() {
             <ul className="space-y-1">
               {categories.slice(0, 7).map((c) => (
                 <li key={c.slug}>
-                  <Link to={`/bags/${c.slug}`} className="inline-block py-1.5 hover:text-brass">
+                  <Link
+                    to={`/bags/${c.slug}`}
+                    className="inline-flex min-h-11 items-center hover:text-brass"
+                  >
                     {c.name}
                   </Link>
                 </li>
@@ -136,7 +139,7 @@ export function Footer() {
         <div className="mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-dashed border-chalk/20 pt-6 text-sm text-muted-dark">
           <p>
             © {site.brandName} · <span lang="kn">{t.script.hubballiKn}</span> · {t.footer.made} ·{" "}
-            <Link to="/credits" className="underline underline-offset-4 hover:text-brass">
+            <Link to="/credits" className="tap underline underline-offset-4 hover:text-brass">
               Photo credits
             </Link>
           </p>

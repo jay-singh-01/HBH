@@ -1,14 +1,25 @@
 import type { Route } from "./+types/bags";
 import { categories } from "@content/categories";
 import { t } from "@content/strings";
-import { categoryCounts } from "~/lib/catalogue.server";
+import { allItems, categoryCounts } from "~/lib/catalogue.server";
 import { breadcrumbJsonLd, meta as seo } from "~/lib/seo";
 import { PageHeader } from "~/components/PageHeader";
 import { CategoryTag } from "~/components/CategoryTag";
 import { JsonLd } from "~/components/JsonLd";
+import { BagSearch } from "~/components/BagSearch";
 
 export function loader() {
-  return { counts: categoryCounts() };
+  return {
+    counts: categoryCounts(),
+    // A slim index for the search box: no photos, so it stays small.
+    search: allItems().map((i) => ({
+      id: i.id,
+      name: i.name,
+      brand: i.brand,
+      category: i.category,
+      colours: i.colours,
+    })),
+  };
 }
 
 export const meta: Route.MetaFunction = () =>
@@ -30,6 +41,11 @@ export default function Bags({ loaderData }: Route.ComponentProps) {
         crumbs={[{ name: "Bags", path: "/bags" }]}
         script={t.script.bagKn}
       />
+      <section className="tex-canvas pt-8">
+        <div className="wrap">
+          <BagSearch rows={loaderData.search} />
+        </div>
+      </section>
       <section className="tex-canvas py-12">
         <ul className="wrap grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4">
           {categories.map((c, i) => (
