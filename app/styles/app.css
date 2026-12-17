@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "./maison.css";
 @import "@fontsource-variable/anek-latin/wght.css";
 
 /* Metric-matched fallbacks (size-adjust + ascent/descent from the real fonts,
@@ -52,26 +55,27 @@
 
 /* ───────────────────────── Design tokens ───────────────────────── */
 @theme {
-  --color-ink: #101114;
-  --color-ink-2: #1a1b1f;
-  --color-ink-3: #26272d;
-  --color-chalk: #f4f1ea;
-  --color-chalk-2: #e9e4d8;
+  --color-ink: #0b0908;
+  --color-ink-2: #15110e;
+  --color-ink-3: #231c17;
+  --color-chalk: #f7f1e7;
+  --color-chalk-2: #ede3d2;
   --color-leather: #8b5a2b;
   --color-leather-dark: #3a2414;
   --color-tan: #c68a4e;
-  --color-brass: #d4a537;
-  --color-brass-dark: #9c7520;
-  --color-tag: #ff5b24;
-  --color-tag-dark: #c63d0f; /* AA on chalk for small text */
-  --color-tag-deep: #a5340b; /* AA on chalk-2 (the darker beige) */
-  --color-denim: #24406b;
+  --color-brass: #e0b872;
+  --color-brass-dark: #8f6a2c;
+  --color-tag: #ff5c7a;
+  --color-tag-dark: #c2183f; /* AA on chalk for small text */
+  --color-tag-deep: #a3122f; /* AA on chalk-2 (the darker beige) */
+  --color-denim: #3a2a4f;
   --color-olive: #5b6b3a;
   --color-muted: #5d5a53; /* AA on chalk */
   --color-muted-dark: #a9a49a; /* AA on ink */
   --color-whatsapp: #25d366;
 
-  --font-display: "Bricolage Grotesque Variable", "Bricolage Fallback", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Bricolage Grotesque Variable", Georgia, serif;
+  --font-grotesk: "Bricolage Grotesque Variable", "Bricolage Fallback", system-ui, sans-serif;
   --font-sans:
     "Anek Latin Variable", "Anek Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-kn: "Anek Kannada", "Noto Sans Kannada", sans-serif;
@@ -88,6 +92,7 @@
   --radius-tag: 14px;
   --shadow-tag: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 10px 24px -12px rgb(16 17 20 / 0.45);
   --shadow-lift: 0 18px 40px -18px rgb(16 17 20 / 0.55);
+  --shadow-glow: 0 0 0 1px rgb(224 184 114 / 0.35), 0 20px 60px -20px rgb(224 184 114 / 0.55);
 }
 
 /* ───────────────────────── Base ───────────────────────── */
@@ -121,16 +126,19 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     line-height: 0.95;
-    font-weight: 750;
+    font-weight: 520;
+    font-variation-settings:
+      "opsz" 144,
+      "SOFT" 30;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid var(--color-brass);
+    outline: 3px solid var(--color-tag);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -205,7 +213,8 @@
   .tex-ink {
     background-color: var(--color-ink);
     background-image:
-      radial-gradient(100% 60% at 50% 0%, rgb(36 64 107 / 0.35), transparent 70%),
+      radial-gradient(90% 55% at 15% 0%, rgb(224 184 114 / 0.16), transparent 70%),
+      radial-gradient(70% 50% at 100% 30%, rgb(255 92 122 / 0.1), transparent 70%),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
   }
 
@@ -282,6 +291,7 @@
     border-radius: 999px;
     font-weight: 650;
     font-size: 1.0625rem;
+    letter-spacing: 0.01em;
     line-height: 1.1;
     text-align: center;
     transition:
@@ -295,14 +305,39 @@
     transform: scale(0.96);
   }
   .btn-primary {
-    background: var(--color-tag);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(120deg, #f3d9a4, var(--color-brass) 45%, #c8954a);
     color: var(--color-ink);
     box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.35) inset,
-      0 10px 24px -10px rgb(255 91 36 / 0.7);
+      0 1px 0 rgb(255 255 255 / 0.5) inset,
+      0 14px 34px -12px rgb(224 184 114 / 0.75);
   }
-  .btn-primary:hover {
-    background: #ff7244;
+  /* A light sweep crosses the gold on hover. */
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.65) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 700ms var(--ease-snap);
+  }
+  @media (hover: hover) {
+    .btn-primary:hover::after {
+      transform: translateX(120%);
+    }
+    .btn-primary:hover {
+      box-shadow:
+        0 1px 0 rgb(255 255 255 / 0.5) inset,
+        0 18px 44px -12px rgb(224 184 114 / 0.95);
+    }
   }
   .btn-ghost {
     background: transparent;
@@ -337,7 +372,8 @@
 
   .outline-num {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 400;
+    font-style: italic;
     line-height: 0.8;
     -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 1.5px currentColor;

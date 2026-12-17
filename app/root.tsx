@@ -21,6 +21,7 @@ import { Footer } from "./components/Footer";
 import { StitchProgress } from "./components/StitchProgress";
 import { PullToRefresh } from "./components/PullToRefresh";
 import { ServiceWorker } from "./components/ServiceWorker";
+import { Fx } from "./components/Fx";
 import { t } from "@content/strings";
 import { meta as seoMeta } from "./lib/seo";
 
@@ -51,7 +52,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#101114" />
+        <meta name="theme-color" content="#0b0908" />
         <meta name="color-scheme" content="light" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -107,6 +108,7 @@ export default function App() {
       <BottomBar />
       <PullToRefresh />
       <ServiceWorker />
+      <Fx />
     </MotionProvider>
   );
 }

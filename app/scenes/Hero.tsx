@@ -1,106 +1,150 @@
-import { heroScript } from "./hero-script.generated";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { categories, categoryBySlug } from "@content/categories";
 import { t } from "@content/strings";
 import { priceListMessage } from "~/lib/messages";
+import type { ImageInfo } from "~/lib/images";
 import { useScene } from "~/motion/useScene";
 import { getTier } from "~/motion/tier";
 import { AskButton } from "~/components/AskButton";
 import { CategoryPhoto } from "~/components/CategoryPhoto";
-import { ArrowIcon, PinIcon, TiltIcon } from "~/components/Icons";
-import { HeroBag } from "./HeroBag";
+import { Picture } from "~/components/Picture";
+import { ArrowIcon, PinIcon } from "~/components/Icons";
 
-/** The five departments that burst out of the bag. */
+/** The five departments shown under the hero. */
 const BURST = ["college-backpacks", "trolley-bags", "ladies-handbags", "wallets", "duffel-bags"];
 
+export interface HeroShot {
+  img: ImageInfo;
+  alt: string;
+}
+
 /**
- * S1 "Unpack the market". Real content is in the HTML from the first byte;
- * the unzip choreography is layered on by hero.motion.ts (tier A pins it,
- * tier B scrubs it unpinned, tier C keeps it static).
+ * Where each floating photo sits around the headline (desktop), as
+ * [left %, top %, width rem, depth, tilt deg]. Depth drives cursor parallax
+ * and how far each card flies apart on scroll.
  */
-export function Hero({ heroLine }: { heroLine?: string }) {
+const ORBIT: [number, number, number, number, number][] = [
+  [4, 16, 11, 0.9, -8],
+  [70, 8, 13, 0.6, 6],
+  [82, 52, 10, 1.1, -5],
+  [58, 66, 12, 0.75, 9],
+  [10, 64, 9.5, 1.25, 7],
+  [36, 4, 8, 1.4, -4],
+  [30, 74, 8.5, 1.5, -10],
+];
+
+/**
+ * S1 "The maison". Real content is in the HTML from the first byte; the
+ * entrance is CSS (plays under the splash), the scroll choreography is
+ * layered on by hero.motion.ts (tier A pins, tier B scrubs, tier C static).
+ */
+export function Hero({ heroLine, shots = [] }: { heroLine?: string; shots?: HeroShot[] }) {
   const ref = useRef<HTMLElement>(null);
   useScene(ref, () => import("./hero.motion"));
+  useParallax(ref);
+  const photos = shots.slice(0, ORBIT.length);
   return (
     <section
       ref={ref}
       id="hero"
       aria-labelledby="hero-title"
-      className="tex-ink relative isolate overflow-hidden text-chalk"
+      className="hero-maison relative isolate overflow-hidden bg-ink text-chalk"
     >
-      {/* supergraphic */}
-      <svg
+      <div aria-hidden="true" className="aurora -z-10">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div aria-hidden="true" className="hero-grid -z-10" />
+
+      {/* Giant wordmark drifting behind everything. */}
+      <p
         aria-hidden="true"
-        viewBox={heroScript.viewBox}
-        className="hero-script pointer-events-none absolute top-[8svh] -right-[12%] -z-10 h-auto w-[min(142vw,71rem)] fill-chalk/[.035]"
+        className="hero-wordmark pointer-events-none absolute bottom-[-0.12em] left-0 -z-10 font-display text-[clamp(8rem,34vw,30rem)] leading-none whitespace-nowrap italic"
       >
-        <path d={heroScript.d} />
-      </svg>
-      <div className="hero-pin wrap relative flex min-h-[100svh] flex-col pt-[max(5.5rem,calc(env(safe-area-inset-top)+4.75rem))] pb-6 lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-10 lg:pt-28">
-        <div className="hero-copy relative z-10">
-          <p className="kicker intro-rise text-brass">{t.hero.kicker}</p>
-          <h1
-            id="hero-title"
-            className="hero-title mt-4 text-[clamp(2.65rem,11.4vw,6.4rem)] leading-[.92]"
-          >
-            {t.hero.headline.map((line, i) => (
-              <span
-                key={line}
-                className={`block ${i === 1 ? "text-brass" : ""} ${i === 2 ? "text-[.62em] leading-[1.05] text-chalk/75" : ""}`}
-              >
-                {line}
-              </span>
-            ))}
-          </h1>
-          <p className="intro-rise mt-4 hidden max-w-md text-lg text-chalk/75 lg:block">
-            {heroLine ? `${heroLine} ${t.hero.sub}` : t.hero.sub}
-          </p>
-          <div className="mt-7 hidden flex-wrap gap-3 lg:flex">
-            <HeroCtas />
-          </div>
-        </div>
+        Hinglaj&nbsp;Hinglaj&nbsp;Hinglaj
+      </p>
 
-        <div className="hero-stage relative mx-auto mt-2 w-[min(84vw,30rem)] flex-1 [perspective:900px] lg:mt-0 lg:w-full lg:max-w-[34rem]">
-          <div
-            className="hero-tilt relative h-full"
-            style={{
-              transform: "rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))",
-              transition: "transform 400ms var(--ease-snap)",
-            }}
-          >
-            <div className="intro-bag relative">
-              <HeroBag />
-              {/* luggage tag on the handle, cycling ಚೀಲ → Bags → थैला */}
-              <div className="hero-tag absolute top-[30%] right-[8%] origin-top" aria-hidden="true">
-                <span className="mx-auto block h-7 w-px bg-chalk/60" />
-                <span
-                  className="tag-card block w-[5.6rem] px-2 pt-6 pb-2 text-center"
-                  style={{ animation: "swing 3.6s ease-in-out infinite" }}
-                >
-                  <span className="tag-hole" style={{ top: 6, ["--hole" as string]: "5px" }} />
-                  <span className="cycle h-[1.5em] text-[1.35rem] leading-[1.5em] font-bold">
-                    <span lang="kn">{t.script.bagKn}</span>
-                    <span>Bags</span>
-                    <span lang="hi">{t.script.bagHi}</span>
-                  </span>
-                  <span className="block font-mono text-[9px] tracking-[.25em] text-muted">
-                    HBX
-                  </span>
-                </span>
+      {/* Floating photo constellation. */}
+      <ul aria-hidden="true" className="hero-orbit pointer-events-none absolute inset-0 -z-[5]">
+        {photos.map((p, i) => {
+          const [x, y, w, depth, tilt] = ORBIT[i]!;
+          return (
+            <li
+              key={p.img.base}
+              className="orbit-card absolute"
+              style={
+                {
+                  left: `${x}%`,
+                  top: `${y}%`,
+                  width: `${w}rem`,
+                  "--depth": depth,
+                  "--tilt": `${tilt}deg`,
+                  "--i": i,
+                } as React.CSSProperties
+              }
+            >
+              <div className="orbit-float">
+                <div className="orbit-inner overflow-hidden rounded-[1.4rem] bg-ink-3 ring-1 ring-brass/30">
+                  <Picture
+                    img={p.img}
+                    alt=""
+                    art="backpack"
+                    aspect="4 / 5"
+                    sizes="14rem"
+                    eager={i < 3}
+                  />
+                </div>
               </div>
-            </div>
-          </div>
-          <TiltButton />
-        </div>
+            </li>
+          );
+        })}
+      </ul>
 
-        <div className="relative z-10 mt-4 lg:hidden">
-          <div className="flex flex-col gap-2.5">
-            <HeroCtas />
-          </div>
-          <p lang="hi" className="mt-3 text-center text-[.95rem] text-chalk/60">
-            {t.script.traderLineHi}
-          </p>
+      <div className="hero-pin wrap relative flex min-h-[100svh] flex-col items-center justify-center pt-[max(6rem,calc(env(safe-area-inset-top)+5rem))] pb-16 text-center">
+        <p className="kicker hero-rise text-brass" style={{ ["--d" as string]: "0ms" }}>
+          {t.hero.kicker}
+        </p>
+        <h1 id="hero-title" className="hero-title mt-6 w-full">
+          {t.hero.headline.map((line, i) => (
+            <span
+              key={line}
+              className={
+                i === 0
+                  ? "hero-line block text-[clamp(3.1rem,11vw,8.5rem)] leading-[.9]"
+                  : i === 1
+                    ? "hero-line text-gold block pb-[.08em] text-[clamp(2.6rem,10vw,7.75rem)] leading-[.95] italic"
+                    : "hero-line mt-5 block font-sans text-[clamp(.95rem,2.6vw,1.2rem)] font-semibold tracking-[.32em] text-chalk/70 uppercase"
+              }
+              style={{ ["--d" as string]: `${120 + i * 140}ms` }}
+            >
+              {line}
+            </span>
+          ))}
+        </h1>
+        <p
+          className="hero-rise mt-7 max-w-xl text-lg text-chalk/75"
+          style={{ ["--d" as string]: "560ms" }}
+        >
+          {heroLine ? `${heroLine} ${t.hero.sub}` : t.hero.sub}
+        </p>
+        <div
+          className="hero-rise mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+          style={{ ["--d" as string]: "700ms" }}
+        >
+          <HeroCtas />
+        </div>
+        <p
+          lang="hi"
+          className="hero-rise mt-4 text-[.95rem] text-chalk/55"
+          style={{ ["--d" as string]: "820ms" }}
+        >
+          {t.script.traderLineHi}
+        </p>
+        <div aria-hidden="true" className="scroll-cue mt-12 hidden md:block">
+          <span>{t.hero.scrollHint}</span>
+          <i />
         </div>
       </div>
     </section>
@@ -112,14 +156,14 @@ function HeroCtas() {
     <>
       <AskButton
         message={priceListMessage()}
-        className="btn btn-primary text-[1.08rem]"
+        className="btn btn-primary magnetic text-[1.08rem]"
         labels={{
           whatsapp: t.actions.getPriceList,
           call: "Call for today's rates",
           directions: "Directions to the shop",
         }}
       />
-      <Link to="/visit" className="btn btn-ghost text-chalk">
+      <Link to="/visit" className="btn btn-ghost magnetic text-chalk">
         <PinIcon size={20} />
         {t.actions.visitShop}
       </Link>
@@ -127,112 +171,101 @@ function HeroCtas() {
   );
 }
 
-/** Device tilt only after an explicit tap (iOS needs a permission prompt). */
-function TiltButton() {
-  const [show, setShow] = useState(false);
-  const [on, setOn] = useState(false);
+/** Cursor parallax for the photo constellation (fine pointers, tiers A/B). */
+function useParallax(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
-    const touch = matchMedia("(hover: none)").matches;
-    setShow(touch && getTier() === "a" && typeof DeviceOrientationEvent !== "undefined");
-  }, []);
-  useEffect(() => {
-    if (!on) return;
-    const el = document.querySelector<HTMLElement>(".hero-tilt");
+    const el = ref.current;
+    if (!el || getTier() === "c" || !matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return;
     let raf = 0;
-    const onTilt = (e: DeviceOrientationEvent) => {
-      if (raf || !el) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const ry = Math.max(-10, Math.min(10, (e.gamma ?? 0) / 3));
-        const rx = Math.max(-10, Math.min(10, ((e.beta ?? 45) - 45) / -4));
-        el.style.setProperty("--rx", `${rx}deg`);
-        el.style.setProperty("--ry", `${ry}deg`);
-      });
+    let tx = 0,
+      ty = 0,
+      cx = 0,
+      cy = 0;
+    const tick = () => {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      el.style.setProperty("--mx", cx.toFixed(4));
+      el.style.setProperty("--my", cy.toFixed(4));
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.0005 ? requestAnimationFrame(tick) : 0;
     };
-    window.addEventListener("deviceorientation", onTilt);
-    return () => window.removeEventListener("deviceorientation", onTilt);
-  }, [on]);
-  if (!show) return null;
-  return (
-    <button
-      type="button"
-      className="absolute bottom-1 left-0 flex min-h-11 items-center gap-1.5 rounded-full bg-chalk/10 px-3 text-sm text-chalk/80"
-      aria-pressed={on}
-      onClick={async () => {
-        const D = DeviceOrientationEvent as unknown as {
-          requestPermission?: () => Promise<string>;
-        };
-        try {
-          if (D.requestPermission && (await D.requestPermission()) !== "granted") return;
-          setOn((v) => !v);
-        } catch {
-          /* denied */
-        }
-      }}
-    >
-      <TiltIcon size={18} /> {on ? t.actions.tiltOn : t.actions.turnOnTilt}
-    </button>
-  );
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - 0.5;
+      ty = (e.clientY - r.top) / r.height - 0.5;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    el.addEventListener("pointermove", onMove);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, [ref]);
 }
 
-/** The grid the categories settle into after bursting out of the bag. */
+/** The five departments, as tall editorial cards that tilt toward the cursor. */
 export function Unpacked({ counts }: { counts: Record<string, number> }) {
   const ref = useRef<HTMLElement>(null);
-  useScene(ref, () => import("./unpacked.motion"));
+  useScene(ref, () => import("./unpacked.motion"), { near: true });
   return (
     <section
       ref={ref}
       aria-labelledby="unpacked-title"
-      className="tex-ink relative pt-6 pb-16 text-chalk"
+      className="relative bg-ink pt-24 pb-24 text-chalk"
     >
       <div className="wrap">
-        <h2 id="unpacked-title" className="kicker text-brass">
-          {t.hero.unpacked}
-        </h2>
-        <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {BURST.map((slug) => {
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="kicker text-brass">{t.hero.unpacked}</p>
+            <h2 id="unpacked-title" className="mt-4 text-[clamp(2.6rem,8vw,5.5rem)]">
+              The <em className="text-gold">whole</em> market,
+              <br />
+              in one lane.
+            </h2>
+          </div>
+          <Link to="/bags" className="btn btn-ghost magnetic text-chalk">
+            All {categories.length} categories <ArrowIcon size={20} />
+          </Link>
+        </div>
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-5">
+          {BURST.map((slug, i) => {
             const c = categoryBySlug(slug)!;
             return (
-              <li key={slug} className="burst-tile">
+              <li key={slug} className={`burst-tile ${i % 2 ? "lg:translate-y-16" : ""}`}>
                 <Link
                   to={`/bags/${slug}`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-[22px] bg-chalk p-3 text-ink transition-transform active:scale-[.97]"
+                  className="tilt-card group relative block overflow-hidden rounded-[1.6rem] bg-ink-3 ring-1 ring-chalk/10"
                 >
-                  <span className="font-mono text-[10px] tracking-widest text-muted">
-                    HBX · {c.code}
-                  </span>
-                  <span className="relative -mx-3 my-2 block aspect-[4/3] overflow-hidden">
-                    <span className="absolute inset-0 block transition-transform duration-500 group-hover:scale-[1.04]">
+                  <span className="block aspect-[3/4] overflow-hidden">
+                    <span className="block h-full transition-transform duration-[1200ms] ease-[var(--ease-snap)] group-hover:scale-[1.08]">
                       <CategoryPhoto
                         category={c}
-                        sizes="(min-width: 1024px) 16vw, 45vw"
+                        sizes="(min-width: 1024px) 20vw, 45vw"
                         note={false}
                       />
                     </span>
                   </span>
-                  <span className="font-display text-lg leading-tight font-bold">
-                    {c.name.split(" &")[0]}
-                  </span>
-                  <span className="text-sm text-muted">
-                    {counts[slug] ? t.carousel.items(counts[slug]) : c.short}
+                  <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 p-4">
+                    <span className="block font-mono text-[11px] tracking-[.3em] text-brass">
+                      {String(i + 1).padStart(2, "0")} · {c.code}
+                    </span>
+                    <span className="mt-1 block font-display text-[1.45rem] leading-tight italic">
+                      {c.name.split(" &")[0]}
+                    </span>
+                    <span className="mt-1 flex items-center justify-between text-sm text-chalk/70">
+                      {counts[slug] ? t.carousel.items(counts[slug]) : c.short}
+                      <span className="grid size-8 place-items-center rounded-full bg-brass text-ink transition-transform duration-500 group-hover:rotate-[-45deg]">
+                        <ArrowIcon size={16} />
+                      </span>
+                    </span>
                   </span>
                 </Link>
               </li>
             );
           })}
-          <li className="burst-tile">
-            <Link
-              to="/bags"
-              className="flex h-full min-h-40 flex-col justify-between rounded-[22px] bg-tag p-4 text-ink transition-transform active:scale-[.97]"
-            >
-              <span className="outline-num text-6xl">{categories.length}</span>
-              <span className="flex items-center justify-between font-display text-lg leading-tight font-bold">
-                All categories <ArrowIcon size={20} />
-              </span>
-            </Link>
-          </li>
         </ul>
-        <p className="mt-3 text-xs text-chalk/50">{t.item.repPhotos}</p>
+        <p className="mt-24 text-xs text-chalk/50 lg:mt-28">{t.item.repPhotos}</p>
       </div>
     </section>
   );

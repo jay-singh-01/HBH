@@ -128,7 +128,7 @@ export function BottomBar() {
     >
       <ul className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-[22px] bg-ink/92 p-1.5 text-chalk shadow-2xl ring-1 ring-chalk/10 backdrop-blur-md">
         {actions.map((a) => {
-          const cls = `flex h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[.78rem] leading-none font-semibold transition-transform active:scale-95 ${a.primary ? "bg-tag text-ink" : "hover:bg-chalk/10"}`;
+          const cls = `flex h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[.78rem] leading-none font-semibold transition-transform active:scale-95 ${a.primary ? "bg-brass text-ink" : "hover:bg-chalk/10"}`;
           const inner = (
             <>
               {a.icon}
