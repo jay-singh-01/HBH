@@ -47,7 +47,7 @@ const CHECKS: { id: string; title: string; body: string; tip: string; art: React
 
 export function StitchByStitch() {
   return (
-    <section aria-labelledby="stitch-title" className="tex-ink cv-auto relative py-24 text-chalk">
+    <section aria-labelledby="stitch-title" className="cv-auto relative bg-ink py-28 text-chalk">
       <div className="wrap">
         <p className="kicker text-brass">{t.stitch.kicker}</p>
         <h2 id="stitch-title" className="mt-3 max-w-2xl text-[clamp(2.4rem,9.5vw,5rem)]">
@@ -105,11 +105,11 @@ function Callout({
         pathLength={1}
         d={d}
         fill="none"
-        stroke="#FF5C7A"
+        stroke="#E0583A"
         strokeWidth="2.5"
         strokeLinecap="round"
       />
-      <circle cx={d.split(" ")[0]!.slice(1)} cy={d.split(" ")[1]} r="5" fill="#FF5C7A" />
+      <circle cx={d.split(" ")[0]!.slice(1)} cy={d.split(" ")[1]} r="5" fill="#E0583A" />
       <text
         x={x}
         y={y}
@@ -133,7 +133,7 @@ function ZipMacro() {
       role="img"
       aria-label="Macro view of zip teeth and a zip pull"
     >
-      <rect width="400" height="400" fill="#2A1F3D" />
+      <rect width="400" height="400" fill="#4A1420" />
       <rect x="150" y="0" width="100" height="400" fill="#1a1b1f" />
       {Array.from({ length: 22 }, (_, i) => (
         <g key={i}>
@@ -242,7 +242,7 @@ function HandleMacro() {
     >
       <rect width="400" height="400" fill="#26272d" />
       <rect x="110" y="60" width="180" height="56" rx="28" fill="#101114" />
-      <rect x="170" y="74" width="60" height="28" rx="14" fill="#FF5C7A" />
+      <rect x="170" y="74" width="60" height="28" rx="14" fill="#E0583A" />
       <rect x="130" y="116" width="22" height="284" fill="#8a8f98" />
       <rect x="248" y="116" width="22" height="284" fill="#8a8f98" />
       <rect x="126" y="230" width="30" height="10" fill="#5d5a53" />

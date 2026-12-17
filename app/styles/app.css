@@ -65,10 +65,12 @@
   --color-tan: #c68a4e;
   --color-brass: #e0b872;
   --color-brass-dark: #8f6a2c;
-  --color-tag: #ff5c7a;
-  --color-tag-dark: #c2183f; /* AA on chalk for small text */
-  --color-tag-deep: #a3122f; /* AA on chalk-2 (the darker beige) */
-  --color-denim: #3a2a4f;
+  --color-tag: #e0583a;
+  --color-tag-dark: #b0301a; /* AA on chalk for small text */
+  --color-tag-deep: #8f2414; /* AA on chalk-2 (the darker beige) */
+  --color-denim: #24406b;
+  --color-maroon: #4a1420; /* Mysore silk */
+  --color-maroon-2: #1a070b;
   --color-olive: #5b6b3a;
   --color-muted: #5d5a53; /* AA on chalk */
   --color-muted-dark: #a9a49a; /* AA on ink */
@@ -128,7 +130,7 @@
     font-family: var(--font-display);
     letter-spacing: -0.025em;
     line-height: 0.95;
-    font-weight: 520;
+    font-weight: 430;
     font-variation-settings:
       "opsz" 144,
       "SOFT" 30;
@@ -179,16 +181,17 @@
   }
 
   .kicker {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.8125rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.125rem;
+    letter-spacing: 0;
     display: inline-flex;
     align-items: center;
     gap: 0.6em;
   }
   .kicker::before {
+    display: none;
     content: "";
     width: 1.75rem;
     height: 0;
@@ -198,24 +201,13 @@
 
   /* Leather grain and canvas weave: noise + gradients, no images. */
   .tex-leather {
-    background-color: var(--color-leather-dark);
-    background-image:
-      radial-gradient(120% 80% at 20% 0%, rgb(198 138 78 / 0.22), transparent 60%),
-      radial-gradient(90% 70% at 100% 100%, rgb(16 17 20 / 0.5), transparent 60%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    background-color: var(--color-maroon-2);
   }
   .tex-canvas {
     background-color: var(--color-chalk);
-    background-image:
-      repeating-linear-gradient(0deg, rgb(16 17 20 / 0.025) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(90deg, rgb(16 17 20 / 0.025) 0 1px, transparent 1px 4px);
   }
   .tex-ink {
     background-color: var(--color-ink);
-    background-image:
-      radial-gradient(90% 55% at 15% 0%, rgb(224 184 114 / 0.16), transparent 70%),
-      radial-gradient(70% 50% at 100% 30%, rgb(255 92 122 / 0.1), transparent 70%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
   }
 
   /* Stitch line: a dashed seam. */
@@ -261,9 +253,11 @@
     --hole: 9px;
     position: relative;
     border-radius: var(--radius-tag);
-    background: var(--color-chalk);
+    background: #fffdf8;
     color: var(--color-ink);
-    box-shadow: var(--shadow-tag);
+    box-shadow:
+      0 0 0 1px rgb(26 7 11 / 0.08),
+      var(--shadow-tag);
     clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px);
   }
   .tag-card .tag-hole {
@@ -288,8 +282,8 @@
     gap: 0.55rem;
     min-height: 52px;
     padding: 0.8rem 1.35rem;
-    border-radius: 999px;
-    font-weight: 650;
+    border-radius: 2px;
+    font-weight: 600;
     font-size: 1.0625rem;
     letter-spacing: 0.01em;
     line-height: 1.1;
@@ -305,38 +299,17 @@
     transform: scale(0.96);
   }
   .btn-primary {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    background: linear-gradient(120deg, #f3d9a4, var(--color-brass) 45%, #c8954a);
+    background: var(--color-brass);
     color: var(--color-ink);
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.5) inset,
-      0 14px 34px -12px rgb(224 184 114 / 0.75);
-  }
-  /* A light sweep crosses the gold on hover. */
-  .btn-primary::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      105deg,
-      transparent 30%,
-      rgb(255 255 255 / 0.65) 50%,
-      transparent 70%
-    );
-    transform: translateX(-120%);
-    transition: transform 700ms var(--ease-snap);
   }
   @media (hover: hover) {
-    .btn-primary:hover::after {
-      transform: translateX(120%);
-    }
     .btn-primary:hover {
-      box-shadow:
-        0 1px 0 rgb(255 255 255 / 0.5) inset,
-        0 18px 44px -12px rgb(224 184 114 / 0.95);
+      background: #ecc88a;
+      transform: translateY(-1px);
+    }
+    .btn-ghost:hover {
+      background: rgb(247 241 231 / 0.08);
+      transform: translateY(-1px);
     }
   }
   .btn-ghost {

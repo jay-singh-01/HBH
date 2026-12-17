@@ -29,10 +29,6 @@ export function loader() {
     items: itemsLite(),
     season: season.id,
     heroLine: season.heroLine,
-    // Two real catalogue photos per brand, interleaved, for the hero constellation.
-    heroShots: [0, 1].flatMap((n) =>
-      suppliers.map((s) => brandShowcase(s.id, 2)[n]).filter((x) => x !== undefined),
-    ),
   };
 }
 
@@ -45,23 +41,14 @@ export const meta: Route.MetaFunction = () =>
   });
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { counts, supplierCounts, brandPhotos, items, season, heroLine, heroShots } = loaderData;
+  const { counts, supplierCounts, brandPhotos, items, season, heroLine } = loaderData;
   return (
     <main id="main" className="home relative">
       <JsonLd data={storeJsonLd()} />
-      {/* One continuous stitch line ties the scenes together. */}
-      <div
-        aria-hidden="true"
-        className="home-stitch pointer-events-none absolute top-0 bottom-0 left-[10px] z-20 w-0 border-l border-dashed border-brass/25 md:left-[18px]"
-      />
-      <Hero heroLine={heroLine} shots={heroShots} />
-      <Manifesto />
+      <Hero heroLine={heroLine} />
       <Unpacked counts={counts} />
+      <Manifesto />
       <Carousel counts={counts} />
-      <div
-        aria-hidden="true"
-        className="h-px bg-gradient-to-r from-transparent via-brass/60 to-transparent"
-      />
       <StitchByStitch />
       <section aria-labelledby="brands-title" className="cv-auto bg-chalk-2 pt-20">
         <div className="wrap">

@@ -21,7 +21,6 @@ import { Footer } from "./components/Footer";
 import { StitchProgress } from "./components/StitchProgress";
 import { PullToRefresh } from "./components/PullToRefresh";
 import { ServiceWorker } from "./components/ServiceWorker";
-import { Fx } from "./components/Fx";
 import { t } from "@content/strings";
 import { meta as seoMeta } from "./lib/seo";
 
@@ -108,7 +107,6 @@ export default function App() {
       <BottomBar />
       <PullToRefresh />
       <ServiceWorker />
-      <Fx />
     </MotionProvider>
   );
 }

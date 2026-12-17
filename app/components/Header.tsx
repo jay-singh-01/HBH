@@ -45,7 +45,7 @@ export function Header() {
           >
             <span
               aria-hidden="true"
-              className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#f6dfae] via-brass to-[#b98a45] font-display text-[.8rem] tracking-wide text-ink italic"
+              className="grid size-8 place-items-center rounded-full bg-brass font-display text-[.8rem] tracking-wide text-ink italic"
             >
               HB
             </span>

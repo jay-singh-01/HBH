@@ -5,14 +5,13 @@ import { t } from "@content/strings";
 import { CategoryPhoto } from "./CategoryPhoto";
 
 /**
- * A category as a luggage tag: HBX code, name, item count, optional MOQ.
+ * A category as a luggage tag: name, item count, optional MOQ.
  * The tag morphs into the category page header (shared-element transition).
  */
 export function CategoryTag({
   category,
   count,
   className = "",
-  index,
   vtName = true,
   eager,
   level = 3,
@@ -30,21 +29,8 @@ export function CategoryTag({
   const card = (
     <div className="tag-card flex h-full flex-col px-4 pt-9 pb-4">
       <span className="tag-hole" aria-hidden="true" />
-      <div className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-widest text-muted">
-        <span>HBX</span>
-        <span aria-hidden="true" className="mx-2 h-0 flex-1 border-t border-dashed border-ink/25" />
-        <span>{category.code}</span>
-      </div>
       <div className="relative my-2 aspect-[5/4] overflow-hidden rounded-xl bg-chalk-2">
         <CategoryPhoto category={category} sizes="240px" eager={eager} note={false} />
-        {index !== undefined && (
-          <span
-            className="outline-num absolute top-1 left-2 text-4xl text-chalk/70"
-            aria-hidden="true"
-          >
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        )}
       </div>
       <H className="text-[1.35rem] leading-[1.02] font-bold">{category.name}</H>
       <p className="mt-1 line-clamp-2 text-sm leading-snug text-muted">{category.short}</p>

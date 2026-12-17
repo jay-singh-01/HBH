@@ -9,14 +9,13 @@ export function StitchProgress() {
   const loading = nav.state === "loading";
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] overflow-hidden"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] overflow-hidden"
       aria-hidden="true"
     >
       <div
         className="progress-stitch h-full w-full"
         style={{
-          background:
-            "repeating-linear-gradient(90deg, var(--color-brass) 0 10px, transparent 10px 16px)",
+          background: "var(--color-brass)",
         }}
       />
       {loading && <div className="nav-sewing absolute inset-0" />}

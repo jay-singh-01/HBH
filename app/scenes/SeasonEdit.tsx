@@ -46,11 +46,10 @@ export function SeasonEdit({ buildSeason }: { buildSeason: string }) {
             className="reveal relative mx-auto block w-full max-w-sm"
             aria-label={c.name}
           >
-            <div className="tag-card -rotate-3 px-6 pt-12 pb-6">
+            <div className="tag-card px-6 pt-12 pb-6">
               <span className="tag-hole" aria-hidden="true" />
-              <p className="flex justify-between font-mono text-xs tracking-widest text-muted">
-                <span>HBX</span>
-                <span>{season.name.toUpperCase()}</span>
+              <p className="font-display text-sm text-muted italic">
+                <span>{season.name}</span>
               </p>
               <div
                 className="relative mt-3 aspect-square overflow-hidden rounded-2xl"

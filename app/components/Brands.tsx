@@ -30,16 +30,16 @@ export function BrandMarquee({ tone = "dark" }: { tone?: "dark" | "light" }) {
         className="flex items-center gap-8 pr-8"
       >
         <span
-          className={`font-display text-[clamp(1.75rem,6vw,3rem)] font-bold tracking-tight whitespace-nowrap ${s.house ? "text-brass" : ""}`}
+          className={`font-display text-[clamp(1.35rem,3vw,2rem)] whitespace-nowrap ${s.house ? "text-brass" : ""}`}
         >
           {label}
         </span>
-        <span aria-hidden="true" className="size-3 rotate-45 border-2 border-current opacity-40" />
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-brass" />
       </li>
     ));
   return (
     <div
-      className={`marquee overflow-hidden py-5 ${tone === "dark" ? "bg-ink text-chalk" : "bg-chalk-2 text-ink"}`}
+      className={`marquee overflow-hidden border-y border-current/10 py-6 ${tone === "dark" ? "bg-ink text-chalk" : "bg-chalk-2 text-ink"}`}
     >
       <ul className="marquee-track" aria-label="Brands we stock">
         {row(false)}

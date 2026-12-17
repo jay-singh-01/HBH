@@ -6,14 +6,12 @@ interface Crumb {
   path: string;
 }
 
-/** Inner-page header: breadcrumbs, kicker, a huge headline, optional script supergraphic. */
+/** Inner-page header: breadcrumbs, kicker, a huge headline. (`script` is accepted but no longer drawn.) */
 export function PageHeader({
   kicker,
   title,
   sub,
   crumbs = [],
-  script,
-  scriptLang = "kn",
   children,
   tone = "ink",
 }: {
@@ -30,15 +28,6 @@ export function PageHeader({
     <header
       className={`${tone === "ink" ? "tex-ink" : "tex-leather"} relative overflow-hidden pt-28 pb-12 text-chalk md:pt-36 md:pb-16`}
     >
-      {script && (
-        <p
-          aria-hidden="true"
-          lang={scriptLang}
-          className="pointer-events-none absolute -top-4 -right-4 text-[9rem] leading-none font-bold text-chalk/[.06] select-none md:text-[14rem]"
-        >
-          {script}
-        </p>
-      )}
       <div className="wrap relative">
         {crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-dark">

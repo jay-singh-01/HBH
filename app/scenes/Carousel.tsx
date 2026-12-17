@@ -49,15 +49,6 @@ export function Carousel({ counts }: { counts: Record<string, number> }) {
               strokeWidth="1.5"
               strokeDasharray="6 6"
             />
-            <text
-              className="belt-label"
-              textAnchor="middle"
-              fill="rgba(244,241,234,.08)"
-              fontFamily="var(--font-display)"
-              fontWeight="800"
-            >
-              HBX
-            </text>
           </svg>
           <ul
             className="carousel-list scroller-x h-full items-start gap-3 px-5 pt-2 pb-6"

@@ -61,7 +61,6 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
                 {c.name}
               </span>
             </nav>
-            <p className="kicker mb-4 font-mono text-brass">HBX ⟶ {c.code}</p>
             <h1 className="text-[clamp(2.75rem,11vw,6rem)]">{c.name}</h1>
             <p className="mt-5 max-w-xl text-lg text-chalk/80">{c.story}</p>
             {c.slug === "corporate-bags" && site.logoPrintingOffered && (
@@ -77,16 +76,8 @@ export default function CategoryPage({ loaderData }: Route.ComponentProps) {
             </div>
           </div>
           <ViewTransition name={`tag-${c.slug}`}>
-            <div className="tag-card mx-auto w-full max-w-[220px] rotate-2 px-4 pt-9 pb-4 md:max-w-[340px]">
+            <div className="tag-card mx-auto w-full max-w-[220px] px-4 pt-9 pb-4 md:max-w-[340px]">
               <span className="tag-hole" aria-hidden="true" />
-              <div className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-widest text-muted">
-                <span>HBX</span>
-                <span
-                  aria-hidden="true"
-                  className="mx-2 h-0 flex-1 border-t border-dashed border-ink/25"
-                />
-                <span>{c.code}</span>
-              </div>
               <div className="relative mt-3 aspect-[5/4] overflow-hidden rounded-xl bg-chalk-2">
                 <CategoryPhoto category={c} sizes="(min-width: 768px) 300px, 190px" eager />
               </div>

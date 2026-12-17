@@ -148,13 +148,6 @@ export function Footer() {
           </p>
         </div>
       </div>
-      <p
-        aria-hidden="true"
-        lang="kn"
-        className="pointer-events-none absolute -right-6 -bottom-10 text-[11rem] leading-none font-bold text-chalk/[.04] select-none"
-      >
-        {t.script.bagKn}
-      </p>
     </footer>
   );
 }

@@ -1,355 +1,98 @@
-/* ───────────────────────── Maison: the glam layer ─────────────────────────
-   Noir, champagne gold and rose. Every effect here is decoration over content
-   that is already in the HTML; tier C and reduced motion switch it off. */
+/* ───────────────────────── Majestic: motion and hover ─────────────────────────
+   Flat grounds, one photograph per screen, type set large. Motion is the hero's
+   entrance (once, on load), hover answers, and the two scroll moments
+   (the statement and the baggage carousel). Nothing else moves on scroll. */
 
-@property --sheen {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
+/* Hero entrance: the photograph settles, the words rise. Timed to the splash. */
+.hero-photo {
+  animation: hero-settle 2.4s var(--ease-snap) 0.9s both;
 }
-
-/* Gold leaf text with a slow travelling sheen. */
-.text-gold {
-  background: linear-gradient(
-    100deg,
-    #b98a45 0%,
-    #f6dfae calc(var(--sheen) - 10%),
-    #fff6df var(--sheen),
-    #f6dfae calc(var(--sheen) + 10%),
-    #c8954a 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: sheen 5.5s var(--ease-zip) infinite;
-}
-@keyframes sheen {
-  0% {
-    --sheen: -20%;
-  }
-  60%,
-  100% {
-    --sheen: 120%;
-  }
-}
-.outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgb(247 241 231 / 0.55);
-}
-.outline-text:hover {
-  -webkit-text-stroke-color: var(--color-brass);
-}
-
-/* Aurora: three blurred colour fields drifting behind the hero. */
-.aurora {
-  position: absolute;
-  inset: -20%;
-  filter: blur(80px) saturate(140%);
-  opacity: 0.75;
-}
-.aurora span {
-  position: absolute;
-  border-radius: 50%;
-  mix-blend-mode: screen;
-  animation: aurora 18s ease-in-out infinite alternate;
-}
-.aurora span:nth-child(1) {
-  left: 10%;
-  top: 15%;
-  width: 45vmax;
-  height: 45vmax;
-  background: radial-gradient(circle, rgb(224 184 114 / 0.55), transparent 65%);
-}
-.aurora span:nth-child(2) {
-  right: 5%;
-  top: 30%;
-  width: 40vmax;
-  height: 40vmax;
-  background: radial-gradient(circle, rgb(255 92 122 / 0.35), transparent 65%);
-  animation-duration: 22s;
-  animation-delay: -6s;
-}
-.aurora span:nth-child(3) {
-  left: 35%;
-  bottom: 0;
-  width: 38vmax;
-  height: 38vmax;
-  background: radial-gradient(circle, rgb(120 80 200 / 0.3), transparent 65%);
-  animation-duration: 26s;
-  animation-delay: -12s;
-}
-@keyframes aurora {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(8vw, -6vh, 0) scale(1.15);
-  }
-  100% {
-    transform: translate3d(-6vw, 8vh, 0) scale(0.9);
-  }
-}
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgb(224 184 114 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(224 184 114 / 0.07) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%);
-}
-.hero-wordmark {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(224 184 114 / 0.16);
-}
-
-/* Photo constellation: cursor parallax by depth, entrance under the splash,
-   then a lazy float. */
-.hero-maison {
-  --mx: 0;
-  --my: 0;
-}
-.hero-maison .orbit-card {
-  translate: calc(var(--mx) * var(--depth) * -90px) calc(var(--my) * var(--depth) * -90px);
-}
-.orbit-float {
-  rotate: var(--tilt);
-  animation:
-    orbit-in 1.6s var(--ease-snap) calc(0.9s + var(--i) * 0.09s) both,
-    orbit-float calc(6s + var(--i) * 0.7s) ease-in-out calc(var(--i) * -1.3s) infinite alternate;
-}
-.sp-off .orbit-float,
-.sp-return .orbit-float {
-  animation-delay: calc(0.1s + var(--i) * 0.09s), calc(var(--i) * -1.3s);
-}
-.orbit-inner {
-  box-shadow:
-    0 30px 60px -20px rgb(0 0 0 / 0.8),
-    0 0 0 1px rgb(224 184 114 / 0.15);
-}
-@keyframes orbit-in {
-  from {
-    opacity: 0;
-    transform: translateY(80px) scale(0.6);
-    filter: blur(14px);
-  }
-}
-@keyframes orbit-float {
-  to {
-    transform: translateY(-18px) rotate(2deg);
-  }
-}
-/* On phones the constellation dims behind the copy and the extra cards drop. */
-@media (max-width: 767px) {
-  .hero-orbit {
-    opacity: 0.4;
-  }
-  .orbit-card:nth-child(n + 6) {
-    display: none;
-  }
-  .orbit-card {
-    width: 7.5rem !important;
-  }
-}
-
-.hero-line,
 .hero-rise {
-  animation: hero-rise 1.25s var(--ease-snap) calc(1.05s + var(--d, 0ms)) both;
+  animation: hero-rise 1.1s var(--ease-snap) calc(1.05s + var(--d, 0ms)) both;
 }
-.sp-off .hero-line,
+.sp-off .hero-photo,
+.sp-return .hero-photo {
+  animation-delay: 0s;
+}
 .sp-off .hero-rise,
-.sp-return .hero-line,
 .sp-return .hero-rise {
   animation-delay: calc(0.1s + var(--d, 0ms));
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+    opacity: 0.4;
+  }
 }
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(0.6em) rotateX(-40deg);
-    filter: blur(10px);
-  }
-}
-.hero-title {
-  perspective: 800px;
-}
-
-.scroll-cue {
-  display: none;
-  justify-items: center;
-  gap: 0.75rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgb(247 241 231 / 0.55);
-}
-@media (min-width: 768px) {
-  .scroll-cue {
-    display: grid;
-  }
-}
-.scroll-cue i {
-  display: block;
-  width: 1px;
-  height: 56px;
-  background: linear-gradient(var(--color-brass), transparent);
-  transform-origin: top;
-  animation: cue 2.2s var(--ease-zip) infinite;
-}
-@keyframes cue {
-  0% {
-    transform: scaleY(0);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-  100% {
-    transform: scaleY(1) translateY(100%);
-    opacity: 0;
+    transform: translateY(28px);
   }
 }
 
-/* Cards: 3D tilt (set by Fx) with a light that follows the cursor. */
-.tilt-card {
-  transition: transform 500ms var(--ease-snap);
-  transform-style: preserve-3d;
+/* Linked cards lift 2px; their photograph zooms a touch inside its frame. */
+.card-lift {
+  transition: transform 300ms var(--ease-snap);
 }
-.tilt-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    400px circle at var(--gx, 50%) var(--gy, 0%),
-    rgb(255 240 210 / 0.22),
-    transparent 45%
-  );
-  opacity: 0;
-  transition: opacity 400ms;
-  pointer-events: none;
+.photo-zoom img {
+  transition: transform 700ms var(--ease-snap);
 }
-.tilt-card:hover::after {
-  opacity: 1;
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-2px);
+  }
+  .card-lift:hover .photo-zoom img {
+    transform: scale(1.03);
+  }
 }
 
-.magnetic {
-  transition:
-    translate 450ms var(--ease-snap),
-    transform var(--duration-micro) var(--ease-snap),
-    background-color var(--duration-ui) var(--ease-snap),
-    box-shadow var(--duration-ui) var(--ease-snap);
+/* Text links: the underline draws in from the left. */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 400ms var(--ease-snap);
 }
-
-/* Film grain over everything, very faint. */
-.fx-grain {
-  position: fixed;
-  inset: -50%;
-  z-index: 80;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.9s steps(6) infinite;
-}
-@keyframes grain {
-  0% {
-    transform: translate(0, 0);
-  }
-  20% {
-    transform: translate(-6%, 4%);
-  }
-  40% {
-    transform: translate(4%, -8%);
-  }
-  60% {
-    transform: translate(-8%, -2%);
-  }
-  80% {
-    transform: translate(6%, 6%);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
-html[data-tier="c"] .fx-grain {
-  display: none;
-}
-
-/* Gold cursor (fine pointers only; Fx adds .fx-cursor). */
-.fx-dot,
-.fx-ring {
-  display: none;
-}
-.fx-cursor .fx-dot,
-.fx-cursor .fx-ring {
-  display: block;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 99;
-  pointer-events: none;
-  border-radius: 999px;
-}
-.fx-cursor .fx-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  background: var(--color-brass);
-}
-.fx-cursor .fx-ring {
-  width: 38px;
-  height: 38px;
-  margin: -19px 0 0 -19px;
-  border: 1px solid rgb(224 184 114 / 0.75);
-  mix-blend-mode: difference;
-  transition:
-    width 350ms var(--ease-snap),
-    height 350ms var(--ease-snap),
-    margin 350ms var(--ease-snap),
-    background-color 350ms,
-    opacity 300ms;
-}
-.fx-hover .fx-ring {
-  width: 72px;
-  height: 72px;
-  margin: -36px 0 0 -36px;
-  background: rgb(224 184 114 / 0.9);
-}
-.fx-down .fx-ring {
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
-}
-.fx-out .fx-ring,
-.fx-out .fx-dot {
-  opacity: 0;
-}
-
-/* Scroll-linked entrance for section headings (CSS only, progressive). */
-@supports (animation-timeline: view()) {
-  html:not([data-tier="c"]) main section h2:not(.sr-only) {
-    animation: h2-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 60%;
-  }
-}
-@keyframes h2-in {
-  from {
-    opacity: 0;
-    transform: translateY(60px) scale(0.96);
-    filter: blur(8px);
-  }
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora span,
-  .orbit-float,
-  .fx-grain,
-  .text-gold,
-  .scroll-cue i,
-  .hero-line,
+  .hero-photo,
   .hero-rise {
     animation: none !important;
   }
-  main section h2 {
-    animation: none !important;
+}
+
+/* ───────────── De-slop: one weight for display type, no stitch dashes ───────────── */
+
+/* Display type is set in one regular weight across the site; bold serif reads as an ad. */
+.font-display:is(.font-semibold, .font-bold, .font-extrabold, .font-black) {
+  font-weight: 480;
+}
+/* The dashed "stitch" seams were decoration on every card and rule. */
+.stitched::after {
+  display: none;
+}
+.border-dashed {
+  border-style: solid;
+}
+
+/* The brand names sit still, as one quiet wrapped line on the page's edges. */
+.marquee-track {
+  animation: none;
+  flex-wrap: wrap;
+  width: auto;
+  row-gap: 0.75rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .marquee-track {
+    padding-inline: 2.5rem;
   }
+}
+.marquee-track > [aria-hidden="true"] {
+  display: none;
 }
