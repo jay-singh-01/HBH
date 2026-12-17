@@ -47,13 +47,13 @@ const CHECKS: { id: string; title: string; body: string; tip: string; art: React
 
 export function StitchByStitch() {
   return (
-    <section aria-labelledby="stitch-title" className="tex-canvas cv-auto relative py-20">
+    <section aria-labelledby="stitch-title" className="tex-ink cv-auto relative py-24 text-chalk">
       <div className="wrap">
-        <p className="kicker text-tag-dark">{t.stitch.kicker}</p>
+        <p className="kicker text-brass">{t.stitch.kicker}</p>
         <h2 id="stitch-title" className="mt-3 max-w-2xl text-[clamp(2.4rem,9.5vw,5rem)]">
           {t.stitch.title}
         </h2>
-        <p className="mt-4 max-w-xl text-lg text-muted">{t.stitch.sub}</p>
+        <p className="mt-4 max-w-xl text-lg text-chalk/70">{t.stitch.sub}</p>
         <ol className="mt-14 space-y-20 md:space-y-28">
           {CHECKS.map((c, i) => (
             <li key={c.id} className="grid items-center gap-6 md:grid-cols-2 md:gap-14">
@@ -62,7 +62,7 @@ export function StitchByStitch() {
                   {c.art}
                 </div>
                 <span
-                  className="outline-num absolute -top-8 -left-2 text-[6.5rem] text-ink/80"
+                  className="outline-num absolute -top-8 -left-2 text-[6.5rem] text-brass/80"
                   aria-hidden="true"
                 >
                   {String(i + 1).padStart(2, "0")}
@@ -71,7 +71,7 @@ export function StitchByStitch() {
               <div className="reveal">
                 <h3 className="text-[clamp(2rem,7vw,3.25rem)]">{c.title}</h3>
                 <p className="mt-4 text-lg leading-relaxed">{c.body}</p>
-                <p className="mt-4 flex gap-3 border-l-2 border-dashed border-tag pl-4 text-muted">
+                <p className="mt-4 flex gap-3 border-l-2 border-dashed border-tag pl-4 text-chalk/65">
                   {c.tip}
                 </p>
               </div>
@@ -105,11 +105,11 @@ function Callout({
         pathLength={1}
         d={d}
         fill="none"
-        stroke="#FF5B24"
+        stroke="#FF5C7A"
         strokeWidth="2.5"
         strokeLinecap="round"
       />
-      <circle cx={d.split(" ")[0]!.slice(1)} cy={d.split(" ")[1]} r="5" fill="#FF5B24" />
+      <circle cx={d.split(" ")[0]!.slice(1)} cy={d.split(" ")[1]} r="5" fill="#FF5C7A" />
       <text
         x={x}
         y={y}
@@ -133,7 +133,7 @@ function ZipMacro() {
       role="img"
       aria-label="Macro view of zip teeth and a zip pull"
     >
-      <rect width="400" height="400" fill="#24406B" />
+      <rect width="400" height="400" fill="#2A1F3D" />
       <rect x="150" y="0" width="100" height="400" fill="#1a1b1f" />
       {Array.from({ length: 22 }, (_, i) => (
         <g key={i}>
@@ -143,15 +143,15 @@ function ZipMacro() {
             width="38"
             height="12"
             rx="3"
-            fill={i % 2 ? "#b8902c" : "#D4A537"}
+            fill={i % 2 ? "#c8954a" : "#E0B872"}
           />
         </g>
       ))}
       <g transform="translate(200 230)">
-        <rect x="-34" y="-40" width="68" height="60" rx="12" fill="#9C7520" />
-        <rect x="-26" y="-32" width="52" height="44" rx="8" fill="#D4A537" />
-        <path d="M-18 14 L-24 120 Q0 140 24 120 L18 14 Z" fill="#D4A537" />
-        <circle cy="98" r="10" fill="#9C7520" />
+        <rect x="-34" y="-40" width="68" height="60" rx="12" fill="#8F6A2C" />
+        <rect x="-26" y="-32" width="52" height="44" rx="8" fill="#E0B872" />
+        <path d="M-18 14 L-24 120 Q0 140 24 120 L18 14 Z" fill="#E0B872" />
+        <circle cy="98" r="10" fill="#8F6A2C" />
       </g>
       <Callout d="M240 170 L300 120 L330 120" x={330} y={110} label="#8 teeth" anchor="end" />
       <Callout d="M190 340 L110 360 L60 360" x={60} y={350} label="Firm pull" />
@@ -167,8 +167,8 @@ function SeamMacro() {
       role="img"
       aria-label="Macro view of a stitched seam with a box-and-cross stitch"
     >
-      <rect width="400" height="400" fill="#8B5A2B" />
-      <rect y="200" width="400" height="200" fill="#6a4220" />
+      <rect width="400" height="400" fill="#5A2B2F" />
+      <rect y="200" width="400" height="200" fill="#3F1D21" />
       <path d="M0 200 H400" stroke="#3a2414" strokeWidth="4" />
       <path
         d="M0 180 H400"
@@ -209,8 +209,8 @@ function WheelMacro() {
       role="img"
       aria-label="Macro view of a spinner wheel in its housing"
     >
-      <rect width="400" height="400" fill="#5B6B3A" />
-      <rect x="0" y="0" width="400" height="150" fill="#4a5830" />
+      <rect width="400" height="400" fill="#23302A" />
+      <rect x="0" y="0" width="400" height="150" fill="#1A241F" />
       <path d="M120 150 L280 150 L260 210 L140 210 Z" fill="#1a1b1f" />
       <rect x="185" y="200" width="30" height="40" fill="#2a2c31" />
       <circle cx="200" cy="290" r="78" fill="#1a1b1f" />
@@ -222,7 +222,7 @@ function WheelMacro() {
         pathLength={1}
         d="M110 290 A90 90 0 0 1 290 290"
         fill="none"
-        stroke="#D4A537"
+        stroke="#E0B872"
         strokeWidth="3"
         strokeDasharray="1"
       />
@@ -242,7 +242,7 @@ function HandleMacro() {
     >
       <rect width="400" height="400" fill="#26272d" />
       <rect x="110" y="60" width="180" height="56" rx="28" fill="#101114" />
-      <rect x="170" y="74" width="60" height="28" rx="14" fill="#FF5B24" />
+      <rect x="170" y="74" width="60" height="28" rx="14" fill="#FF5C7A" />
       <rect x="130" y="116" width="22" height="284" fill="#8a8f98" />
       <rect x="248" y="116" width="22" height="284" fill="#8a8f98" />
       <rect x="126" y="230" width="30" height="10" fill="#5d5a53" />
@@ -273,7 +273,7 @@ function FabricMacro() {
             width="36"
             height="36"
             rx="9"
-            fill={(r + c) % 2 ? "#24406B" : "#2f5288"}
+            fill={(r + c) % 2 ? "#2A1F3D" : "#2f5288"}
             transform={(r + c) % 2 ? `rotate(0)` : undefined}
           />
         )),

@@ -58,7 +58,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <Manifesto />
       <Unpacked counts={counts} />
       <Carousel counts={counts} />
-      <div className="zipper-band" aria-hidden="true" />
+      <div
+        aria-hidden="true"
+        className="h-px bg-gradient-to-r from-transparent via-brass/60 to-transparent"
+      />
       <StitchByStitch />
       <section aria-labelledby="brands-title" className="cv-auto bg-chalk-2 pt-20">
         <div className="wrap">
