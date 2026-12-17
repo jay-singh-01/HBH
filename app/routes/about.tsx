@@ -1,6 +1,6 @@
 import type { Route } from "./+types/about";
 import { site } from "@content/site";
-import { slot } from "~/lib/images";
+import { slot, stockPhoto } from "~/lib/images";
 import { meta as seo } from "~/lib/seo";
 import { PageHeader } from "~/components/PageHeader";
 import { Picture } from "~/components/Picture";
@@ -45,15 +45,25 @@ export default function About() {
               to shopkeepers across North Karnataka and one at a time at our counter.
             </p>
             <Todo>photos of the shop, the team and the street (see docs/PHOTO_SHOT_LIST.md)</Todo>
+            <p className="text-sm text-muted">{t.item.repPhotos}</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            {["shopfront", "stock-wall", "staff-demo", "trolley-lineup"].map((id) => {
+            {/* Until the shop photos arrive, labelled stand-ins of the stock replace the drawings. */}
+            {(
+              [
+                ["shopfront", "handbag-7"],
+                ["stock-wall", "office-5"],
+                ["staff-demo", "school-3"],
+                ["trolley-lineup", "trolley-1"],
+              ] as const
+            ).map(([id, stand]) => {
               const s = slot(id);
+              const p = s.img ? { img: s.img, alt: s.meta.alt } : stockPhoto(stand)!;
               return (
                 <Picture
                   key={id}
-                  img={s.img}
-                  alt={s.meta.alt}
+                  img={p.img}
+                  alt={p.alt}
                   art={s.meta.art}
                   aspect="4 / 5"
                   slot={id}

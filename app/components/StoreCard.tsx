@@ -6,7 +6,6 @@ import { fullAddress } from "~/lib/seo";
 import { useOpenState } from "~/lib/useOpenState";
 import { AskButton } from "./AskButton";
 import { ClockIcon, DirectionsIcon, PhoneIcon, TruckIcon } from "./Icons";
-import { StreetArt } from "./StreetArt";
 import { Todo } from "./Todo";
 
 export function OpenBadge({ tone = "dark" }: { tone?: "dark" | "light" }) {
@@ -77,10 +76,19 @@ export function StoreCard({ level = 3 }: { level?: 2 | 3 }) {
         href={mapsPlaceUrl}
         target="_blank"
         rel="noopener"
-        className="block"
+        className="group block bg-maroon px-5 pt-10 pb-8 sm:px-7 sm:pt-14"
         aria-label={t.visit.openInMaps}
       >
-        <StreetArt className="h-auto w-full" decorative />
+        {/* The address set large: the street is the picture. */}
+        <span className="block font-display text-[clamp(2.4rem,7vw,5rem)] leading-[.95] text-chalk">
+          {store.address.street.split(", ")[0]}
+        </span>
+        <span className="mt-1 block font-display text-[clamp(2.4rem,7vw,5rem)] leading-[.95] text-brass italic">
+          {store.address.street.split(", ")[1] ?? store.address.locality}
+        </span>
+        <span className="link-draw mt-6 inline-flex items-center gap-2 text-sm text-chalk/75">
+          {store.address.city}, {store.address.region} · {t.visit.openInMaps}
+        </span>
       </a>
       <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-2">
         <div className="space-y-4">

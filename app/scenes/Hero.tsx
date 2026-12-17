@@ -11,7 +11,7 @@ import { Picture } from "~/components/Picture";
 import { ArrowIcon, PinIcon } from "~/components/Icons";
 
 /** The five departments shown under the statement. */
-const BURST = ["college-backpacks", "trolley-bags", "ladies-handbags", "wallets", "duffel-bags"];
+const BURST = ["school-bags", "college-backpacks", "trolley-bags", "ladies-handbags", "wallets"];
 
 const HERO_PHOTO = stockPhoto("duffel-1");
 
@@ -126,7 +126,7 @@ export function Unpacked({ counts }: { counts: Record<string, number> }) {
             All {categories.length} categories <ArrowIcon size={18} />
           </Link>
         </div>
-        <ul className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-5">
+        <ul className="dept-grid mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-5">
           {BURST.map((slug) => {
             const c = categoryBySlug(slug)!;
             return (

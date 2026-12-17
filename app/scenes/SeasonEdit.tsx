@@ -16,14 +16,9 @@ export function SeasonEdit({ buildSeason }: { buildSeason: string }) {
       style={{ ["--season" as string]: season.accent }}
       data-season={season.id}
     >
-      <div
-        aria-hidden="true"
-        className="parallax pointer-events-none absolute -top-24 -right-24 size-[28rem] rounded-full opacity-25 blur-3xl"
-        style={{ background: "var(--season)" }}
-      />
       <div className="wrap relative grid items-center gap-10 md:grid-cols-2">
         <div>
-          <p className="kicker" style={{ color: "var(--season)" }}>
+          <p className="kicker text-brass">
             {t.season.kicker} · {season.name}
           </p>
           <h2 id="season-title" className="mt-3 text-[clamp(2.6rem,10vw,5.5rem)]">
@@ -31,11 +26,7 @@ export function SeasonEdit({ buildSeason }: { buildSeason: string }) {
           </h2>
           <p className="mt-4 max-w-md text-lg text-chalk/75">{season.blurb}</p>
           {c && (
-            <Link
-              to={`/bags/${c.slug}`}
-              className="btn mt-8 text-ink"
-              style={{ background: "var(--season)" }}
-            >
+            <Link to={`/bags/${c.slug}`} className="btn btn-primary mt-8">
               {c.name} <ArrowIcon size={20} />
             </Link>
           )}

@@ -96,3 +96,13 @@
 .marquee-track > [aria-hidden="true"] {
   display: none;
 }
+
+/* Phones: the fifth department card spans the row instead of sitting alone. */
+@media (max-width: 639px) {
+  .dept-grid > li:last-child {
+    grid-column: span 2;
+  }
+  .dept-grid > li:last-child .photo-zoom {
+    aspect-ratio: 16 / 9;
+  }
+}
