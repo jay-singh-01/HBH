@@ -106,3 +106,15 @@
     aspect-ratio: 16 / 9;
   }
 }
+
+/* Horizontal rails start and snap on the page's left content edge. */
+.rail-edge {
+  --edge: 1.25rem;
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+}
+@media (min-width: 768px) {
+  .rail-edge {
+    --edge: max(2.5rem, calc((100vw - 72rem) / 2 + 2.5rem));
+  }
+}

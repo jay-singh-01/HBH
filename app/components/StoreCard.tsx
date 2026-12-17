@@ -94,9 +94,7 @@ export function StoreCard({ level = 3 }: { level?: 2 | 3 }) {
         <div className="space-y-4">
           <OpenBadge />
           <div>
-            <H className="text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
-              {t.visit.address}
-            </H>
+            <H className="font-display text-lg text-muted-dark italic">{t.visit.address}</H>
             <address className="mt-1 text-lg leading-snug not-italic">{fullAddress}</address>
             {store.landmark ? (
               <p className="mt-1 text-muted-dark">{store.landmark}</p>
@@ -141,9 +139,7 @@ export function StoreCard({ level = 3 }: { level?: 2 | 3 }) {
           </div>
         </div>
         <div>
-          <H className="mb-2 text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
-            {t.visit.hours}
-          </H>
+          <H className="mb-2 font-display text-lg text-muted-dark italic">{t.visit.hours}</H>
           <HoursTable />
           <a
             href={mapsPlaceUrl}

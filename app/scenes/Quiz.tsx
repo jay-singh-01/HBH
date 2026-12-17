@@ -62,7 +62,7 @@ export function Quiz({ items }: { items: ItemLite[] }) {
       </div>
       <div
         ref={track}
-        className="scroller-x mt-6 gap-4 px-5 md:px-10"
+        className="rail-edge scroller-x mt-6 gap-4"
         onScroll={(e) => {
           const el = e.currentTarget;
           const i = Math.round(el.scrollLeft / (el.firstElementChild as HTMLElement).offsetWidth);
@@ -75,9 +75,7 @@ export function Quiz({ items }: { items: ItemLite[] }) {
             className="w-[min(86vw,30rem)] rounded-[24px] bg-chalk p-5 text-ink"
           >
             <legend className="sr-only">{q.title}</legend>
-            <p className="font-mono text-xs tracking-widest text-muted uppercase">
-              {t.quiz.step(qi + 1, 3)}
-            </p>
+            <p className="font-display text-base text-muted italic">{t.quiz.step(qi + 1, 3)}</p>
             <p className="mt-1 font-display text-3xl leading-none font-bold" aria-hidden="true">
               {q.title}
             </p>

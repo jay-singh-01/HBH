@@ -105,9 +105,7 @@ export function Footer() {
             )}
           </div>
           <nav aria-label="Footer">
-            <h2 className="mb-3 font-sans text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
-              Explore
-            </h2>
+            <h2 className="mb-3 font-display text-lg text-muted-dark italic">Explore</h2>
             <ul className="space-y-1">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -119,9 +117,7 @@ export function Footer() {
             </ul>
           </nav>
           <nav aria-label="Categories">
-            <h2 className="mb-3 font-sans text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
-              {t.nav.bags}
-            </h2>
+            <h2 className="mb-3 font-display text-lg text-muted-dark italic">{t.nav.bags}</h2>
             <ul className="space-y-1">
               {categories.slice(0, 7).map((c) => (
                 <li key={c.slug}>

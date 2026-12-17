@@ -74,9 +74,7 @@ export function ItemCard({ item }: { item: Item }) {
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2.5 p-3.5 sm:gap-3 sm:p-4">
         <div>
-          <p className="font-mono text-[11px] tracking-widest text-muted uppercase">
-            ref {item.id}
-          </p>
+          <p className="text-[13px] font-semibold text-muted">ref {item.id}</p>
           <h3 className="mt-1 font-sans text-[1.15rem] leading-tight font-semibold tracking-normal">
             {item.name}
           </h3>

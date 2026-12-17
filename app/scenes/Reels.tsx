@@ -60,7 +60,7 @@ export function Reels({ category }: { category?: string } = {}) {
         )}
         <p className="mt-3 max-w-lg text-chalk/70">{sub}</p>
       </div>
-      <ul className="scroller-x mt-8 gap-3 px-5 pb-2 md:px-10" aria-label={t.reels.title}>
+      <ul className="rail-edge scroller-x mt-8 gap-3 pb-2" aria-label={t.reels.title}>
         {list.map((r, i) => (
           <li key={r.id} className="w-[min(62vw,15rem)]">
             <ReelCard reel={r} index={i} onOpen={() => openAt(i)} />

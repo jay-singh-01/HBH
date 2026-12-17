@@ -33,9 +33,7 @@ export function QuickView({ item, onClose }: { item: Item; onClose: () => void }
           {item.img?.stock && <RepNote />}
         </div>
         <div>
-          <p className="font-mono text-[11px] tracking-widest text-muted uppercase">
-            ref {item.id}
-          </p>
+          <p className="text-[13px] font-semibold text-muted">ref {item.id}</p>
           <h3 className="mt-1 font-sans text-2xl leading-tight font-semibold tracking-normal">
             {item.name}
           </h3>

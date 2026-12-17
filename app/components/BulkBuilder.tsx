@@ -121,9 +121,7 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
     <form onSubmit={onSubmit} noValidate className="space-y-8" aria-label={t.bulk.title}>
       {/* Presets */}
       <fieldset>
-        <legend className="mb-3 text-sm font-semibold tracking-[.14em] text-muted uppercase">
-          {t.bulk.presets}
-        </legend>
+        <legend className="mb-3 font-display text-lg text-muted italic">{t.bulk.presets}</legend>
         <div className="scroller-x -mx-5 gap-3 px-5 pb-1">
           {bulkPresets.map((p) => (
             <PressButton
@@ -318,9 +316,7 @@ export function BulkBuilder({ items }: { items: ItemLite[] }) {
       {/* Output */}
       <div className="rounded-[22px] bg-ink p-5 text-chalk">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold tracking-[.14em] text-muted-dark uppercase">
-            {t.bulk.preview}
-          </p>
+          <p className="font-display text-lg text-muted-dark italic">{t.bulk.preview}</p>
           <p className="text-xs text-muted-dark" aria-live="polite">
             {restored && t.bulk.draftSaved}
           </p>
