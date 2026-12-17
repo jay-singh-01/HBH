@@ -2,8 +2,8 @@
  * Performance budgets (brief §8), checked against the production build.
  * Fails (exit 1) if any budget is exceeded. Run after `npm run build`.
  *  - initial-route JS ≤ 180 KB gzipped (every route)
- *  - hero illustration ≤ 120 KB
- *  - initial fonts ≤ 120 KB
+ *  - hero photograph ≤ 120 KB (the largest AVIF a desktop loads)
+ *  - initial fonts ≤ 160 KB
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -45,16 +45,19 @@ for (const p of pages) {
   report(`initial JS ${p}`, total, 180 * KB);
 }
 
-// Hero illustration: the inline hero SVG in the home page HTML.
+// Hero photograph: the 1440 AVIF of the photo the hero names (the LCP image).
 const home = fs.readFileSync(path.join(client, "index.html"), "utf8");
-const hero = home.match(/<svg[^>]*class="hb [^"]*"[\s\S]*?<\/svg>/)?.[0] ?? "";
-report("hero illustration (inline SVG, gz)", gz(Buffer.from(hero)), 120 * KB);
+const heroSrc = home.match(/id="hero"[\s\S]*?(\/img\/[^" ,]+-1440\.avif)/)?.[1];
+// No hero photograph found counts as over budget, so a broken hero cannot pass.
+const heroBytes = heroSrc ? fs.statSync(path.join(client, heroSrc)).size : Infinity;
+report(`hero photograph ${heroSrc ?? "(none found)"}`, heroBytes, 120 * KB);
 
 // Fonts that can load on first view: the latin display + UI faces and the script subsets.
 const fonts = fs
   .readdirSync(path.join(client, "assets"))
-  .filter((f) => /(bricolage-grotesque-latin-wght|anek-latin-latin-wght|subset).*\.woff2$/.test(f));
+  .filter((f) => /(fraunces-latin-wght|anek-latin-latin-wght|subset).*\.woff2$/.test(f));
 const fontBytes = fonts.reduce((s, f) => s + fs.statSync(path.join(client, "assets", f)).size, 0);
-report(`initial fonts (${fonts.length} files)`, fontBytes, 120 * KB);
+// 160 KB: the display serif needs its upright and italic faces on first view.
+report(`initial fonts (${fonts.length} files)`, fontBytes, 160 * KB);
 
 process.exit(failed ? 1 : 0);

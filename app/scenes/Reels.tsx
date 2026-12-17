@@ -111,7 +111,7 @@ export function ReelMedia({
   return (
     <div ref={box} className="absolute inset-0 overflow-hidden bg-ink-2 [perspective:900px]">
       {reel.clip ? (
-        <ReelVideo reel={reel} playing={playing} />
+        <ReelVideo reel={reel} playing={playing} controls={full} />
       ) : reel.still ? (
         <>
           <div
@@ -135,9 +135,19 @@ export function ReelMedia({
 /**
  * The single video component: muted, playsInline, poster first, metadata only
  * once near the viewport. Plays at ≥60% visibility, pauses otherwise; tier C
- * gets native controls and never autoplays.
+ * never autoplays and gets native controls in the full-screen feed (on a card
+ * the whole card is the button that opens that feed, so controls would only
+ * show through under the card's actions).
  */
-export function ReelVideo({ reel, playing }: { reel: Reel; playing: boolean }) {
+export function ReelVideo({
+  reel,
+  playing,
+  controls = true,
+}: {
+  reel: Reel;
+  playing: boolean;
+  controls?: boolean;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
   const [tierC, setTierC] = useState(false);
@@ -173,7 +183,7 @@ export function ReelVideo({ reel, playing }: { reel: Reel; playing: boolean }) {
       playsInline
       loop
       preload={near ? "metadata" : "none"}
-      controls={tierC}
+      controls={tierC && controls}
       aria-label={reel.alt}
       style={{ backgroundImage: `url(${clip.blur})`, backgroundSize: "cover" }}
     />

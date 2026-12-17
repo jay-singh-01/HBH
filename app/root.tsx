@@ -11,7 +11,8 @@ import {
 } from "react-router";
 import type { Route } from "./+types/root";
 import "./styles/app.css";
-import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import displayFont from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
+import displayItalic from "@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2?url";
 import { bootScript } from "./motion/tier";
 import { MotionProvider } from "./motion/MotionProvider";
 import { splashCss, splashHtml } from "./components/splash";
@@ -26,6 +27,8 @@ import { meta as seoMeta } from "./lib/seo";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preload", href: displayFont, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  // The hero's second line is italic, so both faces are needed on first view.
+  { rel: "preload", href: displayItalic, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "icon", href: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
   { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },

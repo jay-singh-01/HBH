@@ -1,7 +1,6 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/wght.css";
-@import "@fontsource-variable/fraunces/full.css";
-@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/fraunces/wght-italic.css";
 @import "./maison.css";
 @import "@fontsource-variable/anek-latin/wght.css";
 
@@ -9,23 +8,21 @@
    measured against Arial/Liberation Sans), so the swap to the web fonts
    barely moves anything: no layout shift in the hero. */
 @font-face {
-  font-family: "Bricolage Fallback";
-  font-weight: 400 600;
-  src: local("Arial"), local("Liberation Sans"), local("Roboto");
-  size-adjust: 100.92%;
-  ascent-override: 92.15%;
-  descent-override: 26.75%;
+  font-family: "Fraunces Fallback";
+  font-style: normal;
+  src: local("Georgia");
+  size-adjust: 106.28%;
+  ascent-override: 92.02%;
+  descent-override: 23.99%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Bricolage Fallback";
-  font-weight: 700 800;
-  src:
-    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"),
-    local("Roboto-Bold");
-  size-adjust: 100.92%;
-  ascent-override: 92.15%;
-  descent-override: 26.75%;
+  font-family: "Fraunces Fallback";
+  font-style: italic;
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  size-adjust: 98.98%;
+  ascent-override: 98.81%;
+  descent-override: 25.76%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -76,8 +73,7 @@
   --color-muted-dark: #a9a49a; /* AA on ink */
   --color-whatsapp: #25d366;
 
-  --font-display: "Fraunces Variable", "Bricolage Grotesque Variable", Georgia, serif;
-  --font-grotesk: "Bricolage Grotesque Variable", "Bricolage Fallback", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces Fallback", Georgia, serif;
   --font-sans:
     "Anek Latin Variable", "Anek Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-kn: "Anek Kannada", "Noto Sans Kannada", sans-serif;
@@ -131,9 +127,6 @@
     letter-spacing: -0.025em;
     line-height: 0.95;
     font-weight: 430;
-    font-variation-settings:
-      "opsz" 144,
-      "SOFT" 30;
     text-wrap: balance;
   }
   p {
