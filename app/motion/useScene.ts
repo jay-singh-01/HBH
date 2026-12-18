@@ -27,7 +27,13 @@ export function useScene(
           if (cancelled) return;
           let cleanup: void | (() => void);
           const ctx = g.gsap.context(() => {
-            cleanup = mod.setup(el, g, tier);
+            // A scene that throws is a bug, not a network hiccup: report it so
+            // it shows up as a console error (the smoke tests fail on those).
+            try {
+              cleanup = mod.setup(el, g, tier);
+            } catch (err) {
+              console.error("Motion scene failed:", err);
+            }
           }, el);
           revert = () => {
             cleanup?.();

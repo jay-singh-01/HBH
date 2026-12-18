@@ -59,6 +59,24 @@ for (const route of routes) {
   });
 }
 
+test("full motion: every home scene runs and the belt places its tags", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/?nosplash&tier=a");
+  await page.waitForLoadState("networkidle");
+  for (let y = 0; y < 40; y++) {
+    await page.evaluate(() => scrollBy(0, innerHeight * 0.5));
+    await page.waitForTimeout(40);
+  }
+  await expect(page.locator("#carousel")).toHaveClass(/belt-on/);
+  // On the belt each tag is moved onto the oval by an inline transform.
+  const placed = await page.$$eval(
+    "#carousel .belt-item:not(.belt-all)",
+    (els) => els.filter((e) => (e as HTMLElement).style.transform.includes("translate3d")).length,
+  );
+  expect(placed).toBe(categories.length);
+  expect(errors).toEqual([]);
+});
+
 test("prerendered HTML contains real content (no JS needed)", async ({ request }) => {
   const html = await (await request.get("/bags/school-bags")).text();
   expect(html).toContain("School bags");

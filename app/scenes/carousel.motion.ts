@@ -13,7 +13,6 @@ export const setup: SceneSetup = (root, { gsap, MotionPathPlugin }) => {
   const slats = root.querySelector<SVGPathElement>(".belt-slats")!;
   const edge = root.querySelector<SVGPathElement>(".belt-edge")!;
   const island = root.querySelector<SVGPathElement>(".belt-island")!;
-  const label = root.querySelector<SVGTextElement>(".belt-label")!;
   const items = gsap.utils.toArray<HTMLElement>(root.querySelectorAll(".belt-item:not(.belt-all)"));
   const N = items.length;
   root.classList.add("belt-on");
@@ -46,9 +45,6 @@ export const setup: SceneSetup = (root, { gsap, MotionPathPlugin }) => {
     belt.setAttribute("stroke-width", String(bw));
     slats.setAttribute("stroke-width", String(bw - 10));
     island.setAttribute("d", ellipse(cx, cy, rx - bw / 2, ry - bw / 2));
-    label.setAttribute("x", String(cx));
-    label.setAttribute("y", String(cy + ry * 0.25));
-    label.setAttribute("font-size", String(ry * 0.8));
     raw = MotionPathPlugin.getRawPath(belt);
     MotionPathPlugin.cacheRawPathMeasurements(raw);
     len = belt.getTotalLength();
